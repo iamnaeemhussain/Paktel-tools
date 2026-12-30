@@ -1,0 +1,40 @@
+# Cloudflare Pages redirects. Canonical host: https://pak-tel.com
+# Force the trailing slash used by every canonical URL in the sitemap.
+/heic-to-jpg          /heic-to-jpg/          301
+/image-resizer        /image-resizer/        301
+/image-compressor     /image-compressor/     301
+/png-to-jpg           /png-to-jpg/           301
+/jpg-to-png           /jpg-to-png/           301
+/webp-to-jpg          /webp-to-jpg/          301
+/passport-photo-resizer /passport-photo-resizer/ 301
+/pdf-compressor       /pdf-compressor/       301
+/jpg-to-pdf           /jpg-to-pdf/           301
+/merge-pdf            /merge-pdf/            301
+/pdf-to-jpg           /pdf-to-jpg/           301
+/split-pdf            /split-pdf/            301
+/rotate-pdf           /rotate-pdf/           301
+/word-counter         /word-counter/         301
+/character-counter    /character-counter/    301
+/json-formatter       /json-formatter/       301
+/case-converter       /case-converter/       301
+/qr-code-generator    /qr-code-generator/    301
+/age-calculator       /age-calculator/       301
+/percentage-calculator /percentage-calculator/ 301
+/date-duration-calculator /date-duration-calculator/ 301
+/image-tools          /image-tools/          301
+/pdf-tools            /pdf-tools/            301
+/text-tools           /text-tools/           301
+/calculators          /calculators/          301
+/pk                   /pk/                   301
+/guides               /guides/               301
+/about                /about/                301
+/contact              /contact/              301
+/privacy-policy       /privacy-policy/       301
+/terms-of-use         /terms-of-use/         301
+/disclaimer           /disclaimer/           301
+/cookie-policy        /cookie-policy/        301
+
+# Legacy telecom pages from the previous site — permanently removed.
+/esim/*                /                 301
+/roaming*              /                 301
+/packages*             /                 301

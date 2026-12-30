@@ -1,0 +1,6 @@
+# Pak-Tel Digital Tools — https://pak-tel.com
+User-agent: *
+Allow: /
+
+# No crawl-delay: the site is fully static.
+Sitemap: https://pak-tel.com/sitemap.xml
