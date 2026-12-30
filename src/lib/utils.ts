@@ -97,3 +97,9 @@ export function clamp(n: number, min: number, max: number) {
 export function uid() {
   return Math.random().toString(36).slice(2, 10)
 }
+
+/** Output filename with a new extension, tolerant of missing extensions. */
+export function outputFileNameSafe(name: string, ext: string): string {
+  const base = name.replace(/\.[^.]+$/, '')
+  return `${base}.${ext}`
+}

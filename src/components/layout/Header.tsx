@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Menu, Search, X, ChevronDown, ShieldCheck } from 'lucide-react'
 import { CATEGORIES } from '../../data/site'
-import { toolsByCategory } from '../../data/tools'
+import { TOOLS, toolsByCategory } from '../../data/tools'
 import { Icon } from '../ui/Icon'
 import { SearchDialog } from './SearchDialog'
 
@@ -64,55 +64,59 @@ export function Header() {
                 All tools <ChevronDown className={`h-4 w-4 transition-transform ${toolsOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
               </button>
               {toolsOpen && (
-                <div className="absolute left-0 top-full w-[720px] pt-2">
-                  <div className="grid grid-cols-3 gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xl">
-                    {CATEGORIES.map((cat) => (
-                      <div key={cat.slug}>
-                        <Link
-                          to={cat.href}
-                          className="flex items-center gap-2 text-sm font-bold text-slate-900 hover:text-blue-700"
-                        >
-                          <Icon name={cat.icon} className="h-4 w-4 text-blue-600" aria-hidden="true" />
-                          {cat.name}
-                        </Link>
-                        <ul className="mt-2 space-y-1">
-                          {toolsByCategory(cat.slug).map((tool) => (
-                            <li key={tool.slug}>
-                              <Link
-                                to={tool.path}
-                                className="block truncate rounded-md px-1 py-1 text-[13px] text-slate-600 hover:bg-slate-50 hover:text-blue-700"
-                              >
-                                {tool.name}
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                    <Link
-                      to="/guides/"
-                      className="col-span-3 mt-1 flex items-center gap-2 rounded-xl bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-700 hover:text-blue-700"
-                    >
-                      <ShieldCheck className="h-4 w-4 text-emerald-600" aria-hidden="true" />
-                      Guides & privacy explainers →
-                    </Link>
+                <div className="absolute left-0 top-full w-[780px] pt-2">
+                  <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl shadow-slate-900/10">
+                    <div className="grid grid-cols-3 gap-3">
+                      {CATEGORIES.map((cat) => {
+                        const tools = toolsByCategory(cat.slug)
+                        return (
+                          <div key={cat.slug} className="rounded-xl p-2 transition-colors hover:bg-slate-50">
+                            <Link to={cat.href} className="flex items-center gap-2 text-sm font-bold text-slate-900 hover:text-blue-700">
+                              <span className="grid h-7 w-7 place-items-center rounded-lg bg-slate-900 text-white">
+                                <Icon name={cat.icon} className="h-3.5 w-3.5" aria-hidden="true" />
+                              </span>
+                              <span className="min-w-0 flex-1 truncate">{cat.name}</span>
+                              <span className="text-xs font-medium text-slate-400">{tools.length}</span>
+                            </Link>
+                            <ul className="mt-1.5 space-y-0.5 pl-9">
+                              {tools.slice(0, 4).map((tool) => (
+                                <li key={tool.slug}>
+                                  <Link to={tool.path} className="block truncate rounded-md py-0.5 text-[13px] text-slate-600 hover:text-blue-700">
+                                    {tool.name.replace(' Converter', '').replace(' Calculator', '')}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )
+                      })}
+                    </div>
+                    <div className="mt-3 flex items-center justify-between gap-3 border-t border-slate-100 pt-3">
+                      <Link to="/guides/" className="flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-blue-700">
+                        <ShieldCheck className="h-4 w-4 text-emerald-600" aria-hidden="true" /> Guides & privacy explainers
+                      </Link>
+                      <span className="text-xs text-slate-400">{TOOLS.length} tools · all free</span>
+                    </div>
                   </div>
                 </div>
               )}
             </div>
-            {CATEGORIES.filter((c) => c.slug !== 'pk').map((cat) => (
-              <NavLink
-                key={cat.slug}
-                to={cat.href}
-                className={({ isActive }) =>
-                  `rounded-lg px-3 py-2 text-sm font-medium ${
-                    isActive ? 'bg-slate-100 text-slate-900' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
-                  }`
-                }
-              >
-                {cat.name.replace(' Tools', '')}
-              </NavLink>
-            ))}
+            {['image-tools', 'pdf-tools', 'text-tools', 'calculators'].map((slug) => {
+              const cat = CATEGORIES.find((c) => c.slug === slug)!
+              return (
+                <NavLink
+                  key={cat.slug}
+                  to={cat.href}
+                  className={({ isActive }) =>
+                    `rounded-lg px-3 py-2 text-sm font-medium ${
+                      isActive ? 'bg-slate-100 text-slate-900' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
+                    }`
+                  }
+                >
+                  {cat.name.replace(' Tools', '')}
+                </NavLink>
+              )
+            })}
             <NavLink
               to="/pk/"
               className={({ isActive }) =>
@@ -168,7 +172,7 @@ export function Header() {
                     {cat.name}
                   </Link>
                   <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 pl-6">
-                    {toolsByCategory(cat.slug).map((tool) => (
+                    {toolsByCategory(cat.slug).slice(0, 6).map((tool) => (
                       <li key={tool.slug}>
                         <Link to={tool.path} className="block py-1 text-[13px] text-slate-600">
                           {tool.name}
@@ -176,6 +180,11 @@ export function Header() {
                       </li>
                     ))}
                   </ul>
+                  {toolsByCategory(cat.slug).length > 6 && (
+                    <Link to={cat.href} className="mt-1.5 inline-flex pl-6 text-xs font-semibold text-blue-700">
+                      View all {toolsByCategory(cat.slug).length} {cat.name.toLowerCase()} →
+                    </Link>
+                  )}
                 </div>
               ))}
               <div className="flex flex-wrap gap-4 py-3 text-sm font-semibold text-slate-700">

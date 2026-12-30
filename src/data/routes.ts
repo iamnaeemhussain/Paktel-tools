@@ -29,6 +29,36 @@ const STATIC: Record<string, RouteMeta> = {
     description:
       'Calculate exact age from a date of birth, work out percentages and count the days between two dates with clear, step-by-step results.',
   },
+  '/developer-tools/': {
+    title: 'Free Developer Tools — Hash, JWT, Regex & Colour | Pak-Tel',
+    description:
+      'Generate MD5 and SHA-256 hashes, decode JWTs, test regular expressions and convert colours — all in your browser, with nothing sent to a server.',
+  },
+  '/audio-tools/': {
+    title: 'Free Audio Tools — Convert, Trim, Join & Record | Pak-Tel',
+    description:
+      'Convert WAV, M4A and video audio to MP3, trim and join recordings, change speed and record from your microphone. Processing happens on your device.',
+  },
+  '/video-tools/': {
+    title: 'Free Video Tools — Trim, Compress & Mute Video | Pak-Tel',
+    description:
+      'Trim a video, reduce its size or remove the audio track without uploading the file. Browser-based video processing with no watermark.',
+  },
+  '/document-tools/': {
+    title: 'Free Document Tools — Text to PDF, CSV Viewer | Pak-Tel',
+    description:
+      'Convert plain text into a formatted PDF and open CSV data as a sortable, searchable table. Files stay on your device.',
+  },
+  '/qr-tools/': {
+    title: 'QR & Barcode Generators — Wi-Fi, Contact, EAN & UPC | Pak-Tel',
+    description:
+      'Create QR codes for Wi-Fi networks, contact cards, calls, SMS, WhatsApp, locations and events, plus EAN-13, UPC-A and CODE128 barcodes.',
+  },
+  '/archive-tools/': {
+    title: 'Archive Tools — Create and Open ZIP Files | Pak-Tel',
+    description:
+      'Compress files and folders into a ZIP archive or open an existing ZIP and download what is inside — all inside your browser.',
+  },
   '/pk/': {
     title: 'Pakistan Calculators — Salary Tax, Zakat & Electricity Bill | Pak-Tel',
     description:
@@ -194,7 +224,7 @@ const TOOL_META: Record<string, RouteMeta> = {
 
 export const ROUTE_META: Record<string, RouteMeta> = {
   ...STATIC,
-  ...Object.fromEntries(TOOLS.map((t) => [t.path, TOOL_META[t.slug] ?? { title: `${t.name} | Pak-Tel`, description: t.description }])),
+  ...Object.fromEntries(TOOLS.map((t) => [t.path, TOOL_META[t.slug] ?? { title: t.seoTitle ?? `${t.name} | Pak-Tel`, description: t.seoDescription ?? t.description }])),
   ...Object.fromEntries(
     GUIDES.map((g) => [
       `/guides/${g.slug}/`,

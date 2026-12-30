@@ -1,4 +1,5 @@
 import type { CategorySlug } from './site'
+import { NEW_TOOLS } from './toolFamilies'
 
 export type ToolMeta = {
   slug: string
@@ -9,6 +10,11 @@ export type ToolMeta = {
   icon: string
   popular?: boolean
   keywords?: string[]
+  seoTitle?: string
+  seoDescription?: string
+  detail?: string
+  limit?: string
+  steps?: string[]
 }
 
 export const TOOLS: ToolMeta[] = [
@@ -242,6 +248,7 @@ export const TOOLS: ToolMeta[] = [
     icon: 'Zap',
     keywords: ['electricity bill calculator pakistan', 'wapda bill estimate'],
   },
+  ...NEW_TOOLS,
 ]
 
 export const getTool = (slug: string) => TOOLS.find((t) => t.slug === slug)

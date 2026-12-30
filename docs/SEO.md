@@ -89,7 +89,7 @@ section would only repeat the tool description, it is not written.
 
 | Requirement | Implementation |
 | --- | --- |
-| Crawlable HTML | 44 routes prerendered at build time (`scripts/prerender.mjs`) |
+| Crawlable HTML | 237 routes prerendered at build time (`scripts/prerender.mjs`) |
 | Unique titles/descriptions | Shared route table + automated uniqueness check in `scripts/check-links.mjs` |
 | Canonicals | Absolute, trailing-slash, generated per route and re-applied client-side |
 | Sitemap | Generated from the same route table as the pages; every URL verified to exist |

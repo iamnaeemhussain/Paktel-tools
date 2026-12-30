@@ -29,7 +29,9 @@ export async function heicToJpegBlob(file: File, quality: number): Promise<Blob>
 
 /** Decode any browser-supported image into an offscreen canvas (bounded by maxPixels to avoid freezes). */
 export async function decodeToCanvas(file: Blob, maxPixels = 40_000_000): Promise<DecodedImage> {
-  const img = await loadImage(file)
+  // HEIC/HEIF needs an explicit WebAssembly decoder; browsers cannot open it natively.
+  const blob = file instanceof File && isHeic(file) ? await heicToJpegBlob(file, 0.95) : file
+  const img = await loadImage(blob)
   const width = img.naturalWidth || img.width
   const height = img.naturalHeight || img.height
   if (!width || !height) throw new Error('The image has no dimensions and may be corrupted.')
@@ -45,7 +47,7 @@ export async function decodeToCanvas(file: Blob, maxPixels = 40_000_000): Promis
   if (!ctx) throw new Error('Canvas is not available in this browser.')
   ctx.imageSmoothingQuality = 'high'
   ctx.drawImage(img, 0, 0)
-  return { canvas, width, height, type: file.type }
+  return { canvas, width, height, type: blob.type || file.type }
 }
 
 export function outputFileName(name: string, ext: string) {

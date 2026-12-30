@@ -11,9 +11,21 @@ Things only the account/domain owner can do. Everything else in the project is c
 2. **Deploy to Cloudflare Pages** following `docs/DEPLOYMENT.md` (build `npm run build`,
    output `dist`), point `pak-tel.com` at it, and enable “Always Use HTTPS”.
 3. **Run the manual tests** in `docs/QA-REPORT.md` §2 and the network inspection in §3 in a
-   real browser. This is the only outstanding verification step.
+   real browser. This is the only outstanding verification step. Pay particular attention to
+   the microphone (voice recorder), MediaRecorder (video trim/compress) and Web Audio
+   (audio conversion) paths, and to `Permissions-Policy: microphone=(self)` in
+   `public/_headers` — a stricter policy would silently break the recorder.
 4. **Decide about `www`.** Canonical URLs use the apex (`https://pak-tel.com`). Redirect the
    other hostname to it so there is exactly one indexable host.
+
+## Optional, after launch
+
+* **Browser share data.** Add real traffic data before deciding which of the 211 tools deserve
+  content depth or internal-link priority. No keyword volumes are claimed anywhere in the repo.
+* **Local AI tools.** Intentionally absent: on-device transcription or segmentation needs a
+  40–200 MB model download from a third-party CDN, which would break the “no external requests”
+  privacy claim. If you accept that trade-off later, bundle the model as a static asset and
+  update the privacy policy first.
 
 ## When you are ready to monetise (AdSense)
 

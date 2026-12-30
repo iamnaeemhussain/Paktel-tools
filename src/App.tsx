@@ -14,6 +14,7 @@ import { DisclaimerPage } from './pages/legal/DisclaimerPage'
 import { CookiePolicyPage } from './pages/legal/CookiePolicyPage'
 import { NotFoundPage } from './pages/legal/NotFoundPage'
 import { TOOLS } from './data/tools'
+import { CATEGORIES } from './data/site'
 
 function ToolRoute({ slug }: { slug: string }) {
   return (
@@ -34,11 +35,13 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
-        <Route path="image-tools" element={<CategoryPage slug="image-tools" />} />
-        <Route path="pdf-tools" element={<CategoryPage slug="pdf-tools" />} />
-        <Route path="text-tools" element={<CategoryPage slug="text-tools" />} />
-        <Route path="calculators" element={<CategoryPage slug="calculators" />} />
-        <Route path="pk" element={<CategoryPage slug="pk" />} />
+        {CATEGORIES.map((category) => (
+          <Route
+            key={category.slug}
+            path={category.href.replace(/^\/|\/$/g, '')}
+            element={<CategoryPage slug={category.slug} />}
+          />
+        ))}
         <Route path="guides" element={<GuidesPage />} />
         <Route path="guides/:slug" element={<GuidePage />} />
         {TOOLS.map((tool) => (

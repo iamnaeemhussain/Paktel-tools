@@ -30,10 +30,18 @@ export function PrivacyPolicyPage() {
         <li>The names of those files.</li>
         <li>Any text you type into the word counter, character counter, JSON formatter, case converter or calculators.</li>
         <li>Your date of birth, salary, assets or electricity usage entered into a calculator.</li>
+        <li>Audio you record with the voice recorder, audio or video you convert, and the QR code details (such as a Wi-Fi password) you generate.</li>
         <li>Any account, profile or password information, because there are no accounts.</li>
       </ul>
 
-      <h2>3. Information that is unavoidably processed</h2>
+      <h2>3. Microphone and camera access</h2>
+      <p>
+        The voice recorder asks for microphone permission only when you press “Start recording”, and the audio is
+        captured, held and encoded in this browser tab. No camera or microphone stream is ever sent to a server, and no
+        tool on this site accesses your camera at all. Closing the tab ends the stream.
+      </p>
+
+      <h2>4. Information that is unavoidably processed</h2>
       <p>
         Like every website, our hosting provider processes technical information in order to deliver pages: your IP
         address, the page requested, the time of the request, the referring page, and your browser’s user-agent string.
@@ -45,7 +53,7 @@ export function PrivacyPolicyPage() {
         separate from the file your browser reads from your own disk.
       </p>
 
-      <h2>4. Analytics</h2>
+      <h2>5. Analytics</h2>
       <p>
         <strong>Current status: no analytics service is active on this site.</strong> If we enable Google Analytics 4 in
         future, it will be configured with IP anonymisation, advertising features disabled, and only after you grant
@@ -57,7 +65,7 @@ export function PrivacyPolicyPage() {
         events are limited to things like “tool opened” and “processing completed”.
       </p>
 
-      <h2>5. Advertising and Google AdSense</h2>
+      <h2>6. Advertising and Google AdSense</h2>
       <p>
         <strong>Current status: no advertising is displayed on this site at the time of writing.</strong> The site is
         prepared for Google AdSense, and this section explains what happens once advertising is enabled.
@@ -92,7 +100,7 @@ export function PrivacyPolicyPage() {
         </li>
       </ul>
 
-      <h2>6. Cookies and local storage</h2>
+      <h2>7. Cookies and local storage</h2>
       <p>
         We use browser local storage to remember your consent choice (a key named <code>paktel-consent</code>). That is
         currently the only storage this site sets. Advertising and analytics cookies, when enabled, are described in the{' '}
@@ -100,7 +108,7 @@ export function PrivacyPolicyPage() {
         settings.
       </p>
 
-      <h2>7. Legal bases and your rights</h2>
+      <h2>8. Legal bases and your rights</h2>
       <p>
         For visitors in the European Economic Area and the United Kingdom, we rely on legitimate interests for delivering
         the site securely (server logs), and on your consent for any optional analytics or advertising cookies. For
@@ -120,39 +128,39 @@ export function PrivacyPolicyPage() {
         about you. To make a request, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
       </p>
 
-      <h2>8. Children</h2>
+      <h2>9. Children</h2>
       <p>
         This site is not directed at children under 13, and we do not knowingly collect personal information from them.
         The tools contain no chat, upload or account features.
       </p>
 
-      <h2>9. Data retention</h2>
+      <h2>10. Data retention</h2>
       <p>
         Files and text never reach us, so there is nothing to retain. Hosting and, if enabled, analytics data are retained
         only for the periods set by those providers, typically days to a few months for logs and up to 14 months for
         analytics.
       </p>
 
-      <h2>10. International transfers</h2>
+      <h2>11. International transfers</h2>
       <p>
         The site is served through a global content delivery network, which means page requests may be handled in a data
         centre near you. When advertising or analytics are enabled, those providers may process data outside your
         country under their own transfer safeguards.
       </p>
 
-      <h2>11. Security</h2>
+      <h2>12. Security</h2>
       <p>
         The site is served over HTTPS and applies restrictive security headers. Because file processing happens in your
         browser, there is no server-side file storage to breach. We still recommend keeping your browser up to date.
       </p>
 
-      <h2>12. Changes to this policy</h2>
+      <h2>13. Changes to this policy</h2>
       <p>
         Material changes will be reflected in the “last updated” date and, for significant changes, noted on the homepage
         for a reasonable period. Continuing to use the site after a change means you accept the updated policy.
       </p>
 
-      <h2>13. Contact</h2>
+      <h2>14. Contact</h2>
       <p>
         Privacy questions: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. We respond to data requests within the period
         required by applicable law.

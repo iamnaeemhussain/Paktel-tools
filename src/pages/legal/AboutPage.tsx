@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { LegalLayout } from './LegalLayout'
 import { SITE } from '../../data/site'
+import { TOOLS } from '../../data/tools'
 
 export function AboutPage() {
   return (
@@ -11,8 +12,9 @@ export function AboutPage() {
     >
       <h2>What this site is</h2>
       <p>
-        Pak-Tel Digital Tools is a free online toolbox. It offers converters, resizers, compressors, text utilities and
-        everyday calculators — twenty-four working tools, each on its own page, each free to use without an account.
+        Pak-Tel Digital Tools is a free online toolbox. It offers image and PDF converters, audio and video tools, text
+        and developer utilities, colour and QR generators, archive tools and everyday calculators — {TOOLS.length}{' '}
+        working tools, each on its own page, each free to use without an account.
       </p>
       <p>
         The site is deliberately narrow in scope: digital utilities, nothing else. There are no telecom packages, SIM

@@ -1,67 +1,17 @@
-import { lazy, Suspense } from 'react'
+import { Suspense } from 'react'
 import { useParams, Navigate } from 'react-router-dom'
 import { Loader2 } from 'lucide-react'
 import { ToolLayout } from '../../components/tools/ToolLayout'
 import { TOOL_CONTENT } from '../../data/toolContentIndex'
 import { TOOLS } from '../../data/tools'
-
-const registry: Record<string, React.LazyExoticComponent<React.ComponentType>> = {
-  'heic-to-jpg': lazy(() => import('../../tools/image/HeicToJpgTool').then((m) => ({ default: m.HeicToJpgTool }))),
-  'image-resizer': lazy(() => import('../../tools/image/ImageResizerTool').then((m) => ({ default: m.ImageResizerTool }))),
-  'image-compressor': lazy(() => import('../../tools/image/ImageCompressorTool').then((m) => ({ default: m.ImageCompressorTool }))),
-  'png-to-jpg': lazy(() =>
-    import('../../tools/image/FormatConverterTool').then((m) => ({
-      default: () => (
-        <m.FormatConverterTool accept=".png,image/png" outputFormat="image/jpeg" outputExt="jpg" allowBackground />
-      ),
-    })),
-  ),
-  'jpg-to-png': lazy(() =>
-    import('../../tools/image/FormatConverterTool').then((m) => ({
-      default: () => <m.FormatConverterTool accept=".jpg,.jpeg,image/jpeg" outputFormat="image/png" outputExt="png" qualityEnabled={false} />,
-    })),
-  ),
-  'webp-to-jpg': lazy(() =>
-    import('../../tools/image/FormatConverterTool').then((m) => ({
-      default: () => <m.FormatConverterTool accept=".webp,image/webp" outputFormat="image/jpeg" outputExt="jpg" />,
-    })),
-  ),
-  'passport-photo-resizer': lazy(() =>
-    import('../../tools/image/PassportPhotoTool').then((m) => ({ default: m.PassportPhotoTool })),
-  ),
-  'pdf-compressor': lazy(() => import('../../tools/pdf/PdfCompressorTool').then((m) => ({ default: m.PdfCompressorTool }))),
-  'jpg-to-pdf': lazy(() => import('../../tools/pdf/JpgToPdfTool').then((m) => ({ default: m.JpgToPdfTool }))),
-  'merge-pdf': lazy(() => import('../../tools/pdf/MergePdfTool').then((m) => ({ default: m.MergePdfTool }))),
-  'pdf-to-jpg': lazy(() => import('../../tools/pdf/PdfToJpgTool').then((m) => ({ default: m.PdfToJpgTool }))),
-  'split-pdf': lazy(() => import('../../tools/pdf/SplitPdfTool').then((m) => ({ default: m.SplitPdfTool }))),
-  'rotate-pdf': lazy(() => import('../../tools/pdf/RotatePdfTool').then((m) => ({ default: m.RotatePdfTool }))),
-  'word-counter': lazy(() => import('../../tools/text/WordCounterTool').then((m) => ({ default: m.WordCounterTool }))),
-  'character-counter': lazy(() => import('../../tools/text/CharacterCounterTool').then((m) => ({ default: m.CharacterCounterTool }))),
-  'json-formatter': lazy(() => import('../../tools/text/JsonFormatterTool').then((m) => ({ default: m.JsonFormatterTool }))),
-  'case-converter': lazy(() => import('../../tools/text/CaseConverterTool').then((m) => ({ default: m.CaseConverterTool }))),
-  'qr-code-generator': lazy(() => import('../../tools/text/QrCodeGeneratorTool').then((m) => ({ default: m.QrCodeGeneratorTool }))),
-  'age-calculator': lazy(() => import('../../tools/calc/AgeCalculatorTool').then((m) => ({ default: m.AgeCalculatorTool }))),
-  'percentage-calculator': lazy(() =>
-    import('../../tools/calc/PercentageCalculatorTool').then((m) => ({ default: m.PercentageCalculatorTool })),
-  ),
-  'date-duration-calculator': lazy(() =>
-    import('../../tools/calc/DateDurationCalculatorTool').then((m) => ({ default: m.DateDurationCalculatorTool })),
-  ),
-  'salary-tax-calculator': lazy(() =>
-    import('../../tools/calc/SalaryTaxCalculatorTool').then((m) => ({ default: m.SalaryTaxCalculatorTool })),
-  ),
-  'zakat-calculator': lazy(() => import('../../tools/calc/ZakatCalculatorTool').then((m) => ({ default: m.ZakatCalculatorTool }))),
-  'electricity-bill-calculator': lazy(() =>
-    import('../../tools/calc/ElectricityBillCalculatorTool').then((m) => ({ default: m.ElectricityBillCalculatorTool })),
-  ),
-}
+import { TOOL_COMPONENTS } from '../../tools/registry'
 
 export function ToolPage({ slug: slugProp }: { slug?: string }) {
   const { slug: paramSlug = '' } = useParams()
   const slug = slugProp ?? paramSlug
   const tool = TOOLS.find((t) => t.slug === slug)
   const content = TOOL_CONTENT[slug]
-  const Component = registry[slug]
+  const Component = TOOL_COMPONENTS[slug]
 
   if (!tool || !content || !Component) return <Navigate to="/404/" replace />
 

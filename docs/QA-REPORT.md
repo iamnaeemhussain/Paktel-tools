@@ -15,9 +15,9 @@ Everything below is either (a) automated and reproducible from this repository, 
 | --- | --- | --- |
 | TypeScript strict build | `npx tsc -b` | **PASS** — 0 errors |
 | Lint | `npx oxlint src` | **PASS** — 0 warnings, 0 errors |
-| Logic tests (dates, tax slabs) | `npm test` | **PASS** — 9/9 |
-| Prerender all routes | `npm run build` | **PASS** — 44 routes + 404 rendered |
-| Link / SEO audit | `npm run audit:links` | **PASS** — 45 pages, 44 link targets, 0 broken links, 0 orphans, 0 duplicate titles, 0 duplicate descriptions, 1 H1 per page, sitemap complete |
+| Logic tests (dates, tax slabs, MD5, CSV, cron, words, maths, units) | `npm test` | **PASS** — 17/17 |
+| Prerender all routes | `npm run build` | **PASS** — 237 routes + 404 rendered |
+| Link / SEO audit | `npm run audit:links` | **PASS** — 238 pages, 237 link targets, 0 broken links, 0 orphans, 0 duplicate titles, 0 duplicate descriptions, 0 over-long titles, 1 H1 per page, sitemap complete |
 
 ### Logic test detail
 
@@ -31,6 +31,14 @@ Everything below is either (a) automated and reproducible from this repository, 
 ✓ TY2026 surcharge applies above Rs 10 million     (12M → 3,381,000 + 304,290 = 3,685,290)
 ✓ TY2027 slabs apply reduced rates and no surcharge
 ✓ tax is monotonic and never negative
+✓ md5 matches published test vectors           (RFC 1321 vectors, incl. 200-byte input)
+✓ CSV parser handles quotes, embedded commas and newlines
+✓ CSV parser supports alternative delimiters and empty input
+✓ cron descriptions read back common patterns
+✓ number to words covers both numbering systems (international + lakh/crore)
+✓ loan calculator matches the standard amortisation formula
+✓ compound interest, margin and markup maths are correct
+✓ unit converter factors round-trip            (inch↔cm, tola↔gram)
 ```
 
 The TY2026 assertions are cross-checked against the published worked examples for the
@@ -67,6 +75,34 @@ Legend: **A** = covered automatically (prerender/logic), **M** = manual procedur
 | Zakat | A (2.5%, nisab maths) | A (no nisab price → prompt) | — | — | — | — | A |
 | Electricity | M | A (0 units) | — | — | — | — | A + M |
 
+### Phase-2 tool families (187 additional tools)
+
+Every family below shares one verified component, so a fix or a validation rule applies to
+all of its pages at once. “A” means the code path is exercised by typecheck, prerender and
+logic tests; “M” means a real browser and real files are required.
+
+| Family | Pages | Validation / guards | Status |
+| --- | --- | --- | --- |
+| Image format converters (12) | PNG/HEIC/AVIF/BMP/GIF/SVG → JPG/PNG/WebP | accept filter, HEIC decoder path, encode failure surfaced | A + M |
+| Target-size resizers (6) | 20 KB → 1 MB | binary search on quality, scale fallback, reports unreachable targets | A + M |
+| Crop / rotate / flip / border / split / square (8) | canvas transforms | pointer-drag bounds, aspect presets, ZIP for tiles | A + M |
+| Effects (5) | blur, pixelate, grayscale, brightness, filters | canvas filter support, PNG export | A + M |
+| Watermark / text / meme / circle / transparent (6) | canvas drawing | empty text guarded, colour sampling, tolerance slider | A + M |
+| Metadata / base64 / colour / palette / compare (7) | EXIF parse, re-encode | no-EXIF state, 4 MB base64 guard, clipboard fallback | A + M |
+| PDF page ops (5) | extract, remove, organise, crop, rotate | range parser errors, “would remove every page” guard | A + M |
+| PDF annotation (4) | page numbers, watermark, text, signature | WinAnsi rejection message, empty-text guard | A + M |
+| PDF metadata / text / images (9) | view, edit, remove, TXT/MD/HTML, PNG, images→PDF | encrypted/corrupt detection, no-text-layer message | A + M |
+| Text operations (23) | case, clean-up, dedupe, sort, extract, lorem | empty input, invalid find string, 5 000-word cap | A |
+| Text codecs (10) | base64, URL, entities, hex, ROT13, XML | decode errors reported per encoding | A |
+| JSON/CSV/YAML (4) | two-way conversion | quote/escape handling tested; YAML subset documented | A |
+| Developer tools (12) | hash, UUID, password, JWT, timestamp, regex, cron, diff, colour, TS types | MD5 and cron tested; invalid pattern and token errors surfaced | A + M |
+| Calculators (36) | money, health, units, dates, number words | formulas unit-tested; divide-by-zero and invalid dates guarded | A |
+| Audio (12) | MP3/WAV conversion, trim, join, speed, volume, fade, recorder | decode failure message, mic permission error, sample-rate join | A + M |
+| Video (5) | trim, compress, mute, extract audio, info | MediaRecorder support check, real-time progress, duration guard | M (real browser required) |
+| Documents (2) | text→PDF, CSV viewer | Latin-only font rejection, quoting handled | A + M |
+| QR and barcode (12) | Wi-Fi, vCard, WhatsApp, SMS, call, map, email, event, EAN-13, UPC, CODE128 | payload builders, check-digit rejection | A + M |
+| Archive (2) | create ZIP, unzip | encrypted archive message, duplicate-name handling | A + M |
+
 ### Manual test procedure (owner, before launch — ~30 minutes)
 
 Run in Chrome and Safari, desktop and one phone:
@@ -80,7 +116,15 @@ Run in Chrome and Safari, desktop and one phone:
 7. **Age Calculator** — a leap-day birth date, and a future reference date.
 8. **Salary Tax** — 150,000/month in TY2026 and TY2027; figures must differ and match the slab table shown.
 9. **Zakat / Electricity** — one realistic household scenario each; check the assumption notes.
-10. **Privacy check** — see §3.
+10. **Audio conversion** — WAV → MP3 at 192 kbps; play the result and confirm duration and pitch are unchanged. Check progress messaging.
+11. **Audio trimmer** — trim 10 seconds from a 60-second file; verify the exported length.
+12. **Voice recorder** — allow microphone access, record 10 seconds, stop, convert to MP3. Deny permission once to confirm the error message appears.
+13. **Video trimmer** — 20-second MP4, trim 5–12 s; confirm the output plays, is roughly 7 s long, and that the tab stayed foreground.
+14. **Video to MP3** — extract audio from an MP4; if the direct decode fails, confirm the real-time fallback message appears and completes.
+15. **QR family** — generate a Wi-Fi code and scan it with a phone; generate an EAN-13 with a wrong check digit to confirm the error.
+16. **ZIP round trip** — zip 5 files, open the result in the unzip tool, compare sizes and names.
+17. **Hash / JWT / regex** — compare a SHA-256 with `shasum -a 256`; decode a real JWT and confirm the expiry flag.
+18. **Privacy check** — see §3, repeated on one audio and one video tool.
 
 ---
 
@@ -135,7 +179,7 @@ and the passport-photo crop is adjusted with sliders rather than a drag handle.
 
 | Requirement | Status |
 | --- | --- |
-| Functional, original tools | PASS — 24 working tools |
+| Functional, original tools | PASS — 211 working tools, each with its own page and original copy |
 | Navigation and consistent branding | PASS |
 | About page with genuine detail | PASS |
 | Contact information | **Action required** — confirm `hello@pak-tel.com` is a real, monitored mailbox (`src/data/site.ts`) |

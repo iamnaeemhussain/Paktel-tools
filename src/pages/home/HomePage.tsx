@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { ArrowRight, Search, ShieldCheck, Zap, WifiOff, Gauge, Calculator, Image as ImageIcon, FileText, Type, Flag } from 'lucide-react'
+import { ArrowRight, Search, ShieldCheck, Zap, WifiOff, Gauge } from 'lucide-react'
 import { TOOLS, toolsByCategory } from '../../data/tools'
 import { CATEGORIES } from '../../data/site'
 import { ToolCard } from '../../components/ui/ToolCard'
@@ -9,14 +9,6 @@ import { FAQList } from '../../components/ui/FAQ'
 import { GUIDES } from '../../data/guides'
 import { Icon } from '../../components/ui/Icon'
 import { ButtonLink } from '../../components/ui/Button'
-
-const CATEGORY_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
-  'image-tools': ImageIcon,
-  'pdf-tools': FileText,
-  'text-tools': Type,
-  calculators: Calculator,
-  pk: Flag,
-}
 
 const HOME_FAQS = [
   {
@@ -61,25 +53,14 @@ export function HomePage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-slate-950">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.16]"
-          style={{
-            backgroundImage:
-              'linear-gradient(to right, #ffffff22 1px, transparent 1px), linear-gradient(to bottom, #ffffff22 1px, transparent 1px)',
-            backgroundSize: '56px 56px',
-            maskImage: 'radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%)',
-            WebkitMaskImage: 'radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%)',
-          }}
-          aria-hidden="true"
-        />
+      <section className="hero-mesh hero-grid relative overflow-hidden">
         <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-14 sm:px-6 sm:pb-20 sm:pt-20">
           <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-slate-300">
             <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
             100% browser-based · your files never leave your device
           </p>
           <h1 className="mt-5 max-w-3xl text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
-            Free tools for everyday <span className="text-blue-400">digital life</span>.
+            Free tools for everyday <span className="text-gradient">digital life</span>.
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-300">
             Convert, resize, compress and merge files — plus text utilities and calculators. No sign-up, no uploads, no
@@ -182,8 +163,37 @@ export function HomePage() {
           </div>
         </Section>
 
+        <Section
+          id="categories"
+          title="Browse by category"
+          subtitle="Eleven focused collections — every tool works the same way: your input stays in your browser."
+        >
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {CATEGORIES.map((cat) => {
+              const count = toolsByCategory(cat.slug).length
+              return (
+                <Link
+                  key={cat.slug}
+                  to={cat.href}
+                  className="card-hover group flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-4"
+                >
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-slate-900 text-white">
+                    <Icon name={cat.icon} className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="flex items-baseline gap-2">
+                      <span className="font-semibold text-slate-900 group-hover:text-blue-800">{cat.name}</span>
+                      <span className="text-xs font-medium text-slate-400">{count}</span>
+                    </span>
+                    <span className="mt-1 block text-sm leading-relaxed text-slate-600">{cat.blurb}</span>
+                  </span>
+                </Link>
+              )
+            })}
+          </div>
+        </Section>
+
         {CATEGORIES.map((cat) => {
-          const CatIcon = CATEGORY_ICONS[cat.slug]
           const tools = toolsByCategory(cat.slug)
           return (
             <Section
@@ -192,17 +202,22 @@ export function HomePage() {
               title={cat.name}
               subtitle={cat.blurb}
               moreHref={cat.href}
-              moreLabel={`All ${cat.name.toLowerCase()}`}
+              moreLabel={`All ${tools.length} ${cat.name.toLowerCase()}`}
             >
               <div className="mb-4 flex items-center gap-2 text-sm text-slate-500">
-                <CatIcon className="h-4 w-4 text-blue-600" aria-hidden="true" />
+                <Icon name={cat.icon} className="h-4 w-4 text-blue-600" aria-hidden="true" />
                 {tools.length} tools · {cat.slug === 'pk' ? 'Pakistan-specific, with sources' : 'runs entirely in your browser'}
               </div>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {tools.map((tool) => (
+                {tools.slice(0, 6).map((tool) => (
                   <ToolCard key={tool.slug} tool={tool} />
                 ))}
               </div>
+              {tools.length > 6 && (
+                <Link to={cat.href} className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:underline">
+                  View all {tools.length} {cat.name.toLowerCase()} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              )}
             </Section>
           )
         })}

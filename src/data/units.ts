@@ -1,0 +1,133 @@
+export type UnitDef = { id: string; label: string; factor: number }
+
+export type UnitCategory = { id: string; label: string; units: UnitDef[]; note?: string }
+
+/** Conversion factors are expressed relative to the category's base unit. */
+export const UNIT_CATEGORIES: UnitCategory[] = [
+  {
+    id: 'length',
+    label: 'Length',
+    units: [
+      { id: 'mm', label: 'Millimetres (mm)', factor: 0.001 },
+      { id: 'cm', label: 'Centimetres (cm)', factor: 0.01 },
+      { id: 'm', label: 'Metres (m)', factor: 1 },
+      { id: 'km', label: 'Kilometres (km)', factor: 1000 },
+      { id: 'in', label: 'Inches (in)', factor: 0.0254 },
+      { id: 'ft', label: 'Feet (ft)', factor: 0.3048 },
+      { id: 'yd', label: 'Yards (yd)', factor: 0.9144 },
+      { id: 'mi', label: 'Miles (mi)', factor: 1609.344 },
+      { id: 'nmi', label: 'Nautical miles', factor: 1852 },
+    ],
+  },
+  {
+    id: 'weight',
+    label: 'Weight and mass',
+    units: [
+      { id: 'mg', label: 'Milligrams (mg)', factor: 0.000001 },
+      { id: 'g', label: 'Grams (g)', factor: 0.001 },
+      { id: 'kg', label: 'Kilograms (kg)', factor: 1 },
+      { id: 't', label: 'Metric tonnes (t)', factor: 1000 },
+      { id: 'oz', label: 'Ounces (oz)', factor: 0.028349523125 },
+      { id: 'lb', label: 'Pounds (lb)', factor: 0.45359237 },
+      { id: 'st', label: 'Stone (st)', factor: 6.35029318 },
+      { id: 'tola', label: 'Tola (South Asia)', factor: 0.0116638125 },
+    ],
+    note: 'One tola is defined as 11.6638125 grams, the traditional South Asian gold and silver unit.',
+  },
+  {
+    id: 'area',
+    label: 'Area',
+    units: [
+      { id: 'm2', label: 'Square metres (m²)', factor: 1 },
+      { id: 'km2', label: 'Square kilometres (km²)', factor: 1_000_000 },
+      { id: 'cm2', label: 'Square centimetres (cm²)', factor: 0.0001 },
+      { id: 'ft2', label: 'Square feet (ft²)', factor: 0.09290304 },
+      { id: 'yd2', label: 'Square yards (yd²)', factor: 0.83612736 },
+      { id: 'acre', label: 'Acres', factor: 4046.8564224 },
+      { id: 'hectare', label: 'Hectares', factor: 10_000 },
+      { id: 'marla', label: 'Marla (272.25 ft²)', factor: 25.29285264 },
+      { id: 'kanal', label: 'Kanal (20 marla)', factor: 505.8570528 },
+    ],
+    note: 'Marla and kanal use the standard Pakistani survey value of 272.25 ft² per marla. Local practice can differ slightly — verify with your land documents.',
+  },
+  {
+    id: 'volume',
+    label: 'Volume',
+    units: [
+      { id: 'ml', label: 'Millilitres (ml)', factor: 0.001 },
+      { id: 'l', label: 'Litres (L)', factor: 1 },
+      { id: 'm3', label: 'Cubic metres (m³)', factor: 1000 },
+      { id: 'tsp', label: 'Teaspoons (US)', factor: 0.00492892159 },
+      { id: 'tbsp', label: 'Tablespoons (US)', factor: 0.0147867648 },
+      { id: 'cup', label: 'Cups (US)', factor: 0.2365882365 },
+      { id: 'floz', label: 'Fluid ounces (US)', factor: 0.0295735296 },
+      { id: 'gal', label: 'Gallons (US)', factor: 3.785411784 },
+      { id: 'galuk', label: 'Gallons (UK)', factor: 4.54609 },
+    ],
+  },
+  {
+    id: 'speed',
+    label: 'Speed',
+    units: [
+      { id: 'mps', label: 'Metres per second (m/s)', factor: 1 },
+      { id: 'kmh', label: 'Kilometres per hour (km/h)', factor: 0.277777778 },
+      { id: 'mph', label: 'Miles per hour (mph)', factor: 0.44704 },
+      { id: 'knot', label: 'Knots', factor: 0.514444444 },
+      { id: 'fps', label: 'Feet per second (ft/s)', factor: 0.3048 },
+    ],
+  },
+  {
+    id: 'data',
+    label: 'Data storage',
+    units: [
+      { id: 'b', label: 'Bytes (B)', factor: 1 },
+      { id: 'kb', label: 'Kilobytes (KB, 1000 B)', factor: 1000 },
+      { id: 'kib', label: 'Kibibytes (KiB, 1024 B)', factor: 1024 },
+      { id: 'mb', label: 'Megabytes (MB, 1000²)', factor: 1_000_000 },
+      { id: 'mib', label: 'Mebibytes (MiB, 1024²)', factor: 1_048_576 },
+      { id: 'gb', label: 'Gigabytes (GB, 1000³)', factor: 1_000_000_000 },
+      { id: 'gib', label: 'Gibibytes (GiB, 1024³)', factor: 1_073_741_824 },
+      { id: 'tb', label: 'Terabytes (TB, 1000⁴)', factor: 1_000_000_000_000 },
+    ],
+    note: 'Drive makers use decimal units (1 GB = 1000 MB) while operating systems often show binary units. Both are listed here.',
+  },
+  {
+    id: 'time',
+    label: 'Time',
+    units: [
+      { id: 'ms', label: 'Milliseconds', factor: 0.001 },
+      { id: 's', label: 'Seconds', factor: 1 },
+      { id: 'min', label: 'Minutes', factor: 60 },
+      { id: 'h', label: 'Hours', factor: 3600 },
+      { id: 'd', label: 'Days', factor: 86_400 },
+      { id: 'wk', label: 'Weeks', factor: 604_800 },
+      { id: 'mo', label: 'Months (30 days)', factor: 2_592_000 },
+      { id: 'yr', label: 'Years (365 days)', factor: 31_536_000 },
+    ],
+  },
+  {
+    id: 'pressure',
+    label: 'Pressure',
+    units: [
+      { id: 'pa', label: 'Pascals (Pa)', factor: 1 },
+      { id: 'kpa', label: 'Kilopascals (kPa)', factor: 1000 },
+      { id: 'bar', label: 'Bar', factor: 100_000 },
+      { id: 'psi', label: 'Pounds per square inch (psi)', factor: 6894.757293 },
+      { id: 'atm', label: 'Atmospheres (atm)', factor: 101_325 },
+      { id: 'mmhg', label: 'Millimetres of mercury (mmHg)', factor: 133.322387415 },
+    ],
+  },
+  {
+    id: 'energy',
+    label: 'Energy',
+    units: [
+      { id: 'j', label: 'Joules (J)', factor: 1 },
+      { id: 'kj', label: 'Kilojoules (kJ)', factor: 1000 },
+      { id: 'cal', label: 'Calories (cal)', factor: 4.184 },
+      { id: 'kcal', label: 'Kilocalories (kcal)', factor: 4184 },
+      { id: 'wh', label: 'Watt hours (Wh)', factor: 3600 },
+      { id: 'kwh', label: 'Kilowatt hours (kWh)', factor: 3_600_000 },
+      { id: 'btu', label: 'British thermal units (BTU)', factor: 1055.05585262 },
+    ],
+  },
+]

@@ -41,18 +41,31 @@ export function ToolLayout({
         items={[{ label: category.name, href: categoryPath(tool.category) }, { label: tool.name }]}
       />
 
-      <header className="mt-4">
-        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-blue-700">
-          <Icon name={tool.icon} className="h-4 w-4" aria-hidden="true" />
-          {category.name}
+      <header className="mt-4 max-w-3xl">
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            to={categoryPath(tool.category)}
+            className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-white uppercase hover:bg-slate-800"
+          >
+            <Icon name={tool.icon} className="h-3 w-3" aria-hidden="true" />
+            {category.name}
+          </Link>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-800">
+            <ShieldCheck className="h-3 w-3" aria-hidden="true" /> Runs in your browser
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600">
+            Free · no sign-up
+          </span>
         </div>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{tool.name}</h1>
-        <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-600">{tool.description}</p>
+        <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{tool.name}</h1>
+        <p className="mt-3 text-base leading-relaxed text-slate-600">{tool.description}</p>
       </header>
 
-      <div className="mt-6 rounded-3xl border border-slate-200 bg-white p-4 shadow-[0_2px_20px_-8px_rgba(15,23,42,0.15)] sm:p-6">
-        {children}
-        {showPrivacy && <PrivacyNote />}
+      <div className="surface mt-6 overflow-hidden rounded-3xl border border-slate-200 sm:p-6">
+        <div className="p-4 sm:p-0">
+          {children}
+          {showPrivacy && <PrivacyNote />}
+        </div>
       </div>
 
       <AdSlot slotId={`tool-${tool.slug}`} />
