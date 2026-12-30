@@ -1,0 +1,12 @@
+# ads.txt — Pak-Tel Digital Tools
+#
+# No advertising network is authorised yet, so no seller records are listed.
+# Publishing an invented publisher ID would be worse than publishing nothing.
+#
+# When Google AdSense approves the site, the owner must add the exact line shown
+# in AdSense → Sites → ads.txt, in this form (replace pub-XXXXXXXXXXXXXXXX with
+# the real publisher ID from the account, digits only):
+#
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+#
+# Do not guess this value. An incorrect ads.txt file can suppress ad serving.
