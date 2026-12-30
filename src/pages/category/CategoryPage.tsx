@@ -13,10 +13,18 @@ import { toolsByCategory } from '../../data/tools'
 import { GUIDES } from '../../data/guides'
 
 const GUIDE_MAP: Record<string, string[]> = {
-  'image-tools': ['how-to-convert-heic-to-jpg', 'resize-image-to-50kb', 'resize-photo-for-online-application'],
+  'image-tools': [
+    'jpg-png-webp-which-format',
+    'resize-images-for-websites',
+    'how-to-convert-heic-to-jpg',
+    'compress-image-to-100kb',
+    'resize-image-to-50kb',
+    'resize-photo-for-online-application',
+  ],
   'pdf-tools': ['compress-pdf-without-losing-quality', 'combine-images-into-one-pdf', 'merge-pdf-files'],
-  'text-tools': [],
-  calculators: [],
+  'text-tools': ['format-and-validate-json', 'base64-explained'],
+  'developer-tools': ['format-and-validate-json', 'base64-explained'],
+  calculators: ['calculate-percentages'],
   pk: [],
 }
 

@@ -13,6 +13,8 @@ import { TermsPage } from './pages/legal/TermsPage'
 import { DisclaimerPage } from './pages/legal/DisclaimerPage'
 import { CookiePolicyPage } from './pages/legal/CookiePolicyPage'
 import { NotFoundPage } from './pages/legal/NotFoundPage'
+import { AppPage } from './pages/app/AppPage'
+import { OfflinePage } from './pages/app/OfflinePage'
 import { TOOLS } from './data/tools'
 import { CATEGORIES } from './data/site'
 
@@ -43,6 +45,8 @@ export default function App() {
           />
         ))}
         <Route path="guides" element={<GuidesPage />} />
+        <Route path="app" element={<AppPage />} />
+        <Route path="offline" element={<OfflinePage />} />
         <Route path="guides/:slug" element={<GuidePage />} />
         {TOOLS.map((tool) => (
           <Route key={tool.slug} path={tool.path.replace(/^\/|\/$/g, '')} element={<ToolRoute slug={tool.slug} />} />

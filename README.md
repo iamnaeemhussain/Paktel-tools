@@ -1,6 +1,6 @@
 # Pak-Tel Digital Tools
 
-Free, privacy-first browser utilities for **https://pak-tel.com/** — 211 working tools across 11 categories, original guides, technical SEO, and a ready-to-activate advertising framework.
+Free, privacy-first browser utilities for **https://pak-tel.com/** — 208 working tools across 11 categories, original guides, technical SEO, and a ready-to-activate advertising framework.
 
 Every file operation (image conversion, resizing, PDF merging, audio encoding, video trimming, zipping, QR generation) happens **inside the visitor's browser**. There is no upload endpoint anywhere in this project, and no server-side component to deploy.
 
@@ -51,7 +51,7 @@ npm run audit:links # static QA over dist/ (links, canonicals, titles, orphans, 
 1. `tsc -b` — typecheck (fails the build on any type error).
 2. `vite build` — client bundle into `dist/`.
 3. `vite build --ssr src/entry-server.tsx` — SSR bundle in `dist-ssr/`.
-4. `node scripts/prerender.mjs` — renders all 237 routes to static HTML, injects per-route
+4. `node scripts/prerender.mjs` — renders all 245 routes to static HTML, injects per-route
    `<title>`, description, canonical, Open Graph and robots tags, writes `dist/sitemap.xml`
    and `dist/404.html`, then deletes `dist-ssr/`.
 
@@ -92,7 +92,7 @@ src/
     ui/               # Button, Icon registry, ToolCard, FAQ, Breadcrumbs, Section
     ads/AdSlot.tsx    # consent-gated, renders nothing until a real ID exists
     consent/          # ConsentBanner (essential vs optional)
-  data/               # tool registry (211 entries), route metadata, guides, copy
+  data/               # tool registry (208 entries), route metadata, guides, copy
     tools.ts          # hand-written tools + NEW_TOOLS from toolFamilies.ts
     toolFamilies.ts   # generated-family metadata (name, SEO copy, detail, limits)
     toolContentAuto.ts# long-form content built from each tool's own metadata
@@ -118,7 +118,7 @@ src/
 
 ## 4. Design system
 
-One visual language across all 211 tools, taken from the brand mark: deep navy (`ink`), warm gold
+One visual language across all 208 tools, taken from the brand mark: deep navy (`ink`), warm gold
 (`gold`) and ivory (`sand`), with Manrope for display type and Inter for UI and body text. Both
 fonts are self-hosted variable files (`@fontsource-variable`), so there is no Google Fonts request.
 
@@ -138,7 +138,7 @@ Everything a page needs is a small set of primitives in `src/index.css`:
 Tool pages share one shell: breadcrumb, category + privacy chips, display heading, lede, then a
 `.workbench` card that contains the interactive tool, followed by the step list, long-form content,
 FAQs and a sticky sidebar. Because the primitives live in one file, a change to a button or a field
-applies to all 211 tools at once — no per-tool styling drift.
+applies to all 208 tools at once — no per-tool styling drift.
 
 ---
 
@@ -158,15 +158,15 @@ See `docs/QA-REPORT.md` for the network-inspection procedure and results, and th
 
 ## 6. SEO implementation
 
-* 237 prerendered HTML routes with crawler-visible content (no JavaScript required).
-* 211 tool pages, each with unique `<title>`, meta description, H1 and long-form content
+* 245 prerendered HTML routes with crawler-visible content (no JavaScript required).
+* 208 tool pages, each with unique `<title>`, meta description, H1 and long-form content
   (introduction, how it works, when to use it, limits, privacy, FAQs, related tools).
 * Titles capped at 65 characters and descriptions at 158 by the generator, enforced by `scripts/check-links.mjs`.
 * One `<h1>` per page; semantic `header`/`nav`/`main`/`footer`/`article`/`section`.
 * Canonical URL on every page, absolute and slash-normalised.
-* Breadcrumb navigation plus `BreadcrumbList` structured data; `SoftwareApplication` on tool pages; `WebSite` on the homepage.
+* Breadcrumb navigation plus `BreadcrumbList` structured data written into the static HTML; `SoftwareApplication` on tool pages; `WebSite` + `Organization` on the homepage; `Article` on guides.
 * `sitemap.xml` generated from the same route table as the pages, so it cannot drift.
-* `robots.txt` allows everything and points to the sitemap; `/404/` is `noindex`.
+* `robots.txt` allows everything and points to the sitemap; `/404/` and the offline fallback `/offline/` are `noindex` and absent from the sitemap.
 * Internal linking: every tool links to its category, related tools, relevant guides, privacy policy and the verification guide. Category pages list every tool in the category and are filterable in the browser.
 
 `docs/SEO.md` covers keyword research, search intent, content standards and the post-launch workflow.

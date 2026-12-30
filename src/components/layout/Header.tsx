@@ -5,6 +5,7 @@ import { CATEGORIES } from '../../data/site'
 import { TOOLS, toolsByCategory } from '../../data/tools'
 import { Icon } from '../ui/Icon'
 import { SearchDialog } from './SearchDialog'
+import { InstallButton } from '../pwa/PwaUI'
 
 const PRIMARY = ['image-tools', 'pdf-tools', 'text-tools', 'calculators'] as const
 
@@ -155,6 +156,7 @@ export function Header() {
           </nav>
 
           <div className="ml-auto flex items-center gap-2">
+            <InstallButton className="hidden md:inline-flex" />
             <button
               onClick={() => setSearchOpen(true)}
               className="flex items-center gap-2 rounded-full border border-sand-300 bg-white px-3.5 py-2 text-[0.82rem] font-medium text-slate-500 shadow-[0_1px_2px_rgba(10,22,38,0.05)] transition-colors hover:border-gold-400 hover:text-ink-800"
@@ -210,6 +212,7 @@ export function Header() {
                 </div>
               ))}
               <div className="flex flex-wrap gap-4 py-3 text-sm font-semibold text-ink-800">
+                <Link to="/app/">Install app</Link>
                 <Link to="/guides/">Guides</Link>
                 <Link to="/about/">About</Link>
                 <Link to="/contact/">Contact</Link>

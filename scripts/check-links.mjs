@@ -12,6 +12,13 @@ const root = dirname(dirname(fileURLToPath(import.meta.url)))
 const dist = join(root, 'dist')
 const SITE = 'https://pak-tel.com'
 
+/**
+ * Pages that must stay out of the index: the 404 and the offline fallback.
+ * They still need a canonical and a title, but they must carry `noindex`, must
+ * not be required to have inbound links, and must not appear in the sitemap.
+ */
+const NOINDEX = new Set(['/404/', '/404.html', '/offline/'])
+
 async function walk(dir) {
   const out = []
   for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -50,6 +57,9 @@ for (const file of files) {
   if (canonical && canonical !== `${SITE}${rel === '/404.html' ? '/404/' : rel}`) fail(`${rel} canonical mismatch: ${canonical}`)
   if (h1s !== 1) fail(`${rel} has ${h1s} <h1> elements (expected 1)`)
   if (desc.length > 175) fail(`${rel} description is ${desc.length} chars (over 175)`)
+  const robots = /<meta name="robots" content="([^"]*)"/.exec(html)?.[1] ?? ''
+  if (NOINDEX.has(rel) && !robots.includes('noindex')) fail(`${rel} must be noindex (found "${robots}")`)
+  if (!NOINDEX.has(rel) && robots.includes('noindex')) fail(`${rel} is unexpectedly noindex`)
   if (title.length > 75) console.log(`  ! ${rel} title length ${title.length}`)
 
   if (titles.has(title)) fail(`duplicate title "${title}" on ${rel} and ${titles.get(title)}`)
@@ -79,7 +89,7 @@ for (const [href, count] of inbound) {
 
 // Orphan check: every page except home must be linked from at least one page
 for (const page of pages) {
-  if (page === '/' || page === '/404.html') continue
+  if (page === '/' || NOINDEX.has(page)) continue
   if (!inbound.has(page)) fail(`orphan page (no internal links point to it): ${page}`)
 }
 
@@ -87,8 +97,11 @@ for (const page of pages) {
 const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8')
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
 for (const page of pages) {
-  if (page === '/404.html' || page === '/404/') continue
+  if (NOINDEX.has(page)) continue
   if (!locs.includes(`${SITE}${page}`)) fail(`sitemap missing ${page}`)
+}
+for (const page of NOINDEX) {
+  if (locs.includes(`${SITE}${page}`)) fail(`sitemap must not list noindex page ${page}`)
 }
 for (const loc of locs) {
   const path = loc.replace(SITE, '')

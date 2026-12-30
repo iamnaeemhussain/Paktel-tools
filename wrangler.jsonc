@@ -1,0 +1,37 @@
+{
+  // Cloudflare Workers static-assets deployment for https://pak-tel.com
+  //
+  // This file exists for two reasons:
+  //
+  // 1. It stops `wrangler deploy` from "auto-configuring" the project. Without a
+  //    Wrangler config, wrangler detects Vite and installs @cloudflare/vite-plugin,
+  //    rewrites vite.config.ts and re-runs `npm run build` inside the platform's
+  //    repo. That second build routes the SSR bundle through the plugin, which
+  //    emits dist-ssr/assets/entry-server-<hash>.js instead of the
+  //    dist-ssr/entry-server.js that scripts/prerender.mjs imports — so the
+  //    prerender step died with ERR_MODULE_NOT_FOUND.
+  //
+  // 2. It declares the site as prerendered static assets: no Worker script, no
+  //    server-side rendering at request time. Every page in ./dist is real HTML
+  //    written at build time.
+  //
+  // _headers and _redirects (public/_headers, public/_redirects → dist/) are
+  // supported natively for Workers static assets, so the CSP, caching and 301
+  // rules keep working without a Worker script.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "paktel-tools",
+  "compatibility_date": "2026-12-17",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    // The build writes the whole prerendered site here (see scripts/build.sh).
+    "directory": "./dist",
+    // Unknown paths must return the prerendered 404.html with a real 404 status.
+    // "single-page-application" would answer 200 with index.html, which Google
+    // treats as a soft 404 and which would make every typo'd URL indexable.
+    "not_found_handling": "404-page",
+    // /merge-pdf/ is served from merge-pdf/index.html; /404.html stays /404.html.
+    "html_handling": "auto-trailing-slash"
+  }
+}

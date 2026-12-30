@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom'
 import { SITE } from '../../data/site'
 import { getRouteMeta } from '../../data/routes'
 import { TOOLS } from '../../data/tools'
+import { CATEGORIES } from '../../data/site'
 
 function setMeta(attr: 'name' | 'property', key: string, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`)
@@ -72,7 +73,11 @@ export function Seo() {
     setMeta('name', 'twitter:image', `${SITE.url}/og-image.png`)
     setMeta('name', 'twitter:title', meta.title)
     setMeta('name', 'twitter:description', meta.description)
-    setMeta('name', 'robots', path === '/404/' ? 'noindex, follow' : 'index, follow')
+    setMeta('name', 'robots', path === '/404/' || path === '/offline/' ? 'noindex, follow' : 'index, follow')
+
+    // The build already wrote a BreadcrumbList into this page's static HTML. Drop it
+    // before injecting the client copy so the document never carries two.
+    document.querySelectorAll('script[data-ld="breadcrumb"]').forEach((node) => node.remove())
 
     const segments = path.split('/').filter(Boolean)
     const tool = TOOLS.find((t) => t.path === path)
@@ -84,12 +89,16 @@ export function Seo() {
             '@type': 'BreadcrumbList',
             itemListElement: [
               { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
-              ...segments.map((seg, i) => ({
-                '@type': 'ListItem',
-                position: i + 2,
-                name: tool && i === segments.length - 1 ? tool.name : titleiseSegment(seg),
-                item: `${SITE.url}/${segments.slice(0, i + 1).join('/')}/`,
-              })),
+              ...segments.map((seg, i) => {
+                const partial = `/${segments.slice(0, i + 1).join('/')}/`
+                const category = CATEGORIES.find((c) => c.href === partial || c.slug === seg)
+                return {
+                  '@type': 'ListItem',
+                  position: i + 2,
+                  name: tool && i === segments.length - 1 ? tool.name : category ? category.name : titleiseSegment(seg),
+                  item: `${SITE.url}${partial}`,
+                }
+              }),
             ],
           }
         : null,

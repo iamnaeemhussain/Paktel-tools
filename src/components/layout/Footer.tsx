@@ -95,6 +95,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/app/" className={link}>
+                  Install the app
+                </Link>
+              </li>
+              <li>
                 <Link to="/privacy-policy/" className={link}>
                   Privacy policy
                 </Link>

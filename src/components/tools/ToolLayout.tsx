@@ -8,6 +8,7 @@ import { getTool, TOOLS, categoryPath } from '../../data/tools'
 import { CATEGORIES } from '../../data/site'
 import { GUIDES } from '../../data/guides'
 import { Icon } from '../ui/Icon'
+import { OfflineStatusCard } from '../pwa/OfflineStatusCard'
 
 export function ToolLayout({
   slug,
@@ -155,6 +156,8 @@ export function ToolLayout({
               </ul>
             </div>
           )}
+
+          <OfflineStatusCard />
 
           <div className="rounded-2xl border border-ink-900 bg-ink-950 p-5 text-[0.85rem] text-slate-300">
             <h2 className="flex items-center gap-2 font-bold text-white">

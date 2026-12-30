@@ -29,7 +29,7 @@ Things only the account/domain owner can do. Everything else in the project is c
 
 ## Optional, after launch
 
-* **Browser share data.** Add real traffic data before deciding which of the 211 tools deserve
+* **Browser share data.** Add real traffic data before deciding which of the 208 tools deserve
   content depth or internal-link priority. No keyword volumes are claimed anywhere in the repo.
 * **Local AI tools.** Intentionally absent: on-device transcription or segmentation needs a
   40–200 MB model download from a third-party CDN, which would break the “no external requests”
@@ -81,3 +81,18 @@ Things only the account/domain owner can do. Everything else in the project is c
   could not be verified here. `docs/SEO.md` marks volumes as unavailable and lists the method
   to obtain them.
 * The site was not deployed, because no Cloudflare account access exists in this environment.
+
+## Installable app
+
+15. **Install and test on real devices** — Android Chrome, Samsung Internet, iOS Safari,
+    Windows Chrome/Edge, macOS Chrome/Safari, desktop Firefox. The expected behaviour for
+    each is in `docs/QA-REPORT.md` §8.2. Record anything that does not match.
+16. **Lighthouse on the deployed URL** — run on `/`, `/image-compressor/`, `/pdf-tools/` and
+    one guide. Confirm “Installable”, no service-worker errors, and record LCP / INP / CLS.
+    INP only becomes meaningful with real traffic; use the field report in Search Console
+    once it has data.
+17. **DevTools Application panel** — Manifest (no icon warnings), Service Workers
+    (activated), Cache Storage (`pak-tel-*` caches populated), Storage usage matching `/app/`.
+18. **After a deploy**, open the site in a tab you left open and confirm the
+    “A new version of Pak-Tel Tools is available” notice appears instead of the page
+    changing underneath you.

@@ -36,6 +36,10 @@ foundations, not a promise.
 | PDF assembly | merge pdf, combine pdf files, jpg to pdf | tool | all | `/merge-pdf/`, `/jpg-to-pdf/` |
 | PDF extraction | pdf to jpg, split pdf, rotate pdf | tool | all | three dedicated pages |
 | Writing utilities | word counter, character counter, case converter | tool | all | `/word-counter/` etc. |
+| Format choice | jpg vs png, png vs webp, which image format | info + tool | all | `/guides/jpg-png-webp-which-format/` |
+| Web image sizing | image size for website, hero image dimensions | info | all | `/guides/resize-images-for-websites/` |
+| JSON work | format json, fix invalid json, json validator | tool + how-to | all | `/json-formatter/`, `/guides/format-and-validate-json/` |
+| Encoding | what is base64, decode base64 | info + tool | all | `/guides/base64-explained/`, `/base64-decoder/` |
 | Developer utilities | json formatter, json validator online | tool | all | `/json-formatter/` |
 | QR codes | free qr code generator, wifi qr code | tool | all | `/qr-code-generator/` |
 | Age / dates | age calculator, days between dates, percentage calculator | tool | all | three calculator pages |
@@ -89,21 +93,21 @@ section would only repeat the tool description, it is not written.
 
 | Requirement | Implementation |
 | --- | --- |
-| Crawlable HTML | 237 routes prerendered at build time (`scripts/prerender.mjs`) |
+| Crawlable HTML | 245 routes prerendered at build time (`scripts/prerender.mjs`): 208 tool pages, 11 category hubs, 15 guides, 9 trust pages, home, 404 |
 | Unique titles/descriptions | Shared route table + automated uniqueness check in `scripts/check-links.mjs` |
 | Canonicals | Absolute, trailing-slash, generated per route and re-applied client-side |
-| Sitemap | Generated from the same route table as the pages; every URL verified to exist |
+| Sitemap | Generated from the same route table as the pages; every URL verified to exist — 244 URLs (`/404/` and `/offline/` excluded) |
 | robots.txt | `Allow: /`, sitemap reference, no crawl-delay |
 | Status codes | Static hosting returns 200 for real pages, 404.html for unknown paths |
 | Redirects | `_redirects` fixes missing trailing slashes and retires legacy telecom URLs |
 | Breadcrumbs | Visible component + `BreadcrumbList` JSON-LD |
-| Structured data | `WebSite` (home), `BreadcrumbList` (all), `SoftwareApplication` (tools) |
+| Structured data | `WebSite` + `Organization` (home), `BreadcrumbList` (all), `SoftwareApplication` (tools), `Article` (guides) |
 | Social metadata | Open Graph + Twitter card tags on every page |
 | Mobile | Mobile-first layout, 44 px touch targets, no horizontal scroll at 360 px |
-| Performance | Route-level code splitting; heavy libraries dynamic-imported; no web fonts (system stack) |
+| Performance | Route-level code splitting; heavy libraries dynamic-imported and excluded from the service-worker precache; self-hosted variable fonts (Manrope + Inter, Latin `woff2`, `font-display: swap`, preloaded) |
 | Images | No decorative raster images on landing pages; canvas previews are generated locally |
-| No duplicate indexables | One canonical URL per page, no parameterised duplicates |
-| No accidental noindex | Checked automatically; only `/404/` is `noindex` |
+| No duplicate indexables | One canonical URL per page, no parameterised duplicates, no second “app” URL (PWA `start_url` is `/`) |
+| No accidental noindex | Checked automatically; `/404/` and `/offline/` are `noindex, follow` and absent from the sitemap |
 
 Structured data deliberately excludes `AggregateRating`, `Review`, `FAQPage` markup with
 hidden content, prices and availability, because none of those would be truthful.
@@ -114,9 +118,9 @@ hidden content, prices and availability, because none of those would be truthful
 
 ```
 Home
- ├─ category pages (5) ────────── every tool in the category
+ ├─ category pages (11) ───────── every tool in the category
  ├─ popular tools (8)
- └─ guides (3 on home, all on /guides/)
+ └─ guides (3 on home, all 15 on /guides/)
 
 Tool page
  ├─ breadcrumb → category → home
@@ -134,6 +138,54 @@ Footer (site-wide): all categories, popular tools, trust pages, sitemap
 
 `npm run audit:links` fails the build check if any page is orphaned, if any internal link
 points to a non-existent page, or if the sitemap and the pages disagree.
+
+---
+
+## 4a. Page inventory and the keyword map
+
+* `docs/KEYWORD-MAP.md` is **generated** by `node scripts/keyword-map.mjs` from the built
+  `dist/` output. It lists every tool page with its primary keyword (the slug — the phrase
+  the page is built to answer), secondary terms taken from the title, H1 and description,
+  and empty volume/difficulty columns for the owner to fill from a verified export.
+  Because it is generated, it cannot drift from what is published.
+* Guides are listed separately with the tool each supports, so every informational page has
+  a commercial counterpart and every tool page has an informational one.
+* The “country variants deliberately not built” table records the decisions *not* taken:
+  no per-country duplicates of universal tools, no `hreflang` without translated content.
+
+## 4b. Content depth on tool pages
+
+Every tool page is assembled from the same ordered skeleton, but the substance differs per
+tool and per category:
+
+| Block | Source of the content |
+| --- | --- |
+| Intro (2 paragraphs) | The tool’s own detail line plus a category-specific privacy explanation |
+| How it works | Mechanism paragraph per category (canvas, PDF worker, Web Crypto, Web Audio…) |
+| When this tool helps | Category use cases, tool name woven in |
+| Limits worth knowing | `tool.limit` where the tool defines one, otherwise the category ceiling |
+| Formats, sizes and browser support | Per-category: accepted inputs, output, required APIs, practical size ceiling |
+| Troubleshooting | Per-category failure modes with the fix, plus tool-specific notes on hand-written pages |
+| FAQs | 3–5 questions per tool, answered in one or two sentences |
+| Related tools / privacy / guides | Generated from the category tree |
+
+Hand-written pages (image, PDF, text and calculator families) keep their own steps, examples
+and FAQs; the formats and troubleshooting blocks are spliced in before their privacy section
+so no page is missing them.
+
+There is a deliberate ceiling on length: the median tool page is ~790 words and the longest
+hand-written page ~1,540. Padding a page past what the tool needs would be filler, which the
+brief forbids.
+
+## 4c. SEO for the installed app
+
+| Risk | Decision |
+| --- | --- |
+| The app competing with the site for the same queries | One domain, one canonical per page. `start_url` is `/` and `scope` is `/`; there is no `/app-shell` duplicate. |
+| The offline fallback being indexed as a version of a tool | `/offline/` is `noindex, follow`, excluded from the sitemap, and never linked from a tool page except while offline. |
+| Content only reachable inside the installed app | The site is fully prerendered; the app is the same pages plus caching. Nothing is install-gated. |
+| Install prompts harming Core Web Vitals or UX | The prompt is a small inline button in the header/footer/`/app/`, never a modal over a tool; it does not shift layout (fixed-size slot). |
+| Tempting “download our app” doorway pages | Not built. `/app/` is the single page that explains installation, and it is genuinely useful to a visitor whose browser does not show a prompt. |
 
 ---
 
@@ -168,3 +220,37 @@ points to a non-existent page, or if the sitemap and the pages disagree.
 * Manipulate engagement metrics.
 * Publish AI-generated filler without review.
 * Claim guaranteed rankings or guaranteed AdSense approval.
+
+---
+
+## 6. What the category leaders do — and what we copy or refuse
+
+Reviewed as a reader, not scraped: TinyWow, iLovePDF, iLoveIMG, Online-Convert,
+Calculator.net. Structural observations only; no text, layouts or assets are reused.
+
+| Site | What works | What we deliberately do differently |
+| --- | --- | --- |
+| TinyWow | Instant tool-first pages, no signup, clear free limits | Their limits exist because processing happens on their servers. Ours has no daily cap, because the work happens on your device. |
+| iLovePDF | Strong category hubs, related-tool rails, formats stated up front | We keep the hub-and-rail structure and the format clarity, but never gate a download behind an account or an “upgrade”. |
+| iLoveIMG | Batch-first interface, before/after size visible | Same visibility of output size; no watermark on free output. |
+| Online-Convert | Enormous format matrix, long-tail coverage | We cover common conversions and say plainly when a format is not supported instead of generating a thin page for every permutation. |
+| Calculator.net | Genuine reference depth, formulas shown, no clutter | We show the formula and assumptions on every calculator page, and put a review date where rates change (Pakistan tax, zakat, electricity). |
+
+Anti-patterns explicitly not implemented: empty tool pages that only exist to hold a
+keyword, doorway pages for country or size permutations, mass-generated articles, copied or
+spun competitor text, hidden text, cloaking, redirect chains, duplicate titles, tools that
+fail silently, intrusive interstitials, fake ratings or testimonials, indexed internal search
+URLs, calculators with unverified figures, and privacy claims that the code does not support.
+
+## 7. Roadmap
+
+| Phase | Scope | State |
+| --- | --- | --- |
+| 1 | Foundations: prerendered routing, canonicals, sitemap, robots, breadcrumbs, JSON-LD, 404, headers | Done |
+| 2 | Tool depth: per-tool content, FAQs, formats, troubleshooting, examples | Done |
+| 3 | Authority: guides per category, keyword map, trust pages, privacy methodology | Done (15 guides) |
+| 4 | Installable app: manifest, icons, service worker, offline UX, `/app/` page | Done |
+| 5 | Launch and measurement: Search Console, Lighthouse on the live URL, field Core Web Vitals, refresh loop | Owner — see `docs/OWNER-ACTIONS.md` |
+
+No phase promises rankings or AdSense approval. Phases 1–4 are code and content; phase 5 is
+measurement, and it cannot start until the site is deployed.

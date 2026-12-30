@@ -16,8 +16,8 @@ Everything below is either (a) automated and reproducible from this repository, 
 | TypeScript strict build | `npx tsc -b` | **PASS** — 0 errors |
 | Lint | `npx oxlint src` | **PASS** — 0 warnings, 0 errors |
 | Logic tests (dates, tax slabs, MD5, CSV, cron, words, maths, units) | `npm test` | **PASS** — 17/17 |
-| Prerender all routes | `npm run build` | **PASS** — 237 routes + 404 rendered |
-| Link / SEO audit | `npm run audit:links` | **PASS** — 238 pages, 237 link targets, 0 broken links, 0 orphans, 0 duplicate titles, 0 duplicate descriptions, 0 over-long titles, 1 H1 per page, sitemap complete |
+| Prerender all routes | `npm run build` | **PASS** — 245 routes + 404 rendered |
+| Link / SEO audit | `npm run audit:links` | **PASS** — 246 pages, 248 link targets, 0 broken links, 0 orphans, 0 duplicate titles, 0 duplicate descriptions, 0 over-long titles, 1 H1 per page, sitemap complete (244 URLs, `/404/` and `/offline/` excluded and asserted noindex) |
 
 ### Logic test detail
 
@@ -181,7 +181,7 @@ and the passport-photo crop is adjusted with sliders rather than a drag handle.
 
 | Requirement | Status |
 | --- | --- |
-| Functional, original tools | PASS — 211 working tools, each with its own page and original copy |
+| Functional, original tools | PASS — 208 working tools, each with its own page and original copy |
 | Navigation and consistent branding | PASS |
 | About page with genuine detail | PASS |
 | Contact information | **Action required** — confirm `hello@pak-tel.com` is a real, monitored mailbox (`src/data/site.ts`) |
@@ -201,7 +201,7 @@ No approval is promised or implied; Google decides eligibility independently.
 
 ## 6. Performance notes
 
-* No web fonts (system stack) → no render-blocking font requests, no CLS from font swap.
+* Self-hosted variable fonts only (Manrope + Inter, Latin `woff2`, preloaded, `font-display: swap`) — no third-party font requests and no layout shift from a late swap, because the fallback metrics are matched.
 * Route-level code splitting; heavy libraries are separate chunks loaded on demand:
 
 | Chunk | Size (gzip) | Loaded when |
@@ -239,7 +239,67 @@ misrepresented.
 
 ---
 
-## 8. Outstanding items
+## 8. PWA and offline testing matrix
+
+Static evidence in this repository is verified by command; anything requiring a real device
+is listed as an owner step with the exact buttons to press. No device test is claimed here.
+
+### 8.1 What is verified in the build
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Manifest is valid JSON and every referenced icon exists | `node -e "JSON.parse(require('fs').readFileSync('dist/manifest.webmanifest'))"` + file existence loop | 11 icons, 8 shortcuts, all present |
+| Every shortcut URL is prerendered | `ls dist/<shortcut>/index.html` | 8/8 |
+| Service worker precaches only same-origin site assets | inspect `PRECACHE` array in `dist/sw.js` | 74 URLs, no external hosts |
+| No heavy library in the precache | grep the array for `heic2any|pdfjs|pdflib|lamejs` | 0 hits |
+| Cache names are versioned and old caches deleted on activate | read `dist/sw.js` | `pak-tel-<hash>`, `pak-tel-runtime-<hash>`, delete loop over `pak-tel-*` |
+| `/offline/` cannot be indexed | grep built HTML | `noindex, follow` present, absent from sitemap |
+| `/manifest.webmanifest` content type and caching | `public/_headers` | `application/manifest+json`, `no-cache` |
+| Service worker served from root scope | `public/_headers` | `Service-Worker-Allowed: /`, `Cache-Control: no-cache` |
+| Start URL resolves without a redirect | `dist/index.html` exists at `/` | 200 |
+
+### 8.2 Device matrix (owner, ~20 minutes)
+
+Install, then open `/app/` and confirm the status grid reports connection, cache, install
+state and version.
+
+| Platform | Install path | Expected result | Offline check |
+| --- | --- | --- | --- |
+| Android — Chrome 120+ | Menu → “Add to Home screen”, or the header button | Standalone window, correct icon and name | Airplane mode → shell, nav and `/app/` load; a precached tool opens; a heavy tool shows “available after first online use” |
+| Android — Samsung Internet | Menu → “Add page to” → Home screen | Opens in standalone | Same as above |
+| iOS 16.4+ — Safari | Share → “Add to Home Screen” | Standalone, no browser chrome, splash uses background colour | Airplane mode → shell loads, offline page for uncached routes |
+| iOS — Chrome/Firefox | No install support | `/app/` shows Safari instructions instead of a broken button | Not applicable (no service worker install on that engine) |
+| Windows — Chrome/Edge | Address-bar install icon, or header button | App window, Start-menu entry, shortcut list in the jump list | Disconnect → cached pages open, uncached tool shows the offline notice |
+| macOS — Chrome 120+ / Safari 17+ | Install icon / File → “Add to Dock” | Standalone window | Same as Windows |
+| Desktop Firefox | No install prompt | `/app/` explains Firefox lacks install support | Service worker still caches: offline browsing works without installation |
+
+### 8.3 Lighthouse checklist (owner, on the deployed URL)
+
+1. Run Lighthouse in Chrome DevTools (mobile, default throttling) on `/`, `/image-compressor/`, `/pdf-tools/`, `/guides/merge-pdf-files/`.
+2. Installability: “Installable” / no manifest warnings, no service-worker errors in the Application panel.
+3. Performance targets: LCP ≤ 2.5 s, INP ≤ 200 ms (measured in the field, not the lab), CLS ≤ 0.1.
+4. Accessibility ≥ 95, Best Practices ≥ 95, SEO ≥ 95.
+5. Application panel: Manifest → icons render, no warnings; Service Workers → status “activated and is running”, “Update on reload” off for the real test; Cache Storage → both `pak-tel-*` caches populated; Storage → usage figure matches `/app/`.
+6. Toggle “Offline” in the Network panel, reload `/`, then visit a tool page that was precached and one that was not — behaviour must match the lists on `/app/`.
+
+---
+
+## 9. Content and indexation checks
+
+| Check | Threshold | Result |
+| --- | --- | --- |
+| Word count per tool page (rendered text, excluding boilerplate) | ≥ 450 words, target 600–900 | median ≈ 790, minimum 457 |
+| Duplicate `<title>` or description | zero | zero |
+| One `<h1>` per page | exactly one | one, the tool name |
+| Canonical present and absolute | every page | every page |
+| Section order on tool pages | tool → how to use → formats → troubleshooting → FAQ → privacy → related | enforced by `buildContent()`; hand-written pages get the shared sections spliced before privacy |
+| Guides linked to their tool and back | every guide | 15/15 |
+| Sitemap covers every indexable page | count matches prerendered routes minus `noindex` | 244 URLs vs 245 routes (`/404/`, `/offline/` excluded) |
+| Keyword inventory matches the build | regenerated from `dist` | `docs/KEYWORD-MAP.md`, 208 tool pages |
+
+---
+
+## 10. Outstanding items
 
 1. Confirm the contact email address exists.
 2. Deploy to Cloudflare Pages and run the verification checklist in `docs/DEPLOYMENT.md`.
@@ -248,3 +308,6 @@ misrepresented.
 5. Obtain the real AdSense publisher ID → `ads.txt` + `site.ts`; consider a certified CMP.
 6. Verify the domain in Search Console and submit the sitemap.
 7. Re-check Pakistan tax and electricity figures after the next Finance Act / NEPRA notification.
+8. Install the app on each device row in §8.2 and record the result.
+9. Run Lighthouse on the deployed URL and record the four scores plus the three Core Web Vitals.
+10. Fill the volume/difficulty columns in `docs/KEYWORD-MAP.md` from a verified Keyword Planner export (never publish the numbers on the site).
