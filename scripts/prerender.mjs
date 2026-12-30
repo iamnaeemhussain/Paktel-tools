@@ -17,12 +17,28 @@ const root = dirname(dirname(fileURLToPath(import.meta.url)))
 const dist = join(root, 'dist')
 const SITE_URL = 'https://pak-tel.com'
 
-const { render, ROUTE_META, ALL_PATHS } = await import(join(root, 'dist-ssr/entry-server.js'))
+const { render, ROUTE_META, ALL_PATHS, SITE } = await import(join(root, 'dist-ssr/entry-server.js'))
 
 const template = await readFile(join(dist, 'index.html'), 'utf8')
 
 const escapeHtml = (s) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+
+/**
+ * Site-wide entity, emitted into the static HTML so crawlers see the brand logo
+ * without running JavaScript.
+ */
+const organisationLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE.name,
+  url: SITE.url,
+  logo: `${SITE.url}/logo.png`,
+  image: `${SITE.url}/og-image.png`,
+  email: SITE.email,
+  description:
+    'Free, privacy-first browser tools for images, PDFs, audio, video, QR codes and everyday calculations. Files are processed on the visitor’s device and never uploaded.',
+})
 
 function headFor(path, meta) {
   const url = `${SITE_URL}${path}`
@@ -45,7 +61,10 @@ function headFor(path, meta) {
     `<meta name="twitter:image" content="${SITE_URL}/og-image.png" />`,
     `<meta name="twitter:title" content="${escapeHtml(meta.title)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(meta.description)}" />`,
-  ].join('\n    ')
+    path === '/' ? `<script type="application/ld+json">${organisationLd}</script>` : '',
+  ]
+    .filter(Boolean)
+    .join('\n    ')
 }
 
 // Strip the tags we regenerate per route (keeps index.html readable in dev).

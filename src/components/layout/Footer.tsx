@@ -10,11 +10,19 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
-            <Link to="/" className="flex items-center gap-2.5">
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-white text-sm font-black text-slate-900">
-                PT
-              </span>
-              <span className="text-[15px] font-bold text-white">Pak-Tel Digital Tools</span>
+            <Link to="/" className="inline-block" aria-label="Pak-Tel Digital Tools — home">
+              <picture>
+                <source srcSet="/logo.webp" type="image/webp" />
+                <img
+                  src="/logo.png"
+                  alt="Pak-Tel Digital Tools"
+                  width={132}
+                  height={140}
+                  className="h-[140px] w-[132px] object-contain"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed">
               Free tools for everyday digital life. Every file is processed in your browser — nothing is uploaded to our
