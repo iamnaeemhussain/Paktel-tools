@@ -112,17 +112,17 @@ export function FormatConverterTool({
           <div className="grid gap-4 sm:grid-cols-2">
             {qualityEnabled && (
               <Field label={`${outputExt.toUpperCase()} quality — ${quality}%`} htmlFor="fmt-quality">
-                <input id="fmt-quality" type="range" min={50} max={100} value={quality} onChange={(e) => setQuality(Number(e.target.value))} className="w-full accent-blue-600" />
+                <input id="fmt-quality" type="range" min={50} max={100} value={quality} onChange={(e) => setQuality(Number(e.target.value))} className="w-full accent-[var(--color-gold-600)]" />
               </Field>
             )}
             {allowBackground && outputFormat === 'image/jpeg' && (
               <Field label="Background colour" htmlFor="fmt-bg" hint="Transparent areas are filled with this colour in JPG.">
                 <div className="flex items-center gap-2">
-                  <input id="fmt-bg" type="color" value={background} onChange={(e) => setBackground(e.target.value)} className="h-10 w-14 cursor-pointer rounded-lg border border-slate-300" />
+                  <input id="fmt-bg" type="color" value={background} onChange={(e) => setBackground(e.target.value)} className="h-10 w-14 cursor-pointer rounded-lg border border-sand-300" />
                   <input aria-label="Background hex value" value={background} onChange={(e) => setBackground(e.target.value)} className={`${inputClass} w-32 font-mono uppercase`} />
                   <div className="flex gap-1">
                     {['#ffffff', '#000000', '#f1f5f9'].map((c) => (
-                      <button key={c} onClick={() => setBackground(c)} aria-label={`Use background ${c}`} className="h-8 w-8 rounded-md border border-slate-300" style={{ background: c }} />
+                      <button key={c} onClick={() => setBackground(c)} aria-label={`Use background ${c}`} className="h-8 w-8 rounded-md border border-sand-300" style={{ background: c }} />
                     ))}
                   </div>
                 </div>
@@ -145,14 +145,14 @@ export function FormatConverterTool({
 
           {error && <Alert tone="error">{error}</Alert>}
 
-          <ul className="divide-y divide-slate-100 overflow-hidden rounded-xl border border-slate-200 bg-white">
+          <ul className="divide-y divide-sand-200 overflow-hidden rounded-xl border border-sand-200 bg-white">
             {items.map((item) => (
               <li key={item.id} className="flex items-center gap-3 p-3">
-                <div className="h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-slate-100">
+                <div className="h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-sand-100">
                   {item.preview && <img src={item.preview} alt={`Preview of ${item.file.name}`} className="h-full w-full object-cover" />}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium text-slate-900">{item.file.name}</p>
+                  <p className="truncate text-sm font-medium text-ink-900">{item.file.name}</p>
                   <p className="text-xs text-slate-500">
                     {formatBytes(item.file.size)}
                     {item.output && (

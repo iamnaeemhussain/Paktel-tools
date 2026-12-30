@@ -15,14 +15,17 @@ export function LegalLayout({
   crumb: string
 }) {
   return (
-    <div className="mx-auto max-w-3xl px-4 pb-16 pt-5 sm:px-6">
-      <Breadcrumbs items={[{ label: crumb }]} />
-      <header className="mt-4">
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{title}</h1>
-        <p className="mt-3 text-lg leading-relaxed text-slate-600">{lede}</p>
-        <p className="mt-2 text-xs text-slate-500">Last updated: {updated}</p>
-      </header>
-      <div className="prose-tool mt-6">{children}</div>
+    <div className="page">
+      <div className="shell max-w-3xl pt-5">
+        <Breadcrumbs items={[{ label: crumb }]} />
+        <header className="mt-5">
+          <p className="eyebrow">Site information</p>
+          <h1 className="h-display mt-3 text-[2.1rem] text-ink-900 sm:text-[2.5rem]">{title}</h1>
+          <p className="mt-3 text-[1.02rem] leading-relaxed text-slate-600">{lede}</p>
+          <p className="mt-3 text-xs text-slate-500">Last updated: {updated}</p>
+        </header>
+        <div className="prose-tool mt-8">{children}</div>
+      </div>
     </div>
   )
 }

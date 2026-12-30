@@ -113,10 +113,10 @@ export function PdfAnnotateTool({ mode }: { mode: Mode }) {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-sand-200 bg-sand-50 p-3">
         <span className="grid h-10 w-10 place-items-center rounded-lg bg-rose-50 text-xs font-bold text-rose-700">PDF</span>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold text-slate-900">{file.name}</p>
+          <p className="truncate text-sm font-semibold text-ink-900">{file.name}</p>
           <p className="text-xs text-slate-500">{pages} page{pages === 1 ? '' : 's'} · {formatBytes(file.size)}</p>
         </div>
         <Button variant="ghost" size="sm" onClick={() => { setFile(null); setOutput(null) }}>Change file</Button>
@@ -135,11 +135,11 @@ export function PdfAnnotateTool({ mode }: { mode: Mode }) {
                 if (!f) return
                 setSignature({ bytes: await f.arrayBuffer(), type: f.type === 'image/png' ? 'png' : 'jpg' })
               }}
-              className="block w-full text-sm text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-blue-600 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-white"
+              className="block w-full text-sm text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-ink-900 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-white"
             />
           </Field>
           <Field label={`Signature opacity — ${opacity}%`} htmlFor="sig-opacity">
-            <input id="sig-opacity" type="range" min={20} max={100} value={opacity} onChange={(e) => setOpacity(Number(e.target.value))} className="w-full accent-blue-600" />
+            <input id="sig-opacity" type="range" min={20} max={100} value={opacity} onChange={(e) => setOpacity(Number(e.target.value))} className="w-full accent-[var(--color-gold-600)]" />
           </Field>
           <Alert tone="info">The signature is placed on page 1, bottom-right. Move it afterwards with any PDF reader if needed.</Alert>
         </div>
@@ -149,7 +149,7 @@ export function PdfAnnotateTool({ mode }: { mode: Mode }) {
             <input id="ann-text" value={text} onChange={(e) => setText(e.target.value)} className={inputClass} />
           </Field>
           <Field label={`Font size — ${size} pt`} htmlFor="ann-size">
-            <input id="ann-size" type="range" min={8} max={120} value={size} onChange={(e) => setSize(Number(e.target.value))} className="w-full accent-blue-600" />
+            <input id="ann-size" type="range" min={8} max={120} value={size} onChange={(e) => setSize(Number(e.target.value))} className="w-full accent-[var(--color-gold-600)]" />
           </Field>
           <Field label="Position" htmlFor="ann-pos">
             <select id="ann-pos" value={position} onChange={(e) => setPosition(e.target.value)} className={inputClass}>
@@ -159,11 +159,11 @@ export function PdfAnnotateTool({ mode }: { mode: Mode }) {
             </select>
           </Field>
           <Field label="Colour" htmlFor="ann-color">
-            <input id="ann-color" type="color" value={color} onChange={(e) => setColor(e.target.value)} className="h-10 w-16 cursor-pointer rounded-lg border border-slate-300" />
+            <input id="ann-color" type="color" value={color} onChange={(e) => setColor(e.target.value)} className="h-10 w-16 cursor-pointer rounded-lg border border-sand-300" />
           </Field>
           {mode === 'watermark' && (
             <Field label={`Opacity — ${opacity}%`} htmlFor="ann-opacity">
-              <input id="ann-opacity" type="range" min={4} max={100} value={opacity} onChange={(e) => setOpacity(Number(e.target.value))} className="w-full accent-blue-600" />
+              <input id="ann-opacity" type="range" min={4} max={100} value={opacity} onChange={(e) => setOpacity(Number(e.target.value))} className="w-full accent-[var(--color-gold-600)]" />
             </Field>
           )}
           {mode === 'numbers' && (

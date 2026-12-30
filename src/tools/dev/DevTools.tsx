@@ -22,9 +22,9 @@ function useCopied() {
 function Row({ label, value }: { label: string; value: string }) {
   const { copied, copy } = useCopied()
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3">
+    <div className="flex items-center gap-3 rounded-xl border border-sand-200 bg-white p-3">
       <span className="w-24 shrink-0 text-xs font-semibold tracking-wide text-slate-500 uppercase">{label}</span>
-      <code className="min-w-0 flex-1 overflow-x-auto font-mono text-sm text-slate-900">{value || '—'}</code>
+      <code className="min-w-0 flex-1 overflow-x-auto font-mono text-sm text-ink-900">{value || '—'}</code>
       <Button size="sm" variant="ghost" onClick={() => copy(value, label)} aria-label={`Copy ${label}`}>
         {copied === label ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}
       </Button>
@@ -70,7 +70,7 @@ export function HashTool() {
     <div className="space-y-4">
       <div>
         <label htmlFor="hash-in" className="text-sm font-medium text-slate-700">Text to hash</label>
-        <textarea id="hash-in" value={input} onChange={(e) => setInput(e.target.value)} rows={6} placeholder="Type or paste anything…" className="scroll-slim mt-1.5 w-full rounded-xl border border-slate-300 p-3 font-mono text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none" />
+        <textarea id="hash-in" value={input} onChange={(e) => setInput(e.target.value)} rows={6} placeholder="Type or paste anything…" className="scroll-slim mt-1.5 w-full rounded-xl border border-sand-300 p-3 font-mono text-sm focus:border-gold-500 focus:ring-2 focus:ring-gold-100 focus:outline-none" />
       </div>
       <label className="flex items-center gap-2 text-sm text-slate-700">
         <input type="checkbox" checked={upper} onChange={(e) => setUpper(e.target.checked)} className="h-4 w-4" /> Uppercase output
@@ -128,7 +128,7 @@ export function UuidTool() {
           <Button onClick={generate}><RefreshCw className="h-4 w-4" aria-hidden="true" /> Generate</Button>
         </div>
       </div>
-      <textarea readOnly value={text} rows={12} aria-label="Generated UUIDs" className="scroll-slim w-full rounded-xl border border-slate-300 bg-slate-50 p-3 font-mono text-sm" />
+      <textarea readOnly value={text} rows={12} aria-label="Generated UUIDs" className="scroll-slim w-full rounded-xl border border-sand-300 bg-sand-50 p-3 font-mono text-sm" />
       <CopyRow value={text} label="Copy all" />
       <p className="text-xs text-slate-500">Version 4 UUIDs use <code>crypto.randomUUID()</code> or <code>crypto.getRandomValues()</code> — 122 random bits, generated offline.</p>
     </div>
@@ -176,13 +176,13 @@ export function PasswordTool() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3">
-        <code className="min-w-0 flex-1 overflow-x-auto font-mono text-lg tracking-wide text-slate-900">{password || 'Select at least one character set'}</code>
+      <div className="flex items-center gap-2 rounded-xl border border-sand-200 bg-sand-50 p-3">
+        <code className="min-w-0 flex-1 overflow-x-auto font-mono text-lg tracking-wide text-ink-900">{password || 'Select at least one character set'}</code>
         <CopyRow key={counter} value={password} label="Copy" />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label={`Length — ${length} characters`} htmlFor="pw-len">
-          <input id="pw-len" type="range" min={6} max={64} value={length} onChange={(e) => setLength(Number(e.target.value))} className="w-full accent-blue-600" />
+          <input id="pw-len" type="range" min={6} max={64} value={length} onChange={(e) => setLength(Number(e.target.value))} className="w-full accent-[var(--color-gold-600)]" />
         </Field>
         <Field label="Character sets" htmlFor="pw-sets">
           <div className="grid grid-cols-2 gap-1">
@@ -233,21 +233,21 @@ export function JwtTool() {
     <div className="space-y-4">
       <div>
         <label htmlFor="jwt-in" className="text-sm font-medium text-slate-700">JWT</label>
-        <textarea id="jwt-in" value={token} onChange={(e) => setToken(e.target.value)} rows={5} placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9…" className="scroll-slim mt-1.5 w-full rounded-xl border border-slate-300 p-3 font-mono text-xs focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none" />
+        <textarea id="jwt-in" value={token} onChange={(e) => setToken(e.target.value)} rows={5} placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9…" className="scroll-slim mt-1.5 w-full rounded-xl border border-sand-300 p-3 font-mono text-xs focus:border-gold-500 focus:ring-2 focus:ring-gold-100 focus:outline-none" />
       </div>
       {decoded && 'error' in decoded && <Alert tone="error">{decoded.error}</Alert>}
       {decoded && !('error' in decoded) && (
         <>
           <div className="grid gap-3 sm:grid-cols-3">
-            <div className="rounded-xl border border-slate-200 bg-white p-3">
+            <div className="rounded-xl border border-sand-200 bg-white p-3">
               <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase">Algorithm</p>
-              <p className="font-mono text-sm text-slate-900">{String(decoded.header.alg ?? 'unknown')}</p>
+              <p className="font-mono text-sm text-ink-900">{String(decoded.header.alg ?? 'unknown')}</p>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-3">
+            <div className="rounded-xl border border-sand-200 bg-white p-3">
               <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase">Expires</p>
-              <p className="text-sm text-slate-900">{decoded.exp ? decoded.exp.toISOString() : 'No exp claim'}</p>
+              <p className="text-sm text-ink-900">{decoded.exp ? decoded.exp.toISOString() : 'No exp claim'}</p>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-3">
+            <div className="rounded-xl border border-sand-200 bg-white p-3">
               <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase">Status</p>
               <p className={`text-sm font-semibold ${decoded.expired ? 'text-rose-600' : 'text-emerald-600'}`}>
                 {decoded.expired === null ? 'Unknown' : decoded.expired ? 'Expired' : 'Not expired'}
@@ -258,7 +258,7 @@ export function JwtTool() {
             {(['header', 'payload'] as const).map((part) => (
               <div key={part}>
                 <p className="mb-1 text-sm font-medium text-slate-700 capitalize">{part}</p>
-                <pre className="scroll-slim max-h-72 overflow-auto rounded-xl border border-slate-200 bg-slate-50 p-3 font-mono text-xs">{JSON.stringify(decoded[part], null, 2)}</pre>
+                <pre className="scroll-slim max-h-72 overflow-auto rounded-xl border border-sand-200 bg-sand-50 p-3 font-mono text-xs">{JSON.stringify(decoded[part], null, 2)}</pre>
               </div>
             ))}
           </div>
@@ -297,10 +297,10 @@ export function TimestampTool() {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl border border-blue-100 bg-blue-50 p-4">
-        <p className="text-xs font-semibold tracking-wide text-blue-700 uppercase">Right now</p>
-        <p className="font-mono text-2xl font-bold text-blue-950">{Math.floor(now.getTime() / 1000)}</p>
-        <p className="text-sm text-blue-900">{now.toISOString()} · {now.toString()}</p>
+      <div className="rounded-xl border border-sand-200 bg-gold-50 p-4">
+        <p className="text-xs font-semibold tracking-wide text-ink-800 uppercase">Right now</p>
+        <p className="font-mono text-2xl font-bold text-ink-950">{Math.floor(now.getTime() / 1000)}</p>
+        <p className="text-sm text-ink-900">{now.toISOString()} · {now.toString()}</p>
       </div>
       <Field label="Timestamp, date or ISO string" htmlFor="ts-in" hint="Accepts Unix seconds, Unix milliseconds, ISO 8601 or any date string your browser understands.">
         <input id="ts-in" value={value} onChange={(e) => setValue(e.target.value)} className={inputClass} />
@@ -357,18 +357,18 @@ export function RegexTool() {
       </div>
       <div>
         <label htmlFor="re-text" className="text-sm font-medium text-slate-700">Test string</label>
-        <textarea id="re-text" value={text} onChange={(e) => setText(e.target.value)} rows={6} className="scroll-slim mt-1.5 w-full rounded-xl border border-slate-300 p-3 font-mono text-xs focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none" />
+        <textarea id="re-text" value={text} onChange={(e) => setText(e.target.value)} rows={6} className="scroll-slim mt-1.5 w-full rounded-xl border border-sand-300 p-3 font-mono text-xs focus:border-gold-500 focus:ring-2 focus:ring-gold-100 focus:outline-none" />
       </div>
       {result.error && <Alert tone="error">{result.error}</Alert>}
       <p className="text-sm text-slate-700"><strong>{result.matches.length}</strong> match{result.matches.length === 1 ? '' : 'es'} found</p>
       {result.matches.length > 0 && (
-        <div className="overflow-hidden rounded-xl border border-slate-200">
+        <div className="overflow-hidden rounded-xl border border-sand-200">
           <table className="w-full text-sm">
             <caption className="sr-only">Regular expression matches</caption>
-            <thead className="bg-slate-50 text-left text-xs tracking-wide text-slate-500 uppercase">
+            <thead className="bg-sand-50 text-left text-xs tracking-wide text-slate-500 uppercase">
               <tr><th className="px-3 py-2">Match</th><th className="px-3 py-2">Index</th><th className="px-3 py-2">Groups</th></tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-sand-200">
               {result.matches.map((m, i) => (
                 <tr key={`${m.index}-${i}`}>
                   <td className="px-3 py-2 font-mono text-xs">{m.match}</td>
@@ -428,7 +428,7 @@ export function ColorConverterTool() {
     <div className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-[160px,1fr]">
         <Field label="Colour" htmlFor="color-hex">
-          <input id="color-hex" type="color" value={hexValue} onChange={(e) => setHex(e.target.value)} className="h-24 w-full cursor-pointer rounded-xl border border-slate-300" />
+          <input id="color-hex" type="color" value={hexValue} onChange={(e) => setHex(e.target.value)} className="h-24 w-full cursor-pointer rounded-xl border border-sand-300" />
         </Field>
         <Field label="HEX value" htmlFor="color-text">
           <input id="color-text" value={hex} onChange={(e) => setHex(e.target.value)} className={`${inputClass} font-mono`} placeholder="#1d4ed8" />
@@ -444,7 +444,7 @@ export function ColorConverterTool() {
           </div>
           <div>
             <p className="mb-1.5 text-sm font-medium text-slate-700">Tints</p>
-            <div className="flex overflow-hidden rounded-lg border border-slate-200">
+            <div className="flex overflow-hidden rounded-lg border border-sand-200">
               {shades.map((s) => (
                 <div key={s} className="h-12 flex-1" style={{ background: s }} title={s} />
               ))}
@@ -507,13 +507,13 @@ export function JsonToTsTool() {
       </Field>
       <div>
         <label htmlFor="jts-in" className="text-sm font-medium text-slate-700">JSON sample</label>
-        <textarea id="jts-in" value={input} onChange={(e) => setInput(e.target.value)} rows={10} className="scroll-slim mt-1.5 w-full rounded-xl border border-slate-300 p-3 font-mono text-xs focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none" />
+        <textarea id="jts-in" value={input} onChange={(e) => setInput(e.target.value)} rows={10} className="scroll-slim mt-1.5 w-full rounded-xl border border-sand-300 p-3 font-mono text-xs focus:border-gold-500 focus:ring-2 focus:ring-gold-100 focus:outline-none" />
       </div>
       <Button onClick={generate}>Generate TypeScript</Button>
       {error && <Alert tone="error">{error}</Alert>}
       {output && (
         <>
-          <pre className="scroll-slim max-h-96 overflow-auto rounded-xl bg-slate-900 p-4 font-mono text-xs text-slate-100">{output}</pre>
+          <pre className="scroll-slim max-h-96 overflow-auto rounded-xl bg-ink-900 p-4 font-mono text-xs text-slate-100">{output}</pre>
           <CopyRow value={output} label="Copy interfaces" />
         </>
       )}
@@ -533,14 +533,14 @@ export function DiffTool() {
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="diff-a" className="text-sm font-medium text-slate-700">Original</label>
-          <textarea id="diff-a" value={left} onChange={(e) => setLeft(e.target.value)} rows={8} className="scroll-slim mt-1.5 w-full rounded-xl border border-slate-300 p-3 font-mono text-xs focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none" />
+          <textarea id="diff-a" value={left} onChange={(e) => setLeft(e.target.value)} rows={8} className="scroll-slim mt-1.5 w-full rounded-xl border border-sand-300 p-3 font-mono text-xs focus:border-gold-500 focus:ring-2 focus:ring-gold-100 focus:outline-none" />
         </div>
         <div>
           <label htmlFor="diff-b" className="text-sm font-medium text-slate-700">Changed</label>
-          <textarea id="diff-b" value={right} onChange={(e) => setRight(e.target.value)} rows={8} className="scroll-slim mt-1.5 w-full rounded-xl border border-slate-300 p-3 font-mono text-xs focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none" />
+          <textarea id="diff-b" value={right} onChange={(e) => setRight(e.target.value)} rows={8} className="scroll-slim mt-1.5 w-full rounded-xl border border-sand-300 p-3 font-mono text-xs focus:border-gold-500 focus:ring-2 focus:ring-gold-100 focus:outline-none" />
         </div>
       </div>
-      <div className="overflow-hidden rounded-xl border border-slate-200">
+      <div className="overflow-hidden rounded-xl border border-sand-200">
         <table className="w-full text-sm">
           <caption className="sr-only">Line by line differences</caption>
           <tbody>
@@ -599,18 +599,18 @@ export function CronTool() {
       {description.error ? (
         <Alert tone="error">{description.error}</Alert>
       ) : (
-        <div className="rounded-xl border border-blue-100 bg-blue-50 p-4">
-          <p className="text-xs font-semibold tracking-wide text-blue-700 uppercase">Runs</p>
-          <p className="text-lg font-semibold text-blue-950">{description.text}</p>
+        <div className="rounded-xl border border-sand-200 bg-gold-50 p-4">
+          <p className="text-xs font-semibold tracking-wide text-ink-800 uppercase">Runs</p>
+          <p className="text-lg font-semibold text-ink-950">{description.text}</p>
         </div>
       )}
-      <div className="overflow-hidden rounded-xl border border-slate-200">
+      <div className="overflow-hidden rounded-xl border border-sand-200">
         <table className="w-full text-sm">
           <caption className="sr-only">Cron fields</caption>
-          <thead className="bg-slate-50 text-left text-xs tracking-wide text-slate-500 uppercase">
+          <thead className="bg-sand-50 text-left text-xs tracking-wide text-slate-500 uppercase">
             <tr><th className="px-3 py-2">Field</th><th className="px-3 py-2">Value</th><th className="px-3 py-2">Meaning</th></tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-sand-200">
             {(description.parts ?? []).map((p, i) => (
               <tr key={i}>
                 <td className="px-3 py-2 text-slate-500">{CRON_UNITS[i]?.label}</td>

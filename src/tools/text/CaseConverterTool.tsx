@@ -91,18 +91,18 @@ export function CaseConverterTool() {
         onChange={(e) => setText(e.target.value)}
         rows={7}
         placeholder="Paste text here to convert it into every common case instantly."
-        className="w-full resize-y rounded-xl border border-slate-300 bg-white p-4 text-slate-900 shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none"
+        className="w-full resize-y rounded-xl border border-sand-300 bg-white p-4 text-ink-900 shadow-sm focus:border-gold-500 focus:ring-2 focus:ring-gold-100 focus:outline-none"
       />
 
       <div className="grid gap-3 sm:grid-cols-2">
         {conversions.map((c) => (
-          <div key={c.id} className="rounded-xl border border-slate-200 bg-white p-3">
+          <div key={c.id} className="rounded-xl border border-sand-200 bg-white p-3">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-bold uppercase tracking-wide text-slate-500">{c.label}</span>
               <button
                 onClick={() => copy(c.id, c.value)}
                 disabled={!text}
-                className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold text-blue-700 hover:bg-blue-50 disabled:opacity-40"
+                className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold text-ink-800 hover:bg-gold-50 disabled:opacity-40"
               >
                 {copied === c.id ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
                 {copied === c.id ? 'Copied' : 'Copy'}

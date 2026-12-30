@@ -69,10 +69,10 @@ export function PdfTextTool({ format }: { format: Format }) {
         <FileDropzone accept=".pdf,application/pdf" onFiles={run} title="Select a PDF" hint="Text is extracted on your device with pdf.js. Scanned pages need OCR instead." />
       ) : (
         <>
-          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-sand-200 bg-sand-50 p-3">
             <span className="grid h-10 w-10 place-items-center rounded-lg bg-rose-50 text-xs font-bold text-rose-700">PDF</span>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-semibold text-slate-900">{file.name}</p>
+              <p className="truncate text-sm font-semibold text-ink-900">{file.name}</p>
               <p className="text-xs text-slate-500">
                 {formatBytes(file.size)} · {pagesText.length} page{pagesText.length === 1 ? '' : 's'} · {perPage.toLocaleString()} words
               </p>
@@ -80,7 +80,7 @@ export function PdfTextTool({ format }: { format: Format }) {
             <Button variant="ghost" size="sm" onClick={() => { setFile(null); setText(''); setPagesText([]) }}>Change file</Button>
           </div>
           {busy && (
-            <div className="rounded-xl border border-blue-100 bg-blue-50 p-3 text-sm text-blue-800">
+            <div className="rounded-xl border border-sand-200 bg-gold-50 p-3 text-sm text-ink-900">
               <Loader2 className="mr-2 inline h-4 w-4 animate-spin" aria-hidden="true" />
               {progress || 'Extracting text…'}
             </div>
@@ -89,7 +89,7 @@ export function PdfTextTool({ format }: { format: Format }) {
           {text && (
             <>
               <label htmlFor="pdf-text" className="text-sm font-medium text-slate-700">Extracted {format === 'html' ? 'HTML' : format === 'md' ? 'Markdown' : 'text'}</label>
-              <textarea id="pdf-text" readOnly value={output} rows={14} className="scroll-slim w-full rounded-xl border border-slate-300 bg-slate-50 p-3 font-mono text-xs" />
+              <textarea id="pdf-text" readOnly value={output} rows={14} className="scroll-slim w-full rounded-xl border border-sand-300 bg-sand-50 p-3 font-mono text-xs" />
               <div className="flex flex-wrap gap-2">
                 <Button
                   onClick={async () => {

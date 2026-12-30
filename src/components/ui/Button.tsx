@@ -1,23 +1,22 @@
 import { Link } from 'react-router-dom'
 import type { ReactNode } from 'react'
 
-type Variant = 'primary' | 'secondary' | 'ghost' | 'dark'
+type Variant = 'primary' | 'gold' | 'outline' | 'secondary' | 'ghost'
 type Size = 'sm' | 'md' | 'lg'
 
-const base =
-  'inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2'
-
-const variants: Record<Variant, string> = {
-  primary: 'bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800 shadow-sm hover:shadow-md',
-  secondary: 'bg-white text-slate-800 border border-slate-200 hover:border-slate-300 hover:bg-slate-50 shadow-sm',
-  ghost: 'text-slate-600 hover:text-slate-900 hover:bg-slate-100',
-  dark: 'bg-slate-900 text-white hover:bg-slate-800 shadow-sm',
+const variantClass: Record<Variant, string> = {
+  primary: 'btn btn-primary',
+  gold: 'btn btn-gold',
+  outline: 'btn btn-outline',
+  // `secondary` is the historical name for the outlined button; kept as an alias
+  secondary: 'btn btn-outline',
+  ghost: 'btn btn-ghost',
 }
 
-const sizes: Record<Size, string> = {
-  sm: 'text-sm px-3.5 py-2',
-  md: 'text-sm px-5 py-2.5',
-  lg: 'text-base px-6 py-3.5',
+const sizeClass: Record<Size, string> = {
+  sm: 'btn-sm',
+  md: '',
+  lg: 'btn-lg',
 }
 
 type CommonProps = { variant?: Variant; size?: Size; className?: string; children: ReactNode }
@@ -30,7 +29,7 @@ export function Button({
   ...rest
 }: CommonProps & React.ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
-    <button className={`${base} ${variants[variant]} ${sizes[size]} ${className}`} {...rest}>
+    <button className={`${variantClass[variant]} ${sizeClass[size]} ${className}`} {...rest}>
       {children}
     </button>
   )
@@ -44,16 +43,17 @@ export function ButtonLink({
   children,
   ...rest
 }: CommonProps & { to: string } & React.AnchorHTMLAttributes<HTMLAnchorElement>) {
+  const cls = `${variantClass[variant]} ${sizeClass[size]} ${className}`
   const isExternal = /^(https?:|mailto:)/.test(to)
   if (isExternal) {
     return (
-      <a href={to} className={`${base} ${variants[variant]} ${sizes[size]} ${className}`} {...rest}>
+      <a href={to} className={cls} {...rest}>
         {children}
       </a>
     )
   }
   return (
-    <Link to={to} className={`${base} ${variants[variant]} ${sizes[size]} ${className}`} {...rest}>
+    <Link to={to} className={cls} {...rest}>
       {children}
     </Link>
   )

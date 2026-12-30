@@ -134,10 +134,10 @@ export function ImageResizerTool() {
 
       {source && (
         <div className="space-y-5">
-          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
-            <img src={source.url} alt="Your original image" className="h-16 w-16 rounded-lg object-cover ring-1 ring-slate-200" />
+          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-sand-200 bg-sand-50 p-3">
+            <img src={source.url} alt="Your original image" className="h-16 w-16 rounded-lg object-cover ring-1 ring-sand-300" />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-semibold text-slate-900">{source.file.name}</p>
+              <p className="truncate text-sm font-semibold text-ink-900">{source.file.name}</p>
               <p className="text-xs text-slate-500">
                 {source.width} × {source.height} px · {formatBytes(source.file.size)}
               </p>
@@ -147,7 +147,7 @@ export function ImageResizerTool() {
             </Button>
           </div>
 
-          <div role="tablist" aria-label="Resize method" className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1">
+          <div role="tablist" aria-label="Resize method" className="inline-flex rounded-xl border border-sand-200 bg-sand-50 p-1">
             {[
               { id: 'size', label: 'Target file size (KB)' },
               { id: 'dimensions', label: 'Exact dimensions (px)' },
@@ -158,7 +158,7 @@ export function ImageResizerTool() {
                 aria-selected={mode === tab.id}
                 onClick={() => setMode(tab.id as typeof mode)}
                 className={`rounded-lg px-3.5 py-2 text-sm font-semibold transition ${
-                  mode === tab.id ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+                  mode === tab.id ? 'bg-white text-ink-900 shadow-sm' : 'text-slate-600 hover:text-ink-900'
                 }`}
               >
                 {tab.label}
@@ -177,8 +177,8 @@ export function ImageResizerTool() {
                       aria-pressed={targetKb === kb}
                       className={`rounded-lg border px-3 py-1.5 text-sm font-medium ${
                         targetKb === kb
-                          ? 'border-blue-600 bg-blue-50 text-blue-700'
-                          : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
+                          ? 'border-gold-600 bg-gold-50 text-ink-800'
+                          : 'border-sand-200 bg-white text-slate-600 hover:border-gold-400'
                       }`}
                     >
                       {kb} KB
@@ -216,14 +216,14 @@ export function ImageResizerTool() {
                 <button
                   onClick={() => setLockAspect((v) => !v)}
                   aria-pressed={lockAspect}
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                  className="inline-flex items-center gap-2 rounded-xl border border-sand-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-sand-50"
                 >
                   {lockAspect ? <Lock className="h-4 w-4" aria-hidden="true" /> : <Unlock className="h-4 w-4" aria-hidden="true" />}
                   {lockAspect ? 'Aspect locked' : 'Free ratio'}
                 </button>
               </div>
               <Field label={`Quality — ${quality}%`} htmlFor="resize-quality">
-                <input id="resize-quality" type="range" min={30} max={100} value={quality} onChange={(e) => setQuality(Number(e.target.value))} className="w-full accent-blue-600" />
+                <input id="resize-quality" type="range" min={30} max={100} value={quality} onChange={(e) => setQuality(Number(e.target.value))} className="w-full accent-[var(--color-gold-600)]" />
               </Field>
             </div>
           )}
@@ -259,14 +259,14 @@ export function ImageResizerTool() {
                 />
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
-                <figure className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+                <figure className="rounded-xl border border-sand-200 bg-sand-50 p-3">
                   <figcaption className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500">
                     <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" /> Before
                   </figcaption>
                   <img src={source.url} alt="Original image before resizing" className="max-h-64 w-full rounded-lg object-contain" />
                 </figure>
-                <figure className="rounded-xl border border-blue-200 bg-blue-50/50 p-3">
-                  <figcaption className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-blue-700">
+                <figure className="rounded-xl border border-sand-300 bg-gold-50/50 p-3">
+                  <figcaption className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-ink-800">
                     <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" /> After
                   </figcaption>
                   <img src={result.url} alt="Resized image result" className="max-h-64 w-full rounded-lg object-contain" />

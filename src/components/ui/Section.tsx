@@ -9,6 +9,8 @@ export function Section({
   moreHref,
   moreLabel,
   id,
+  eyebrow,
+  spacing = true,
 }: {
   title: string
   subtitle?: string
@@ -16,26 +18,30 @@ export function Section({
   moreHref?: string
   moreLabel?: string
   id?: string
+  eyebrow?: string
+  spacing?: boolean
 }) {
   return (
-    <section className="mt-14" id={id} aria-labelledby={id ? `${id}-heading` : undefined}>
-      <div className="flex flex-wrap items-end justify-between gap-3">
+    <section className={spacing ? 'mt-16' : ''} id={id} aria-labelledby={id ? `${id}-heading` : undefined}>
+      <div className="section-head">
         <div>
-          <h2 id={id ? `${id}-heading` : undefined} className="text-2xl font-bold tracking-tight text-slate-900">
+          {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+          <h2 id={id ? `${id}-heading` : undefined} className="section-title mt-2">
             {title}
           </h2>
-          {subtitle && <p className="mt-1.5 max-w-2xl text-slate-600">{subtitle}</p>}
+          {subtitle && <p className="section-sub">{subtitle}</p>}
         </div>
         {moreHref && (
           <Link
             to={moreHref}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:text-blue-800 hover:underline"
+            className="group inline-flex items-center gap-1.5 text-sm font-semibold text-ink-800 transition-colors hover:text-gold-700"
           >
-            {moreLabel ?? 'View all'} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            {moreLabel ?? 'View all'}
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
           </Link>
         )}
       </div>
-      <div className="mt-5">{children}</div>
+      <div className="mt-6">{children}</div>
     </section>
   )
 }

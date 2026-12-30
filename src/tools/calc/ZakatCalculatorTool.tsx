@@ -39,12 +39,12 @@ export function ZakatCalculatorTool() {
 
   return (
     <div className="space-y-5">
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+      <div className="overflow-hidden rounded-2xl border border-sand-200 bg-white">
         <table className="w-full text-sm">
           <caption className="sr-only">Zakatable assets</caption>
           <tbody>
             {ASSETS.map((row) => (
-              <tr key={row.key} className="border-b border-slate-100 last:border-0">
+              <tr key={row.key} className="border-b border-sand-200 last:border-0">
                 <th scope="row" className="px-4 py-2.5 text-left font-medium">
                   <label htmlFor={`z-${row.key}`} className="text-slate-700">{row.label}</label>
                   {row.hint && <p className="mt-0.5 text-xs font-normal text-slate-400">{row.hint}</p>}
@@ -66,7 +66,7 @@ export function ZakatCalculatorTool() {
                 </td>
               </tr>
             ))}
-            <tr className="border-t border-slate-200 bg-slate-50">
+            <tr className="border-t border-sand-200 bg-sand-50">
               <th scope="row" className="px-4 py-2.5 text-left font-medium text-slate-700">
                 <label htmlFor="z-liabilities">Debts and liabilities payable now</label>
               </th>
@@ -103,9 +103,9 @@ export function ZakatCalculatorTool() {
           { label: 'Nisab threshold', value: nisabKnown ? pkr(nisab) : '—' },
           { label: 'Zakat due (2.5%)', value: due ? pkr(zakat) : pkr(0), highlight: true },
         ].map((s) => (
-          <div key={s.label} className={`rounded-xl border p-4 ${s.highlight ? 'border-emerald-200 bg-emerald-50' : 'border-slate-200 bg-white'}`}>
+          <div key={s.label} className={`rounded-xl border p-4 ${s.highlight ? 'border-emerald-200 bg-emerald-50' : 'border-sand-200 bg-white'}`}>
             <div className={`text-xs font-medium uppercase tracking-wide ${s.highlight ? 'text-emerald-700' : 'text-slate-500'}`}>{s.label}</div>
-            <div className={`mt-1 text-lg font-bold tabular-nums ${s.highlight ? 'text-emerald-900' : 'text-slate-900'}`}>{s.value}</div>
+            <div className={`mt-1 text-lg font-bold tabular-nums ${s.highlight ? 'text-emerald-900' : 'text-ink-900'}`}>{s.value}</div>
           </div>
         ))}
       </div>
@@ -122,7 +122,7 @@ export function ZakatCalculatorTool() {
         </Alert>
       )}
 
-      <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs leading-relaxed text-slate-600">
+      <div className="rounded-xl border border-sand-200 bg-sand-50 p-4 text-xs leading-relaxed text-slate-600">
         <p className="font-semibold text-slate-800">Assumptions</p>
         <ul className="mt-1.5 list-disc space-y-1 pl-4">
           <li>Zakat is due on wealth held for one lunar year (hawl) above the nisab.</li>

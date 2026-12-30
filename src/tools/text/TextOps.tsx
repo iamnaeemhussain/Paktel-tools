@@ -208,7 +208,7 @@ export function TextOpsTool({ mode }: { mode: keyof typeof OPS }) {
           onChange={(e) => setInput(e.target.value)}
           rows={9}
           placeholder={op.placeholder ?? 'Paste or type your text here…'}
-          className="scroll-slim mt-1.5 w-full rounded-xl border border-slate-300 p-3 font-mono text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none"
+          className="scroll-slim mt-1.5 w-full rounded-xl border border-sand-300 p-3 font-mono text-sm focus:border-gold-500 focus:ring-2 focus:ring-gold-100 focus:outline-none"
         />
       </div>
 
@@ -245,7 +245,7 @@ export function TextOpsTool({ mode }: { mode: keyof typeof OPS }) {
           value={output}
           rows={9}
           placeholder={input ? 'Nothing to show for this input.' : 'Your result appears here as you type.'}
-          className="scroll-slim mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 p-3 font-mono text-sm text-slate-800"
+          className="scroll-slim mt-1.5 w-full rounded-xl border border-sand-300 bg-sand-50 p-3 font-mono text-sm text-slate-800"
         />
       </div>
       <p className="text-xs text-slate-500">{op.hint} Processing happens locally in this tab; the text is never sent to a server.</p>

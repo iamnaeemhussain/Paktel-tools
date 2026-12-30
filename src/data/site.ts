@@ -19,7 +19,7 @@ export const CATEGORIES = [
     href: '/image-tools/',
     blurb: 'Convert, resize and compress photos without losing quality — or your privacy.',
     icon: 'Image',
-    accent: 'from-sky-500/20 to-blue-500/10',
+    accent: 'from-gold-400/25 to-ink-700/10',
   },
   {
     slug: 'pdf-tools',
@@ -59,7 +59,7 @@ export const CATEGORIES = [
     href: '/developer-tools/',
     blurb: 'Hash text, decode JWTs, test regex and convert colours — no terminal needed.',
     icon: 'Code2',
-    accent: 'from-indigo-500/20 to-blue-500/10',
+    accent: 'from-ink-600/20 to-gold-500/10',
   },
   {
     slug: 'audio-tools',
@@ -75,7 +75,7 @@ export const CATEGORIES = [
     href: '/video-tools/',
     blurb: 'Trim, compress and mute videos on your own device — no uploads, no watermarks.',
     icon: 'Video',
-    accent: 'from-cyan-500/20 to-sky-500/10',
+    accent: 'from-gold-300/25 to-ink-700/10',
   },
   {
     slug: 'document-tools',

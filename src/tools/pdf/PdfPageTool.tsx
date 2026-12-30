@@ -101,10 +101,10 @@ export function PdfPageTool({ mode }: { mode: Mode }) {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-sand-200 bg-sand-50 p-3">
         <span className="grid h-10 w-10 place-items-center rounded-lg bg-rose-50 text-xs font-bold text-rose-700">PDF</span>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold text-slate-900">{file.name}</p>
+          <p className="truncate text-sm font-semibold text-ink-900">{file.name}</p>
           <p className="text-xs text-slate-500">{pages} page{pages === 1 ? '' : 's'} · {formatBytes(file.size)}</p>
         </div>
         <Button variant="ghost" size="sm" onClick={() => { setFile(null); setOutput(null) }}>
@@ -115,7 +115,7 @@ export function PdfPageTool({ mode }: { mode: Mode }) {
       <div className="grid gap-4 sm:grid-cols-2">
         {mode === 'crop' ? (
           <Field label={`Margin to trim — ${margin} mm`} htmlFor="crop-margin" hint="Crops the same margin from all four sides of every page.">
-            <input id="crop-margin" type="range" min={0} max={50} value={margin} onChange={(e) => setMargin(Number(e.target.value))} className="w-full accent-blue-600" />
+            <input id="crop-margin" type="range" min={0} max={50} value={margin} onChange={(e) => setMargin(Number(e.target.value))} className="w-full accent-[var(--color-gold-600)]" />
           </Field>
         ) : (
           <Field label={label.title} htmlFor="page-range" hint={label.hint}>

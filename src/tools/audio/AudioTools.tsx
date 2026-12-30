@@ -41,11 +41,11 @@ function useDecodedAudio() {
 
 function AudioBar({ audio, onReset }: { audio: Decoded; onReset: () => void }) {
   return (
-    <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-3">
+    <div className="space-y-2 rounded-xl border border-sand-200 bg-sand-50 p-3">
       <div className="flex flex-wrap items-center gap-3">
-        <span className="grid h-10 w-10 place-items-center rounded-lg bg-blue-50 text-xs font-bold text-blue-700">AUD</span>
+        <span className="grid h-10 w-10 place-items-center rounded-lg bg-gold-50 text-xs font-bold text-ink-800">AUD</span>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold text-slate-900">{audio.file.name}</p>
+          <p className="truncate text-sm font-semibold text-ink-900">{audio.file.name}</p>
           <p className="text-xs text-slate-500">
             {formatDuration(audio.buffer.duration)} · {audio.buffer.numberOfChannels === 1 ? 'mono' : 'stereo'} · {(audio.buffer.sampleRate / 1000).toFixed(1)} kHz · {formatBytes(audio.file.size)}
           </p>
@@ -119,7 +119,7 @@ export function AudioConverterTool({ to, title }: { to: 'mp3' | 'wav'; title?: s
       <div className="grid gap-4 sm:grid-cols-2">
         {to === 'mp3' && (
           <Field label={`MP3 bitrate — ${bitrate} kbps`} htmlFor="ac-bitrate" hint="192 kbps is transparent for most listeners; 320 kbps is archival quality.">
-            <input id="ac-bitrate" type="range" min={96} max={320} step={32} value={bitrate} onChange={(e) => setBitrate(Number(e.target.value))} className="w-full accent-blue-600" />
+            <input id="ac-bitrate" type="range" min={96} max={320} step={32} value={bitrate} onChange={(e) => setBitrate(Number(e.target.value))} className="w-full accent-[var(--color-gold-600)]" />
           </Field>
         )}
         <label className="flex items-center gap-2 self-end text-sm text-slate-700">
@@ -170,10 +170,10 @@ export function AudioTrimTool() {
       <audio ref={setPreview} src={audio.url} className="hidden" />
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label={`Start — ${formatDuration(start)}`} htmlFor="at-start">
-          <input id="at-start" type="range" min={0} max={duration} step={0.01} value={start} onChange={(e) => setStart(Number(e.target.value))} className="w-full accent-blue-600" />
+          <input id="at-start" type="range" min={0} max={duration} step={0.01} value={start} onChange={(e) => setStart(Number(e.target.value))} className="w-full accent-[var(--color-gold-600)]" />
         </Field>
         <Field label={`End — ${formatDuration(effectiveEnd)}`} htmlFor="at-end">
-          <input id="at-end" type="range" min={0} max={duration} step={0.01} value={end || duration} onChange={(e) => setEnd(Number(e.target.value))} className="w-full accent-blue-600" />
+          <input id="at-end" type="range" min={0} max={duration} step={0.01} value={end || duration} onChange={(e) => setEnd(Number(e.target.value))} className="w-full accent-[var(--color-gold-600)]" />
         </Field>
         <Field label="Output format" htmlFor="at-format">
           <select id="at-format" value={format} onChange={(e) => setFormat(e.target.value as 'mp3' | 'wav')} className={inputClass}>
@@ -255,14 +255,14 @@ export function AudioJoinTool() {
       {error && <Alert tone="error">{error}</Alert>}
       {items.length > 0 && (
         <>
-          <ul className="divide-y divide-slate-100 overflow-hidden rounded-xl border border-slate-200 bg-white">
+          <ul className="divide-y divide-sand-200 overflow-hidden rounded-xl border border-sand-200 bg-white">
             {items.map((item, i) => (
               <li key={`${item.file.name}-${i}`} className="flex items-center gap-2 p-2.5">
-                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-slate-100 text-xs font-semibold text-slate-600">{i + 1}</span>
+                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-sand-100 text-xs font-semibold text-slate-600">{i + 1}</span>
                 <span className="min-w-0 flex-1 truncate text-sm text-slate-800">{item.file.name}</span>
                 <span className="text-xs text-slate-500">{formatDuration(item.buffer.duration)}</span>
-                <button onClick={() => move(i, -1)} aria-label="Move up" className="rounded p-1 text-slate-400 hover:bg-slate-100">↑</button>
-                <button onClick={() => move(i, 1)} aria-label="Move down" className="rounded p-1 text-slate-400 hover:bg-slate-100">↓</button>
+                <button onClick={() => move(i, -1)} aria-label="Move up" className="rounded p-1 text-slate-400 hover:bg-sand-100">↑</button>
+                <button onClick={() => move(i, 1)} aria-label="Move down" className="rounded p-1 text-slate-400 hover:bg-sand-100">↓</button>
                 <button onClick={() => setItems(items.filter((_, idx) => idx !== i))} aria-label={`Remove ${item.file.name}`} className="rounded p-1 text-slate-400 hover:bg-rose-50 hover:text-rose-600"><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
               </li>
             ))}
@@ -326,17 +326,17 @@ export function AudioEffectTool({ mode }: { mode: 'speed' | 'volume' | 'mono' | 
       <div className="grid gap-4 sm:grid-cols-2">
         {mode === 'speed' && (
           <Field label={`Speed — ${rate.toFixed(2)}×`} htmlFor="fx-rate" hint="Changing speed also changes pitch, like a tape recorder. That is how the Web Audio API resamples without a pitch-shifting library.">
-            <input id="fx-rate" type="range" min={0.5} max={2} step={0.05} value={rate} onChange={(e) => setRate(Number(e.target.value))} className="w-full accent-blue-600" />
+            <input id="fx-rate" type="range" min={0.5} max={2} step={0.05} value={rate} onChange={(e) => setRate(Number(e.target.value))} className="w-full accent-[var(--color-gold-600)]" />
           </Field>
         )}
         {mode === 'volume' && (
           <Field label={`Gain — ${gain.toFixed(1)}×`} htmlFor="fx-gain" hint="Values above about 3× will clip on loud material. The encoder clamps samples to avoid digital distortion.">
-            <input id="fx-gain" type="range" min={0.1} max={6} step={0.1} value={gain} onChange={(e) => setGain(Number(e.target.value))} className="w-full accent-blue-600" />
+            <input id="fx-gain" type="range" min={0.1} max={6} step={0.1} value={gain} onChange={(e) => setGain(Number(e.target.value))} className="w-full accent-[var(--color-gold-600)]" />
           </Field>
         )}
         {mode === 'fade' && (
           <Field label={`Fade length — ${fade.toFixed(1)} s`} htmlFor="fx-fade" hint="Applies the same fade-in and fade-out length at both ends.">
-            <input id="fx-fade" type="range" min={0.2} max={10} step={0.1} value={fade} onChange={(e) => setFade(Number(e.target.value))} className="w-full accent-blue-600" />
+            <input id="fx-fade" type="range" min={0.2} max={10} step={0.1} value={fade} onChange={(e) => setFade(Number(e.target.value))} className="w-full accent-[var(--color-gold-600)]" />
           </Field>
         )}
         {mode === 'mono' && <p className="self-end text-sm text-slate-600">Left and right channels are averaged into a single mono channel.</p>}
@@ -412,8 +412,8 @@ export function VoiceRecorderTool() {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center">
-        <p className="text-4xl font-extrabold tabular-nums text-slate-900">{formatDuration(seconds).replace(/\.\d{3}$/, '')}</p>
+      <div className="rounded-2xl border border-sand-200 bg-white p-6 text-center">
+        <p className="text-4xl font-extrabold tabular-nums text-ink-900">{formatDuration(seconds).replace(/\.\d{3}$/, '')}</p>
         <p className="mt-1 text-sm text-slate-500">{recording ? 'Recording…' : chunks ? 'Recording finished' : 'Ready to record'}</p>
         <div className="mt-4 flex justify-center gap-2">
           {!recording ? (

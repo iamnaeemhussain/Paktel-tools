@@ -1,9 +1,8 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { ChevronRight, ShieldCheck, Clock } from 'lucide-react'
+import { ArrowRight, ChevronRight, Clock, ShieldCheck } from 'lucide-react'
 import { Breadcrumbs } from '../ui/Breadcrumbs'
 import { FAQList, type QA } from '../ui/FAQ'
-import { PrivacyNote } from './PrivacyNote'
 import { AdSlot } from '../ads/AdSlot'
 import { getTool, TOOLS, categoryPath } from '../../data/tools'
 import { CATEGORIES } from '../../data/site'
@@ -13,14 +12,15 @@ import { Icon } from '../ui/Icon'
 export function ToolLayout({
   slug,
   steps,
+  stepNote,
   content,
   faqs,
   related,
   children,
-  showPrivacy = true,
 }: {
   slug: string
   steps: string[]
+  stepNote?: string
   content: ReactNode
   faqs: QA[]
   related?: string[]
@@ -30,82 +30,96 @@ export function ToolLayout({
   const tool = getTool(slug)
   if (!tool) return null
   const category = CATEGORIES.find((c) => c.slug === tool.category)!
-  const relatedTools = (related ?? TOOLS.filter((t) => t.category === tool.category && t.slug !== slug).map((t) => t.slug).slice(0, 4))
+  const relatedTools = (related ??
+    TOOLS.filter((t) => t.category === tool.category && t.slug !== slug)
+      .map((t) => t.slug)
+      .slice(0, 4))
     .map((s) => getTool(s))
     .filter(Boolean)
   const guideLinks = GUIDES.filter((g) => g.toolSlug === slug)
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-16 pt-5 sm:px-6">
-      <Breadcrumbs
-        items={[{ label: category.name, href: categoryPath(tool.category) }, { label: tool.name }]}
-      />
+    <div className="page">
+      <div className="shell pt-5">
+        <Breadcrumbs items={[{ label: category.name, href: categoryPath(tool.category) }, { label: tool.name }]} />
+      </div>
 
-      <header className="mt-4 max-w-3xl">
-        <div className="flex flex-wrap items-center gap-2">
-          <Link
-            to={categoryPath(tool.category)}
-            className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-white uppercase hover:bg-slate-800"
-          >
-            <Icon name={tool.icon} className="h-3 w-3" aria-hidden="true" />
-            {category.name}
-          </Link>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-800">
-            <ShieldCheck className="h-3 w-3" aria-hidden="true" /> Runs in your browser
-          </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600">
-            Free · no sign-up
-          </span>
-        </div>
-        <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{tool.name}</h1>
-        <p className="mt-3 text-base leading-relaxed text-slate-600">{tool.description}</p>
-      </header>
+      <div className="shell mt-5">
+        <header className="max-w-3xl">
+          <div className="flex flex-wrap items-center gap-2">
+            <Link to={categoryPath(tool.category)} className="chip chip-gold">
+              <Icon name={tool.icon} aria-hidden="true" />
+              {category.name}
+            </Link>
+            <span className="chip chip-mint">
+              <ShieldCheck aria-hidden="true" /> Nothing uploaded
+            </span>
+            <span className="chip">Free · no sign-up</span>
+          </div>
+          <h1 className="h-display mt-4 text-[2.1rem] text-ink-900 sm:text-[2.7rem]">{tool.name}</h1>
+          <p className="mt-3 text-[1.02rem] leading-relaxed text-slate-600">{tool.description}</p>
+        </header>
+      </div>
 
-      <div className="surface mt-6 overflow-hidden rounded-3xl border border-slate-200 sm:p-6">
-        <div className="p-4 sm:p-0">
-          {children}
-          {showPrivacy && <PrivacyNote />}
+      <div className="shell mt-7">
+        <div className="workbench">
+          <div className="workbench-bar">
+            <div className="flex items-center gap-2.5">
+              <span className="tile-ink h-8 w-8 rounded-lg">
+                <Icon name={tool.icon} className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <span className="text-[0.72rem] font-bold uppercase tracking-[0.16em] text-ink-800">Workspace</span>
+            </div>
+            <span className="chip chip-mint hidden sm:inline-flex">
+              <ShieldCheck aria-hidden="true" /> Runs on this device
+            </span>
+          </div>
+          <div className="workbench-body">{children}</div>
         </div>
       </div>
 
       <AdSlot slotId={`tool-${tool.slug}`} />
 
-      <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px]">
+      <div className="shell mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="min-w-0">
-          <section aria-labelledby="how-to" className="rounded-2xl border border-slate-200 bg-white p-6">
-            <h2 id="how-to" className="text-xl font-bold text-slate-900">
+          <section aria-labelledby="how-to" className="surface p-6 sm:p-7">
+            <p className="eyebrow">Step by step</p>
+            <h2 id="how-to" className="section-title mt-2 text-[1.35rem]">
               How to use the {tool.name.toLowerCase()}
             </h2>
-            <ol className="mt-4 space-y-3">
+            <ol className="mt-5 space-y-4">
               {steps.map((step, i) => (
-                <li key={i} className="flex gap-3">
-                  <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-blue-600 text-xs font-bold text-white">
+                <li key={i} className="flex gap-3.5">
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-gold-300 bg-gold-50 text-[0.75rem] font-bold text-gold-700">
                     {i + 1}
                   </span>
-                  <span className="text-sm leading-relaxed text-slate-600">{step}</span>
+                  <span className="text-[0.92rem] leading-relaxed text-slate-600">{step}</span>
                 </li>
               ))}
             </ol>
+            {stepNote && (
+              <p className="mt-5 rounded-xl border border-sand-200 bg-sand-50 px-4 py-3 text-[0.85rem] leading-relaxed text-slate-600">
+                {stepNote}
+              </p>
+            )}
           </section>
 
-          <article className="prose-tool mt-8">
-            {content}
-          </article>
+          <article className="prose-tool mt-10">{content}</article>
 
           <FAQList items={faqs} />
         </div>
 
-        <aside className="space-y-6">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5">
-            <h2 className="text-sm font-bold uppercase tracking-wide text-slate-500">Related tools</h2>
-            <ul className="mt-3 space-y-1">
+        <aside className="h-fit space-y-4 lg:sticky lg:top-[5.5rem]">
+          <div className="surface p-5">
+            <h2 className="panel-title">Related tools</h2>
+            <ul className="mt-3 space-y-0.5">
               {relatedTools.map((t) => (
                 <li key={t!.slug}>
                   <Link
                     to={t!.path}
-                    className="group flex items-start gap-2 rounded-lg px-2 py-2 text-sm text-slate-700 transition hover:bg-slate-50 hover:text-blue-800"
+                    className="group flex items-start gap-2.5 rounded-lg px-2 py-2 text-[0.86rem] text-ink-800 transition-colors hover:bg-sand-50 hover:text-gold-700"
                   >
-                    <Icon name={t!.icon} className="mt-0.5 h-4 w-4 shrink-0 text-slate-400 group-hover:text-blue-600" aria-hidden="true" />
+                    <Icon name={t!.icon} className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
                     <span className="font-medium">{t!.name}</span>
                   </Link>
                 </li>
@@ -113,7 +127,7 @@ export function ToolLayout({
               <li>
                 <Link
                   to={categoryPath(tool.category)}
-                  className="mt-1 inline-flex items-center gap-1 px-2 text-sm font-semibold text-blue-700 hover:underline"
+                  className="mt-1 inline-flex items-center gap-1 px-2 text-[0.84rem] font-semibold text-ink-800 hover:text-gold-700"
                 >
                   All {category.name.toLowerCase()} <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
@@ -122,15 +136,18 @@ export function ToolLayout({
           </div>
 
           {guideLinks.length > 0 && (
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <h2 className="text-sm font-bold uppercase tracking-wide text-slate-500">Related guides</h2>
-              <ul className="mt-3 space-y-2">
+            <div className="surface p-5">
+              <h2 className="panel-title">Related guides</h2>
+              <ul className="mt-3 space-y-3">
                 {guideLinks.map((g) => (
                   <li key={g.slug}>
-                    <Link to={`/guides/${g.slug}/`} className="text-sm font-medium text-slate-700 hover:text-blue-800 hover:underline">
+                    <Link
+                      to={`/guides/${g.slug}/`}
+                      className="text-[0.86rem] font-semibold text-ink-800 hover:text-gold-700"
+                    >
                       {g.title}
                     </Link>
-                    <p className="mt-0.5 flex items-center gap-1 text-xs text-slate-500">
+                    <p className="mt-0.5 flex items-center gap-1 text-[0.72rem] text-slate-500">
                       <Clock className="h-3 w-3" aria-hidden="true" /> {g.readMinutes} min read
                     </p>
                   </li>
@@ -139,22 +156,33 @@ export function ToolLayout({
             </div>
           )}
 
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 text-sm">
-            <h2 className="flex items-center gap-2 font-bold text-slate-800">
-              <ShieldCheck className="h-4 w-4 text-emerald-600" aria-hidden="true" /> Privacy first
+          <div className="rounded-2xl border border-ink-900 bg-ink-950 p-5 text-[0.85rem] text-slate-300">
+            <h2 className="flex items-center gap-2 font-bold text-white">
+              <ShieldCheck className="h-4 w-4 text-emerald-400" aria-hidden="true" /> Privacy first
             </h2>
-            <p className="mt-2 leading-relaxed text-slate-600">
+            <p className="mt-2 leading-relaxed">
               This tool runs entirely on your device. Read the{' '}
-              <Link to="/privacy-policy/" className="font-medium text-blue-700 hover:underline">
+              <Link to="/privacy-policy/" className="font-medium text-gold-300 underline underline-offset-2">
                 privacy policy
               </Link>{' '}
               or our guide to{' '}
-              <Link to="/guides/browser-based-conversion-privacy/" className="font-medium text-blue-700 hover:underline">
+              <Link
+                to="/guides/browser-based-conversion-privacy/"
+                className="font-medium text-gold-300 underline underline-offset-2"
+              >
                 verifying local processing
               </Link>
               .
             </p>
           </div>
+
+          <Link
+            to={categoryPath(tool.category)}
+            className="group flex items-center justify-between gap-3 rounded-2xl border border-sand-200 bg-white p-4 text-[0.85rem] font-semibold text-ink-900 transition-colors hover:border-gold-300"
+          >
+            Explore all {category.name.toLowerCase()}
+            <ArrowRight className="h-4 w-4 text-gold-600 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+          </Link>
 
           <AdSlot slotId={`tool-side-${tool.slug}`} />
         </aside>

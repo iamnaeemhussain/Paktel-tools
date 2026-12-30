@@ -113,7 +113,7 @@ export function QrPayloadTool({ type }: { type: QrType }) {
             {field('phone', type === 'whatsapp' ? 'WhatsApp number with country code' : 'Phone number with country code', '+923001234567', 'tel')}
             {type !== 'phone' && (
               <Field label="Message" htmlFor="qr-message">
-                <textarea id="qr-message" value={fields.message ?? ''} onChange={(e) => setFields({ ...fields, message: e.target.value })} rows={3} className="w-full rounded-xl border border-slate-300 p-3 text-sm" />
+                <textarea id="qr-message" value={fields.message ?? ''} onChange={(e) => setFields({ ...fields, message: e.target.value })} rows={3} className="w-full rounded-xl border border-sand-300 p-3 text-sm" />
               </Field>
             )}
           </>
@@ -130,7 +130,7 @@ export function QrPayloadTool({ type }: { type: QrType }) {
             {field('to', 'To', 'hello@example.com', 'email')}
             {field('subject', 'Subject', 'Hello')}
             <Field label="Body" htmlFor="qr-body">
-              <textarea id="qr-body" value={fields.body ?? ''} onChange={(e) => setFields({ ...fields, body: e.target.value })} rows={3} className="w-full rounded-xl border border-slate-300 p-3 text-sm" />
+              <textarea id="qr-body" value={fields.body ?? ''} onChange={(e) => setFields({ ...fields, body: e.target.value })} rows={3} className="w-full rounded-xl border border-sand-300 p-3 text-sm" />
             </Field>
           </>
         )}
@@ -155,16 +155,16 @@ export function QrPayloadTool({ type }: { type: QrType }) {
           </select>
         </Field>
         <Field label="Foreground" htmlFor="qr-dark">
-          <input id="qr-dark" type="color" value={dark} onChange={(e) => setDark(e.target.value)} className="h-10 w-16 cursor-pointer rounded-lg border border-slate-300" />
+          <input id="qr-dark" type="color" value={dark} onChange={(e) => setDark(e.target.value)} className="h-10 w-16 cursor-pointer rounded-lg border border-sand-300" />
         </Field>
         <Field label="Background" htmlFor="qr-light">
-          <input id="qr-light" type="color" value={light} onChange={(e) => setLight(e.target.value)} className="h-10 w-16 cursor-pointer rounded-lg border border-slate-300" />
+          <input id="qr-light" type="color" value={light} onChange={(e) => setLight(e.target.value)} className="h-10 w-16 cursor-pointer rounded-lg border border-sand-300" />
         </Field>
       </div>
 
       {error && <Alert tone="error">{error}</Alert>}
 
-      <div className="flex flex-col items-center gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:flex-row">
+      <div className="flex flex-col items-center gap-4 rounded-2xl border border-sand-200 bg-sand-50 p-6 sm:flex-row">
         <div className="grid h-52 w-52 shrink-0 place-items-center rounded-xl bg-white p-2 shadow-sm">
           {dataUrl ? <img src={dataUrl} alt={`${TITLES[type]} QR code`} className="h-full w-full" /> : busy ? <Loader2 className="h-6 w-6 animate-spin text-slate-400" aria-hidden="true" /> : <span className="px-4 text-center text-xs text-slate-400">Fill the fields to generate a QR code</span>}
         </div>
@@ -313,7 +313,7 @@ export function BarcodeTool({ format }: { format: 'CODE128' | 'EAN13' | 'EAN8' |
         <input id="barcode-value" value={value} onChange={(e) => setValue(e.target.value)} className={inputClass} />
       </Field>
       {error && <Alert tone="error">{error}</Alert>}
-      <div className="grid min-h-[180px] place-items-center rounded-xl border border-slate-200 bg-white p-4">
+      <div className="grid min-h-[180px] place-items-center rounded-xl border border-sand-200 bg-white p-4">
         {svg ? <div className="max-w-full overflow-x-auto [&>svg]:max-w-full" dangerouslySetInnerHTML={{ __html: svg }} /> : <span className="text-sm text-slate-400">Barcode preview appears here</span>}
       </div>
       {svg && (

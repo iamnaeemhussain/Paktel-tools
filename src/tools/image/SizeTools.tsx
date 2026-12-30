@@ -80,20 +80,20 @@ export function TargetSizeTool({ targetKb, format = 'jpg' }: { targetKb: number;
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
-        <img src={image.url} alt="" className="h-11 w-11 rounded-lg object-cover ring-1 ring-slate-200" />
+      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-sand-200 bg-sand-50 p-3">
+        <img src={image.url} alt="" className="h-11 w-11 rounded-lg object-cover ring-1 ring-sand-300" />
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold text-slate-900">{image.file.name}</p>
+          <p className="truncate text-sm font-semibold text-ink-900">{image.file.name}</p>
           <p className="text-xs text-slate-500">{image.width} × {image.height} px · {formatBytes(image.file.size)}</p>
         </div>
         <Button variant="ghost" size="sm" onClick={() => { reset(); setResult(null); setMessage(null) }}>Change image</Button>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label={`Target size — ${target} KB`} htmlFor="ts-target" hint="Common limits: 20 KB for ID photos, 50 KB for exam forms, 100 KB for job portals, 200 KB for email.">
-          <input id="ts-target" type="range" min={10} max={2000} step={10} value={target} onChange={(e) => setTarget(Number(e.target.value))} className="w-full accent-blue-600" />
+          <input id="ts-target" type="range" min={10} max={2000} step={10} value={target} onChange={(e) => setTarget(Number(e.target.value))} className="w-full accent-[var(--color-gold-600)]" />
         </Field>
         <Field label="Output format" htmlFor="ts-format">
-          <p id="ts-format" className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700">
+          <p id="ts-format" className="rounded-xl border border-sand-200 bg-sand-50 px-3 py-2 text-sm text-slate-700">
             {format === 'webp' ? 'WebP — smaller at the same quality' : 'JPG — universal compatibility'}
           </p>
         </Field>
@@ -172,10 +172,10 @@ export function SocialSizeTool({ preset }: { preset: keyof typeof PRESETS }) {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
-        <img src={image.url} alt="" className="h-11 w-11 rounded-lg object-cover ring-1 ring-slate-200" />
+      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-sand-200 bg-sand-50 p-3">
+        <img src={image.url} alt="" className="h-11 w-11 rounded-lg object-cover ring-1 ring-sand-300" />
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold text-slate-900">{image.file.name}</p>
+          <p className="truncate text-sm font-semibold text-ink-900">{image.file.name}</p>
           <p className="text-xs text-slate-500">{image.width} × {image.height} px</p>
         </div>
         <Button variant="ghost" size="sm" onClick={() => { reset(); setResult(null) }}>Change image</Button>
@@ -188,19 +188,19 @@ export function SocialSizeTool({ preset }: { preset: keyof typeof PRESETS }) {
           </select>
         </Field>
         <Field label={`Zoom — ${zoom.toFixed(2)}×`} htmlFor="social-zoom">
-          <input id="social-zoom" type="range" min={1} max={2.5} step={0.02} value={zoom} onChange={(e) => setZoom(Number(e.target.value))} className="w-full accent-blue-600" />
+          <input id="social-zoom" type="range" min={1} max={2.5} step={0.02} value={zoom} onChange={(e) => setZoom(Number(e.target.value))} className="w-full accent-[var(--color-gold-600)]" />
         </Field>
         <div className="grid grid-cols-2 gap-2">
           <Field label="Shift X" htmlFor="social-x">
-            <input id="social-x" type="range" min={-100} max={100} value={offset.x} onChange={(e) => setOffset({ ...offset, x: Number(e.target.value) })} className="w-full accent-blue-600" />
+            <input id="social-x" type="range" min={-100} max={100} value={offset.x} onChange={(e) => setOffset({ ...offset, x: Number(e.target.value) })} className="w-full accent-[var(--color-gold-600)]" />
           </Field>
           <Field label="Shift Y" htmlFor="social-y">
-            <input id="social-y" type="range" min={-100} max={100} value={offset.y} onChange={(e) => setOffset({ ...offset, y: Number(e.target.value) })} className="w-full accent-blue-600" />
+            <input id="social-y" type="range" min={-100} max={100} value={offset.y} onChange={(e) => setOffset({ ...offset, y: Number(e.target.value) })} className="w-full accent-[var(--color-gold-600)]" />
           </Field>
         </div>
       </div>
 
-      <div className="flex justify-center rounded-xl border border-slate-200 bg-slate-100 p-3">
+      <div className="flex justify-center rounded-xl border border-sand-200 bg-sand-100 p-3">
         <div className="relative overflow-hidden rounded-lg bg-white shadow-sm" style={{ width: 280, height: (280 * dimensions.h) / dimensions.w }}>
           <img
             src={image.url}

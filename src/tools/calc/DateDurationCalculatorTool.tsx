@@ -37,7 +37,7 @@ export function DateDurationCalculatorTool() {
       </div>
 
       <label className="flex items-center gap-2 text-sm text-slate-700">
-        <input type="checkbox" checked={includeEnd} onChange={(e) => setIncludeEnd(e.target.checked)} className="h-4 w-4 rounded border-slate-300" />
+        <input type="checkbox" checked={includeEnd} onChange={(e) => setIncludeEnd(e.target.checked)} className="h-4 w-4 rounded border-sand-300" />
         Include the end date in the count
       </label>
 
@@ -52,7 +52,7 @@ export function DateDurationCalculatorTool() {
             <Stat label="Years, months, days" value={`${result.ymd.years}y ${result.ymd.months}m ${result.ymd.days}d`} />
             <Stat label="Weekdays (Mon–Fri)" value={result.business.toLocaleString()} />
           </div>
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">
+          <div className="rounded-xl border border-sand-200 bg-sand-50 p-4 text-sm text-slate-600">
             <p>
               From {result.from.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })} to{' '}
               {result.to.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}.

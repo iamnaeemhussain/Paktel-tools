@@ -19,6 +19,7 @@ export function ToolPage({ slug: slugProp }: { slug?: string }) {
     <ToolLayout
       slug={slug}
       steps={content.steps}
+      stepNote={content.stepNote}
       faqs={content.faqs}
       related={content.related}
       content={
@@ -48,7 +49,7 @@ export function ToolPage({ slug: slugProp }: { slug?: string }) {
       {typeof window === 'undefined' ? (
         // During the static prerender the interactive tool is not mounted; the
         // surrounding content (headings, instructions, FAQs) is what crawlers need.
-        <div className="flex min-h-[180px] items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-slate-50 p-6 text-center text-sm text-slate-500">
+        <div className="flex min-h-[180px] items-center justify-center rounded-2xl border border-dashed border-sand-300 bg-sand-50 p-6 text-center text-sm text-slate-500">
           The interactive {tool.name.toLowerCase()} loads in your browser — no upload, no sign-up.
         </div>
       ) : (
