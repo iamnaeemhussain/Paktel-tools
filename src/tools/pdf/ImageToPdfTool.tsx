@@ -86,10 +86,10 @@ export function ImageToPdfTool({ title = 'Select images' }: { title?: string }) 
 
       {files.length > 0 && (
         <>
-          <ul className="divide-y divide-slate-100 overflow-hidden rounded-xl border border-slate-200 bg-white">
+          <ul className="divide-y divide-sand-200 overflow-hidden rounded-xl border border-sand-200 bg-white">
             {files.map((file, i) => (
               <li key={`${file.name}-${i}`} className="flex items-center gap-3 p-2.5">
-                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-slate-100 text-xs font-semibold text-slate-600">{i + 1}</span>
+                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-sand-100 text-xs font-semibold text-slate-600">{i + 1}</span>
                 <span className="min-w-0 flex-1 truncate text-sm text-slate-800">{file.name}</span>
                 <span className="text-xs text-slate-500">{formatBytes(file.size)}</span>
                 <button
@@ -119,7 +119,7 @@ export function ImageToPdfTool({ title = 'Select images' }: { title?: string }) 
               </select>
             </Field>
             <Field label={`Margin — ${margin} pt`} htmlFor="ipdf-margin">
-              <input id="ipdf-margin" type="range" min={0} max={72} value={margin} onChange={(e) => setMargin(Number(e.target.value))} className="w-full accent-blue-600" />
+              <input id="ipdf-margin" type="range" min={0} max={72} value={margin} onChange={(e) => setMargin(Number(e.target.value))} className="w-full accent-[var(--color-gold-600)]" />
             </Field>
             <Field label="Image fit" htmlFor="ipdf-fit">
               <select id="ipdf-fit" value={fit} onChange={(e) => setFit(e.target.value as typeof fit)} className={inputClass}>

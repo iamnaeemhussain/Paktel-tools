@@ -72,9 +72,9 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
         role="dialog"
         aria-modal="true"
         aria-label="Search tools"
-        className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
+        className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-sand-200 bg-white shadow-2xl"
       >
-        <div className="flex items-center gap-3 border-b border-slate-100 px-4 py-3">
+        <div className="flex items-center gap-3 border-b border-sand-200 px-4 py-3">
           <Search className="h-5 w-5 shrink-0 text-slate-400" aria-hidden="true" />
           <input
             ref={inputRef}
@@ -85,12 +85,12 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
             }}
             placeholder="What do you want to do today?"
             aria-label="Search tools"
-            className="w-full bg-transparent text-base text-slate-900 placeholder:text-slate-400 focus:outline-none"
+            className="w-full bg-transparent text-base text-ink-900 placeholder:text-slate-400 focus:outline-none"
           />
           <button
             onClick={onClose}
             aria-label="Close search"
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+            className="rounded-lg p-1.5 text-slate-400 hover:bg-sand-100 hover:text-slate-700"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -110,14 +110,14 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
                   onClose()
                 }}
                 className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left ${
-                  i === active ? 'bg-blue-50' : 'hover:bg-slate-50'
+                  i === active ? 'bg-gold-50' : 'hover:bg-sand-50'
                 }`}
               >
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white text-blue-700 ring-1 ring-slate-200">
+                <span className="tile-ink h-8 w-8 shrink-0 rounded-lg">
                   <Icon name={tool.icon} className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-semibold text-slate-900">{tool.name}</span>
+                  <span className="block truncate text-sm font-semibold text-ink-900">{tool.name}</span>
                   <span className="block truncate text-xs text-slate-500">{tool.description}</span>
                 </span>
                 <ArrowRight className="h-4 w-4 shrink-0 text-slate-300" aria-hidden="true" />
@@ -125,7 +125,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
             </li>
           ))}
         </ul>
-        <div className="flex items-center justify-between border-t border-slate-100 px-4 py-2 text-[11px] text-slate-500">
+        <div className="flex items-center justify-between border-t border-sand-200 px-4 py-2 text-[11px] text-slate-500">
           <span>↑ ↓ to navigate · Enter to open</span>
           <span>Esc to close</span>
         </div>

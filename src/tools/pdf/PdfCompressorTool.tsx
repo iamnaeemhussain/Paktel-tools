@@ -142,11 +142,11 @@ export function PdfCompressorTool() {
                   aria-pressed={level === opt.id}
                   className={`rounded-xl border px-3 py-2.5 text-left transition ${
                     level === opt.id
-                      ? 'border-blue-600 bg-blue-50 ring-1 ring-blue-200'
-                      : 'border-slate-200 bg-white hover:border-slate-300'
+                      ? 'border-gold-600 bg-gold-50 ring-1 ring-gold-200'
+                      : 'border-sand-200 bg-white hover:border-gold-400'
                   }`}
                 >
-                  <span className="block text-sm font-semibold text-slate-900">{opt.label}</span>
+                  <span className="block text-sm font-semibold text-ink-900">{opt.label}</span>
                   <span className="mt-0.5 block text-xs leading-snug text-slate-500">{opt.hint}</span>
                 </button>
               ))}
@@ -176,13 +176,13 @@ export function PdfCompressorTool() {
 
           {error && <Alert tone="error">{error}</Alert>}
 
-          <ul className="divide-y divide-slate-100 overflow-hidden rounded-xl border border-slate-200 bg-white">
+          <ul className="divide-y divide-sand-200 overflow-hidden rounded-xl border border-sand-200 bg-white">
             {items.map((item) => {
               const saved = item.output ? item.file.size - item.output.size : 0
               return (
                 <li key={item.id} className="flex flex-wrap items-center gap-3 p-3">
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-medium text-slate-900">{item.file.name}</p>
+                    <p className="truncate text-sm font-medium text-ink-900">{item.file.name}</p>
                     <p className="text-xs text-slate-500">
                       {formatBytes(item.file.size)}
                       {item.output && (
@@ -195,7 +195,7 @@ export function PdfCompressorTool() {
                         </>
                       )}
                       {item.method && <span className="text-slate-400"> · {item.method}</span>}
-                      {item.progress && <span className="text-blue-700"> · {item.progress}</span>}
+                      {item.progress && <span className="text-ink-800"> · {item.progress}</span>}
                     </p>
                     {item.error && <p className="mt-1 text-xs text-rose-700">{item.error}</p>}
                   </div>

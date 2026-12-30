@@ -9,7 +9,7 @@ import { ImageResult, PNG, JPEG, renderCanvas, useWorkImage, type WorkImage } fr
 
 function Preview({ image, style, children }: { image: WorkImage; style?: React.CSSProperties; children?: React.ReactNode }) {
   return (
-    <div className="checker relative overflow-hidden rounded-xl border border-slate-200 bg-slate-50 p-2">
+    <div className="checker relative overflow-hidden rounded-xl border border-sand-200 bg-sand-50 p-2">
       <div className="relative mx-auto w-fit max-w-full" style={style}>
         <img src={image.url} alt="Your image" className="max-h-[420px] w-auto max-w-full rounded-lg" />
         {children}
@@ -20,10 +20,10 @@ function Preview({ image, style, children }: { image: WorkImage; style?: React.C
 
 function FileBar({ image, onReset }: { image: WorkImage; onReset: () => void }) {
   return (
-    <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
-      <img src={image.url} alt="" className="h-11 w-11 rounded-lg object-cover ring-1 ring-slate-200" />
+    <div className="flex flex-wrap items-center gap-3 rounded-xl border border-sand-200 bg-sand-50 p-3">
+      <img src={image.url} alt="" className="h-11 w-11 rounded-lg object-cover ring-1 ring-sand-300" />
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-semibold text-slate-900">{image.file.name}</p>
+        <p className="truncate text-sm font-semibold text-ink-900">{image.file.name}</p>
         <p className="text-xs text-slate-500">
           {image.width} × {image.height} px · {formatBytes(image.file.size)}
         </p>
@@ -147,7 +147,7 @@ export function PercentResizeTool() {
       <Preview image={image} />
       <div className="grid gap-4 sm:grid-cols-3">
         <Field label={`Scale — ${percent}%`} htmlFor="pct-slider" hint={dims ? `Output: ${dims.w} × ${dims.h} px` : undefined}>
-          <input id="pct-slider" type="range" min={5} max={200} value={percent} onChange={(e) => setPercent(Number(e.target.value))} className="w-full accent-blue-600" />
+          <input id="pct-slider" type="range" min={5} max={200} value={percent} onChange={(e) => setPercent(Number(e.target.value))} className="w-full accent-[var(--color-gold-600)]" />
         </Field>
         <Field label="Exact percentage" htmlFor="pct-input">
           <input id="pct-input" type="number" min={1} max={400} value={percent} onChange={(e) => setPercent(clamp(Number(e.target.value), 1, 400))} className={inputClass} />
@@ -162,7 +162,7 @@ export function PercentResizeTool() {
       </div>
       <div className="flex flex-wrap gap-2">
         {[25, 50, 75].map((p) => (
-          <button key={p} onClick={() => setPercent(p)} className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-600 hover:border-blue-300 hover:text-blue-700">
+          <button key={p} onClick={() => setPercent(p)} className="rounded-lg border border-sand-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-600 hover:border-sand-300 hover:text-ink-800">
             {p}%
           </button>
         ))}
@@ -237,11 +237,11 @@ export function BorderTool({ rounded }: { rounded?: boolean }) {
             max={rounded ? 300 : 120}
             value={rounded ? radius : width}
             onChange={(e) => (rounded ? setRadius(Number(e.target.value)) : setWidth(Number(e.target.value)))}
-            className="w-full accent-blue-600"
+            className="w-full accent-[var(--color-gold-600)]"
           />
         </Field>
         <Field label="Colour" htmlFor="bd-color">
-          <input id="bd-color" type="color" value={color} onChange={(e) => setColor(e.target.value)} className="h-10 w-16 cursor-pointer rounded-lg border border-slate-300" />
+          <input id="bd-color" type="color" value={color} onChange={(e) => setColor(e.target.value)} className="h-10 w-16 cursor-pointer rounded-lg border border-sand-300" />
         </Field>
         <Field label="Background" htmlFor="bd-transparent">
           <label className="flex h-10 items-center gap-2 text-sm text-slate-700">
@@ -295,10 +295,10 @@ export function SplitImageTool() {
       <Preview image={image} />
       <div className="grid gap-4 sm:grid-cols-3">
         <Field label={`Columns — ${cols}`} htmlFor="split-cols">
-          <input id="split-cols" type="range" min={1} max={10} value={cols} onChange={(e) => setCols(Number(e.target.value))} className="w-full accent-blue-600" />
+          <input id="split-cols" type="range" min={1} max={10} value={cols} onChange={(e) => setCols(Number(e.target.value))} className="w-full accent-[var(--color-gold-600)]" />
         </Field>
         <Field label={`Rows — ${rows}`} htmlFor="split-rows">
-          <input id="split-rows" type="range" min={1} max={10} value={rows} onChange={(e) => setRows(Number(e.target.value))} className="w-full accent-blue-600" />
+          <input id="split-rows" type="range" min={1} max={10} value={rows} onChange={(e) => setRows(Number(e.target.value))} className="w-full accent-[var(--color-gold-600)]" />
         </Field>
         <div className="flex items-end pb-1 text-sm text-slate-600">
           {parts} tiles of {Math.floor(image.width / cols)} × {Math.floor(image.height / rows)} px
@@ -328,14 +328,14 @@ function ResultTiles({ items }: { items: { blob: Blob; name: string }[] }) {
     }
   }
   return (
-    <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4">
+    <div className="space-y-3 rounded-2xl border border-sand-200 bg-white p-4">
       <div className="flex items-center justify-between">
-        <p className="text-sm font-semibold text-slate-900">{items.length} tiles</p>
+        <p className="text-sm font-semibold text-ink-900">{items.length} tiles</p>
         <Button size="sm" variant="secondary" onClick={zip} disabled={busy}>Download ZIP</Button>
       </div>
       <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
         {items.map((i) => (
-          <img key={i.name} src={URL.createObjectURL(i.blob)} alt={i.name} className="aspect-square w-full rounded-md border border-slate-200 object-cover" />
+          <img key={i.name} src={URL.createObjectURL(i.blob)} alt={i.name} className="aspect-square w-full rounded-md border border-sand-200 object-cover" />
         ))}
       </div>
     </div>
@@ -433,7 +433,7 @@ export function CropTool() {
     <div className="space-y-4">
       <FileBar image={image} onReset={reset} />
       <div
-        className="checker relative mx-auto w-fit max-w-full select-none overflow-hidden rounded-xl border border-slate-200 p-1"
+        className="checker relative mx-auto w-fit max-w-full select-none overflow-hidden rounded-xl border border-sand-200 p-1"
         onPointerMove={onPointerMove}
         onPointerUp={() => setDrag(null)}
       >
@@ -484,7 +484,7 @@ export function CropTool() {
             }}
             aria-pressed={ratio === r.value}
             className={`rounded-lg border px-2.5 py-1.5 text-sm font-medium ${
-              ratio === r.value ? 'border-blue-600 bg-blue-50 text-blue-700' : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
+              ratio === r.value ? 'border-gold-600 bg-gold-50 text-ink-800' : 'border-sand-200 bg-white text-slate-600 hover:border-gold-400'
             }`}
           >
             {r.label}

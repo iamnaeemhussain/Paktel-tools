@@ -118,10 +118,10 @@ export function PdfMetaTool({ mode }: { mode: Mode }) {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-sand-200 bg-sand-50 p-3">
         <span className="grid h-10 w-10 place-items-center rounded-lg bg-rose-50 text-xs font-bold text-rose-700">PDF</span>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold text-slate-900">{file.name}</p>
+          <p className="truncate text-sm font-semibold text-ink-900">{file.name}</p>
           <p className="text-xs text-slate-500">{meta.pages} pages · {meta.size}</p>
         </div>
         <Button variant="ghost" size="sm" onClick={() => { setFile(null); setOutput(null); setPages([]) }}>Change file</Button>
@@ -136,14 +136,14 @@ export function PdfMetaTool({ mode }: { mode: Mode }) {
           ))}
         </div>
       ) : (
-        <div className="overflow-hidden rounded-xl border border-slate-200">
+        <div className="overflow-hidden rounded-xl border border-sand-200">
           <table className="w-full text-sm">
             <caption className="sr-only">PDF document metadata</caption>
-            <tbody className="divide-y divide-slate-100 bg-white">
+            <tbody className="divide-y divide-sand-200 bg-white">
               {rows.map((r) => (
                 <tr key={r.k}>
                   <th scope="row" className="w-2/5 px-4 py-2 text-left font-medium text-slate-600">{r.k}</th>
-                  <td className="px-4 py-2 break-words text-slate-900">{r.v || <span className="text-slate-400">Not set</span>}</td>
+                  <td className="px-4 py-2 break-words text-ink-900">{r.v || <span className="text-slate-400">Not set</span>}</td>
                 </tr>
               ))}
             </tbody>
@@ -152,13 +152,13 @@ export function PdfMetaTool({ mode }: { mode: Mode }) {
       )}
 
       {mode === 'info' && pages.length > 0 && (
-        <div className="overflow-hidden rounded-xl border border-slate-200">
+        <div className="overflow-hidden rounded-xl border border-sand-200">
           <table className="w-full text-sm">
-            <caption className="bg-slate-50 px-4 py-2 text-left text-xs font-semibold tracking-wide text-slate-500 uppercase">Page sizes</caption>
-            <thead className="bg-slate-50 text-left text-xs text-slate-500">
+            <caption className="bg-sand-50 px-4 py-2 text-left text-xs font-semibold tracking-wide text-slate-500 uppercase">Page sizes</caption>
+            <thead className="bg-sand-50 text-left text-xs text-slate-500">
               <tr><th className="px-4 py-1.5">Page</th><th className="px-4 py-1.5">Points</th><th className="px-4 py-1.5">Size</th></tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-sand-200">
               {pages.map((p) => (
                 <tr key={p.n}><td className="px-4 py-1.5">{p.n}</td><td className="px-4 py-1.5">{p.w} × {p.h}</td><td className="px-4 py-1.5">{p.size}</td></tr>
               ))}

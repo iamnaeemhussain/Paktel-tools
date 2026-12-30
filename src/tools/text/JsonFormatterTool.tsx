@@ -83,7 +83,7 @@ export function JsonFormatterTool() {
             <label htmlFor="json-input" className="text-sm font-medium text-slate-700">
               Your JSON
             </label>
-            <button onClick={loadSample} className="text-xs font-medium text-blue-700 hover:underline">
+            <button onClick={loadSample} className="text-xs font-medium text-ink-800 hover:underline">
               Load sample
             </button>
           </div>
@@ -94,19 +94,19 @@ export function JsonFormatterTool() {
             rows={14}
             spellCheck={false}
             placeholder='{"hello": "world"}'
-            className="w-full resize-y rounded-xl border border-slate-300 bg-slate-950 p-4 font-mono text-[13px] leading-relaxed text-slate-100 shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none"
+            className="w-full resize-y rounded-xl border border-sand-300 bg-slate-950 p-4 font-mono text-[13px] leading-relaxed text-slate-100 shadow-sm focus:border-gold-500 focus:ring-2 focus:ring-gold-100 focus:outline-none"
           />
         </div>
         <div>
           <div className="mb-1.5 flex items-center justify-between">
             <span className="text-sm font-medium text-slate-700">Result</span>
             {result && (
-              <button onClick={copy} className="inline-flex items-center gap-1 text-xs font-medium text-blue-700 hover:underline">
+              <button onClick={copy} className="inline-flex items-center gap-1 text-xs font-medium text-ink-800 hover:underline">
                 {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />} {copied ? 'Copied' : 'Copy'}
               </button>
             )}
           </div>
-          <pre className="max-h-[336px] min-h-[336px] overflow-auto rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-[13px] leading-relaxed text-slate-800">
+          <pre className="max-h-[336px] min-h-[336px] overflow-auto rounded-xl border border-sand-200 bg-sand-50 p-4 font-mono text-[13px] leading-relaxed text-slate-800">
             {result || <span className="text-slate-400">Formatted JSON appears here.</span>}
           </pre>
         </div>
@@ -127,7 +127,7 @@ export function JsonFormatterTool() {
           <select
             value={indent}
             onChange={(e) => setIndent(Number(e.target.value))}
-            className="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm"
+            className="rounded-lg border border-sand-300 bg-white px-2 py-1.5 text-sm"
           >
             <option value={2}>2 spaces</option>
             <option value={4}>4 spaces</option>

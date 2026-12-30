@@ -77,21 +77,21 @@ export function MergePdfTool() {
 
       {items.length > 0 && (
         <>
-          <ol className="divide-y divide-slate-100 overflow-hidden rounded-xl border border-slate-200 bg-white">
+          <ol className="divide-y divide-sand-200 overflow-hidden rounded-xl border border-sand-200 bg-white">
             {items.map((item, index) => (
               <li key={item.id} className="flex items-center gap-3 p-3">
                 <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-rose-50 text-xs font-bold text-rose-700">PDF</span>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium text-slate-900">{item.file.name}</p>
+                  <p className="truncate text-sm font-medium text-ink-900">{item.file.name}</p>
                   <p className="text-xs text-slate-500">
                     {item.error ? <span className="text-rose-700">{item.error}</span> : `${item.pages} page${item.pages === 1 ? '' : 's'} · ${formatBytes(item.file.size)}`}
                   </p>
                 </div>
                 <div className="flex shrink-0 items-center gap-1">
-                  <button onClick={() => move(index, -1)} disabled={index === 0} aria-label={`Move ${item.file.name} up`} className="rounded-md p-1.5 text-slate-500 hover:bg-slate-100 disabled:opacity-30">
+                  <button onClick={() => move(index, -1)} disabled={index === 0} aria-label={`Move ${item.file.name} up`} className="rounded-md p-1.5 text-slate-500 hover:bg-sand-100 disabled:opacity-30">
                     <ArrowUp className="h-4 w-4" aria-hidden="true" />
                   </button>
-                  <button onClick={() => move(index, 1)} disabled={index === items.length - 1} aria-label={`Move ${item.file.name} down`} className="rounded-md p-1.5 text-slate-500 hover:bg-slate-100 disabled:opacity-30">
+                  <button onClick={() => move(index, 1)} disabled={index === items.length - 1} aria-label={`Move ${item.file.name} down`} className="rounded-md p-1.5 text-slate-500 hover:bg-sand-100 disabled:opacity-30">
                     <ArrowDown className="h-4 w-4" aria-hidden="true" />
                   </button>
                   <button onClick={() => { setItems((prev) => prev.filter((i) => i.id !== item.id)); setOutput(null) }} aria-label={`Remove ${item.file.name}`} className="rounded-md p-1.5 text-slate-500 hover:bg-rose-50 hover:text-rose-600">

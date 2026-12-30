@@ -127,9 +127,9 @@ export function PassportPhotoTool() {
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
           <div>
             <div className="flex flex-wrap gap-2">
-              <img src={image.preview} alt="Your uploaded photo" className="h-16 w-16 rounded-lg object-cover ring-1 ring-slate-200" />
+              <img src={image.preview} alt="Your uploaded photo" className="h-16 w-16 rounded-lg object-cover ring-1 ring-sand-300" />
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-semibold text-slate-900">{image.file.name}</p>
+                <p className="truncate text-sm font-semibold text-ink-900">{image.file.name}</p>
                 <p className="text-xs text-slate-500">
                   {image.canvas.width} × {image.canvas.height} px · output {outW} × {outH} px at {DPI} DPI
                 </p>
@@ -149,10 +149,10 @@ export function PassportPhotoTool() {
               </Field>
               <div className="space-y-3">
                 <Field label={`Zoom — ${zoom.toFixed(2)}×`} htmlFor="passport-zoom">
-                  <input id="passport-zoom" type="range" min={1} max={2.5} step={0.01} value={zoom} onChange={(e) => setZoom(Number(e.target.value))} className="w-full accent-blue-600" />
+                  <input id="passport-zoom" type="range" min={1} max={2.5} step={0.01} value={zoom} onChange={(e) => setZoom(Number(e.target.value))} className="w-full accent-[var(--color-gold-600)]" />
                 </Field>
                 <Field label={`Vertical position — ${offsetY}`} htmlFor="passport-offset">
-                  <input id="passport-offset" type="range" min={-100} max={100} value={offsetY} onChange={(e) => setOffsetY(Number(e.target.value))} className="w-full accent-blue-600" />
+                  <input id="passport-offset" type="range" min={-100} max={100} value={offsetY} onChange={(e) => setOffsetY(Number(e.target.value))} className="w-full accent-[var(--color-gold-600)]" />
                 </Field>
               </div>
             </div>
@@ -181,13 +181,13 @@ export function PassportPhotoTool() {
             </Alert>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+          <div className="rounded-2xl border border-sand-200 bg-sand-50 p-4">
             <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">Result preview</p>
             <div className="mx-auto overflow-hidden rounded-lg bg-white shadow-sm" style={{ width: '100%', maxWidth: 240 }}>
               {result ? (
                 <img src={result.url} alt="Generated passport photo preview" className="block h-auto w-full" />
               ) : (
-                <div className="grid aspect-square place-items-center bg-slate-100 p-4 text-center text-xs text-slate-500">
+                <div className="grid aspect-square place-items-center bg-sand-100 p-4 text-center text-xs text-slate-500">
                   <span>
                     {preset.wmm} × {preset.hmm} mm
                     <br />
@@ -198,7 +198,7 @@ export function PassportPhotoTool() {
             </div>
             {sheet && (
               <figure className="mt-4">
-                <img src={sheet.url} alt="Printable 4 by 6 inch sheet of passport photos" className="w-full rounded-lg ring-1 ring-slate-200" />
+                <img src={sheet.url} alt="Printable 4 by 6 inch sheet of passport photos" className="w-full rounded-lg ring-1 ring-sand-300" />
                 <figcaption className="mt-1 text-xs text-slate-500">4 × 6 in print sheet at 300 DPI</figcaption>
               </figure>
             )}

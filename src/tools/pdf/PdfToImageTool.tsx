@@ -68,10 +68,10 @@ export function PdfToImageTool({ format }: { format: Format }) {
         <FileDropzone accept={PDF_ACCEPT} onFiles={convert} title="Select a PDF" hint={`Every page is rendered to a ${format.toUpperCase()} image on your device.`} />
       ) : (
         <>
-          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-sand-200 bg-sand-50 p-3">
             <span className="grid h-10 w-10 place-items-center rounded-lg bg-rose-50 text-xs font-bold text-rose-700">PDF</span>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-semibold text-slate-900">{file.name}</p>
+              <p className="truncate text-sm font-semibold text-ink-900">{file.name}</p>
               <p className="text-xs text-slate-500">{formatBytes(file.size)} · {pages.length} image{pages.length === 1 ? '' : 's'} ready</p>
             </div>
             <Button variant="ghost" size="sm" onClick={() => { setFile(null); setPages([]) }}>Change file</Button>
@@ -88,7 +88,7 @@ export function PdfToImageTool({ format }: { format: Format }) {
             </Field>
             {format === 'jpg' && (
               <Field label={`JPEG quality — ${Math.round(quality * 100)}%`} htmlFor="pdf-img-q">
-                <input id="pdf-img-q" type="range" min={0.4} max={1} step={0.05} value={quality} onChange={(e) => setQuality(Number(e.target.value))} className="w-full accent-blue-600" />
+                <input id="pdf-img-q" type="range" min={0.4} max={1} step={0.05} value={quality} onChange={(e) => setQuality(Number(e.target.value))} className="w-full accent-[var(--color-gold-600)]" />
               </Field>
             )}
           </div>
@@ -109,13 +109,13 @@ export function PdfToImageTool({ format }: { format: Format }) {
           {pages.length > 0 && (
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
               {pages.map((p) => (
-                <div key={p.index} className="rounded-xl border border-slate-200 bg-white p-2">
-                  <img src={URL.createObjectURL(p.blob)} alt={`Page ${p.index}`} className="h-40 w-full rounded-lg bg-slate-100 object-contain" />
+                <div key={p.index} className="rounded-xl border border-sand-200 bg-white p-2">
+                  <img src={URL.createObjectURL(p.blob)} alt={`Page ${p.index}`} className="h-40 w-full rounded-lg bg-sand-100 object-contain" />
                   <div className="mt-2 flex items-center justify-between gap-2">
                     <span className="text-xs text-slate-500">Page {p.index} · {p.w}×{p.h}</span>
                     <button
                       onClick={() => downloadBlob(p.blob, `page-${p.index}.${format}`)}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:underline"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-ink-800 hover:underline"
                     >
                       <Download className="h-3.5 w-3.5" aria-hidden="true" /> Save
                     </button>

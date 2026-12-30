@@ -108,7 +108,7 @@ export function ImageCompressorTool() {
         <>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label={`Quality — ${quality}%`} htmlFor="compress-quality" hint="70–80% is usually indistinguishable on screen at half the size.">
-              <input id="compress-quality" type="range" min={20} max={95} value={quality} onChange={(e) => setQuality(Number(e.target.value))} className="w-full accent-blue-600" />
+              <input id="compress-quality" type="range" min={20} max={95} value={quality} onChange={(e) => setQuality(Number(e.target.value))} className="w-full accent-[var(--color-gold-600)]" />
             </Field>
             <Field label="Max width in pixels (optional)" htmlFor="compress-width" hint="Leave empty to keep original dimensions.">
               <input id="compress-width" type="number" min={64} max={12000} placeholder="e.g. 1600" value={maxWidth} onChange={(e) => setMaxWidth(e.target.value)} className={inputClass} />
@@ -137,14 +137,14 @@ export function ImageCompressorTool() {
 
           {error && <Alert tone="error">{error}</Alert>}
 
-          <ul className="divide-y divide-slate-100 overflow-hidden rounded-xl border border-slate-200 bg-white">
+          <ul className="divide-y divide-sand-200 overflow-hidden rounded-xl border border-sand-200 bg-white">
             {items.map((item) => (
               <li key={item.id} className="flex items-center gap-3 p-3">
-                <div className="h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-slate-100">
+                <div className="h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-sand-100">
                   {item.preview && <img src={item.preview} alt={`Preview of ${item.file.name}`} className="h-full w-full object-cover" />}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium text-slate-900">{item.file.name}</p>
+                  <p className="truncate text-sm font-medium text-ink-900">{item.file.name}</p>
                   <p className="text-xs text-slate-500">
                     {formatBytes(item.file.size)}
                     {item.output && (

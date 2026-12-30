@@ -17,8 +17,8 @@ variable or secret to configure.
 | Framework preset | `None` (Vite works too, but `None` avoids preset overrides) |
 | Build command | `npm run build` |
 | Build output directory | `dist` |
-| Node version | 20 or 22 (`NODE_VERSION=22` env var if needed) |
-| Environment variables | none |
+| Node version | 22 (`NODE_VERSION=22`; `.nvmrc` pins the same) |
+| Environment variables | none required — do **not** set `NODE_ENV=production` |
 
 4. Deploy. The first build takes a couple of minutes.
 
@@ -51,7 +51,9 @@ the serving host to avoid canonical/alternate mismatches.
   PDF.js worker and HEIC WebAssembly module can run.
 * `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`,
   `Referrer-Policy: strict-origin-when-cross-origin`,
-  `Permissions-Policy` disabling camera, microphone, geolocation, payment and USB,
+  `Permissions-Policy` allowing `microphone=(self)` for the voice recorder while disabling camera,
+  geolocation, payment and USB, `media-src 'self' blob: data:` so recorded audio and generated
+  video play from blob URLs,
   `Strict-Transport-Security` with a one-year max-age.
 * `/assets/*` → `Cache-Control: public, max-age=31536000, immutable` (hashed filenames).
 * `/*.html` → `must-revalidate` so content updates are seen immediately.
@@ -128,3 +130,35 @@ npm run audit:links    # structural QA over the built output
 Upgrade one dependency at a time, then re-run the manual tool tests in `docs/QA-REPORT.md`.
 `pdfjs-dist` and `pdf-lib` are the highest-risk upgrades: verify PDF rendering, merging and
 split output afterwards.
+
+---
+
+## 5. Troubleshooting the build
+
+### “Running custom build `npm run build` failed” with `sh: 1: tsc: not found`
+
+The host is installing only production dependencies. That happens when the build environment sets
+`NODE_ENV=production`, which makes npm skip `devDependencies` — and `typescript` and `vite` are
+devDependencies.
+
+Fixes, in order:
+
+1. The repository ships `.npmrc` with `include=dev`, which forces devDependencies even when
+   `NODE_ENV=production` is set. Make sure the file is committed and the host is building the
+   branch that contains it.
+2. Remove `NODE_ENV=production` from the project’s environment variables if you added it.
+3. If you run the install step yourself, use `npm ci --include=dev`.
+
+`npm run build` starts with `scripts/preflight.mjs`, which now prints exactly this diagnosis
+(Node version, missing `tsc`/`vite`) instead of failing silently.
+
+### “Vite requires Node.js version 20.19+ or 22.12+”
+
+The host is on an older Node. Set `NODE_VERSION=22` in the build environment variables; `.nvmrc`
+at the repository root carries the same value for hosts that read it.
+
+### Build succeeds locally but not on the host
+
+Check, in this order: Node version, `NODE_ENV`, whether `package-lock.json` is committed and in
+sync (`npm ci` fails when it is not), and the first error above the wrangler summary — the host
+prints the real failure earlier in the log than the wrapper message does.

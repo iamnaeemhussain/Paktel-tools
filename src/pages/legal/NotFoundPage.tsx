@@ -6,17 +6,17 @@ import { Icon } from '../../components/ui/Icon'
 
 export function NotFoundPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6">
-      <p className="text-sm font-semibold uppercase tracking-wide text-blue-700">Error 404</p>
-      <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">This page does not exist</h1>
+    <div className="shell page max-w-3xl py-20 text-center">
+      <p className="eyebrow justify-center">Error 404</p>
+      <h1 className="h-display mt-3 text-[2.2rem] text-ink-900 sm:text-[2.8rem]">This page does not exist</h1>
       <p className="mx-auto mt-3 max-w-xl text-slate-600">
         The link may be mistyped or the page may have moved. Here are the tools visitors most often need instead.
       </p>
-      <div className="mt-6 flex flex-wrap justify-center gap-2">
+      <div className="mt-7 flex flex-wrap justify-center gap-2.5">
         <ButtonLink to="/" size="lg">
           <Home className="h-4 w-4" aria-hidden="true" /> Go to the homepage
         </ButtonLink>
-        <ButtonLink to="/guides/" variant="secondary" size="lg">
+        <ButtonLink to="/guides/" variant="outline" size="lg">
           <Search className="h-4 w-4" aria-hidden="true" /> Browse guides
         </ButtonLink>
       </div>
@@ -27,9 +27,9 @@ export function NotFoundPage() {
             <li key={tool.slug}>
               <Link
                 to={tool.path}
-                className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-700 hover:border-blue-200 hover:text-blue-800"
+                className="flex items-center gap-2.5 rounded-xl border border-sand-200 bg-white px-3 py-2.5 text-sm font-medium text-ink-800 transition-colors hover:border-gold-300 hover:text-gold-700"
               >
-                <Icon name={tool.icon} className="h-4 w-4 text-blue-600" aria-hidden="true" />
+                <Icon name={tool.icon} className="h-4 w-4 text-gold-600" aria-hidden="true" />
                 {tool.name}
               </Link>
             </li>

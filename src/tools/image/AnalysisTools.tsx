@@ -43,10 +43,10 @@ export function ImageMetaTool({ mode }: { mode: 'view' | 'remove' | 'info' }) {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
-        <img src={image.url} alt="" className="h-11 w-11 rounded-lg object-cover ring-1 ring-slate-200" />
+      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-sand-200 bg-sand-50 p-3">
+        <img src={image.url} alt="" className="h-11 w-11 rounded-lg object-cover ring-1 ring-sand-300" />
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold text-slate-900">{image.file.name}</p>
+          <p className="truncate text-sm font-semibold text-ink-900">{image.file.name}</p>
           <p className="text-xs text-slate-500">{formatBytes(image.file.size)} · {image.file.type || 'unknown type'}</p>
         </div>
         <Button variant="ghost" size="sm" onClick={reset}>Change image</Button>
@@ -59,9 +59,9 @@ export function ImageMetaTool({ mode }: { mode: 'view' | 'remove' | 'info' }) {
           { k: 'Megapixels', v: megapixels },
           { k: 'Aspect ratio', v: aspect },
         ].map((row) => (
-          <div key={row.k} className="rounded-xl border border-slate-200 bg-white p-3">
+          <div key={row.k} className="rounded-xl border border-sand-200 bg-white p-3">
             <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">{row.k}</dt>
-            <dd className="text-sm font-bold text-slate-900">{row.v}</dd>
+            <dd className="text-sm font-bold text-ink-900">{row.v}</dd>
           </div>
         ))}
       </dl>
@@ -78,17 +78,17 @@ export function ImageMetaTool({ mode }: { mode: 'view' | 'remove' | 'info' }) {
       )}
 
       {tags && (
-        <div className="overflow-hidden rounded-xl border border-slate-200">
+        <div className="overflow-hidden rounded-xl border border-sand-200">
           {tags.length === 0 ? (
             <p className="bg-white p-4 text-sm text-slate-600">No EXIF data found. Many images have none — screenshots, exported web graphics and images that were already stripped.</p>
           ) : (
             <table className="w-full text-sm">
               <caption className="sr-only">EXIF metadata found in the image</caption>
-              <tbody className="divide-y divide-slate-100 bg-white">
+              <tbody className="divide-y divide-sand-200 bg-white">
                 {tags.map((t, i) => (
                   <tr key={`${t.tag}-${i}`}>
                     <th scope="row" className="w-1/2 px-4 py-2 text-left font-medium text-slate-600">{t.label}</th>
-                    <td className="px-4 py-2 text-slate-900">{t.value}</td>
+                    <td className="px-4 py-2 text-ink-900">{t.value}</td>
                   </tr>
                 ))}
               </tbody>
@@ -166,24 +166,24 @@ export function ColourTool({ mode }: { mode: 'picker' | 'palette' }) {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-sand-200 bg-sand-50 p-3">
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold text-slate-900">{image.file.name}</p>
+          <p className="truncate text-sm font-semibold text-ink-900">{image.file.name}</p>
           <p className="text-xs text-slate-500">{image.width} × {image.height} px</p>
         </div>
         <Button variant="ghost" size="sm" onClick={reset}>Change image</Button>
       </div>
 
-      <div className="checker rounded-xl border border-slate-200 p-2">
+      <div className="checker rounded-xl border border-sand-200 p-2">
         <img ref={imgRef} src={image.url} alt="Image to sample colours from" onClick={mode === 'picker' ? pick : undefined} className={`mx-auto max-h-[420px] w-auto max-w-full rounded-lg ${mode === 'picker' ? 'cursor-crosshair' : ''}`} />
       </div>
 
       {mode === 'picker' ? (
         color ? (
-          <div className="flex flex-wrap items-center gap-4 rounded-xl border border-slate-200 bg-white p-4">
-            <span className="h-14 w-14 rounded-lg border border-slate-300" style={{ background: `rgb(${color.r}, ${color.g}, ${color.b})` }} />
+          <div className="flex flex-wrap items-center gap-4 rounded-xl border border-sand-200 bg-white p-4">
+            <span className="h-14 w-14 rounded-lg border border-sand-300" style={{ background: `rgb(${color.r}, ${color.g}, ${color.b})` }} />
             <div className="space-y-1 font-mono text-sm">
-              <button onClick={() => copy(rgbToHex(color.r, color.g, color.b))} className="flex items-center gap-2 text-slate-900 hover:text-blue-700">
+              <button onClick={() => copy(rgbToHex(color.r, color.g, color.b))} className="flex items-center gap-2 text-ink-900 hover:text-ink-800">
                 {rgbToHex(color.r, color.g, color.b)} {copied === rgbToHex(color.r, color.g, color.b) ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
               </button>
               <p className="text-slate-600">rgb({color.r}, {color.g}, {color.b})</p>
@@ -198,14 +198,14 @@ export function ColourTool({ mode }: { mode: 'picker' | 'palette' }) {
         <div className="space-y-3">
           <div className="flex flex-wrap items-end gap-3">
             <Field label={`Colours — ${count}`} htmlFor="palette-count">
-              <input id="palette-count" type="range" min={3} max={12} value={count} onChange={(e) => setCount(Number(e.target.value))} className="w-48 accent-blue-600" />
+              <input id="palette-count" type="range" min={3} max={12} value={count} onChange={(e) => setCount(Number(e.target.value))} className="w-48 accent-[var(--color-gold-600)]" />
             </Field>
             <Button onClick={extract}>Extract palette</Button>
           </div>
           {palette.length > 0 && (
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
               {palette.map((p) => (
-                <button key={p.hex} onClick={() => copy(p.hex)} className="group overflow-hidden rounded-xl border border-slate-200 text-left">
+                <button key={p.hex} onClick={() => copy(p.hex)} className="group overflow-hidden rounded-xl border border-sand-200 text-left">
                   <span className="block h-16 w-full" style={{ background: p.hex }} />
                   <span className="flex items-center justify-between px-2 py-1.5 font-mono text-xs text-slate-600">
                     {p.hex}
@@ -265,10 +265,10 @@ export function ImageToBase64Tool() {
         <FileDropzone accept={IMAGE_ACCEPT} onFiles={load} title="Select an image" hint="Converts to a base64 data URI (max 4 MB)." />
       ) : (
         <>
-          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
-            <img src={data.dataUrl} alt="" className="h-11 w-11 rounded-lg object-cover ring-1 ring-slate-200" />
+          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-sand-200 bg-sand-50 p-3">
+            <img src={data.dataUrl} alt="" className="h-11 w-11 rounded-lg object-cover ring-1 ring-sand-300" />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-semibold text-slate-900">{data.name}</p>
+              <p className="truncate text-sm font-semibold text-ink-900">{data.name}</p>
               <p className="text-xs text-slate-500">
                 {formatBytes(data.size)} → {formatBytes(data.dataUrl.length)} as base64
               </p>
@@ -276,7 +276,7 @@ export function ImageToBase64Tool() {
             <Button variant="ghost" size="sm" onClick={() => setData(null)}>Clear</Button>
           </div>
           <label htmlFor="b64-out" className="text-sm font-medium text-slate-700">Data URI</label>
-          <textarea id="b64-out" readOnly value={data.dataUrl} rows={6} className="scroll-slim w-full rounded-xl border border-slate-300 bg-slate-50 p-3 font-mono text-xs text-slate-700" />
+          <textarea id="b64-out" readOnly value={data.dataUrl} rows={6} className="scroll-slim w-full rounded-xl border border-sand-300 bg-sand-50 p-3 font-mono text-xs text-slate-700" />
           <div className="flex flex-wrap gap-2">
             <Button onClick={() => copy(data.dataUrl, 'raw')}>
               {copied === 'raw' ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />} Copy data URI
@@ -287,7 +287,7 @@ export function ImageToBase64Tool() {
           </div>
           <div className="grid gap-2 sm:grid-cols-2">
             {snippets.slice(1).map((s) => (
-              <div key={s.label} className="rounded-xl border border-slate-200 bg-white p-3">
+              <div key={s.label} className="rounded-xl border border-sand-200 bg-white p-3">
                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{s.label}</p>
                 <code className="mt-1 block truncate text-xs text-slate-600">{s.value}</code>
               </div>
@@ -327,12 +327,12 @@ export function Base64ToImageTool() {
           onChange={(e) => setInput(e.target.value)}
           rows={7}
           placeholder="data:image/png;base64,iVBORw0KGgo…"
-          className="mt-1.5 w-full rounded-xl border border-slate-300 p-3 font-mono text-xs focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none"
+          className="mt-1.5 w-full rounded-xl border border-sand-300 p-3 font-mono text-xs focus:border-gold-500 focus:ring-2 focus:ring-gold-100 focus:outline-none"
         />
       </div>
       <div className="flex flex-wrap gap-2">
         <Button onClick={() => decode(input)} disabled={!input.trim()}>Decode image</Button>
-        <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
+        <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-sand-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-sand-50">
           <Upload className="h-4 w-4" aria-hidden="true" /> Load .txt file
           <input
             type="file"
@@ -351,11 +351,11 @@ export function Base64ToImageTool() {
       </div>
       {error && <Alert tone="error">{error}</Alert>}
       {image && (
-        <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-4">
+        <div className="space-y-3 rounded-xl border border-sand-200 bg-white p-4">
           <img src={image.url} alt="Decoded from base64" className="checker mx-auto max-h-[360px] rounded-lg" />
           <p className="text-center text-xs text-slate-500">{image.w} × {image.h} px</p>
           <div className="text-center">
-            <a href={image.url} download="decoded-image.png" className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">
+            <a href={image.url} download="decoded-image.png" className="inline-flex items-center gap-2 rounded-xl bg-ink-900 px-4 py-2 text-sm font-semibold text-white hover:bg-ink-800">
               <Download className="h-4 w-4" aria-hidden="true" /> Download image
             </a>
           </div>
@@ -395,7 +395,7 @@ export function ImageCompareTool() {
           <p className="mb-1.5 text-sm font-medium text-slate-700">Image A</p>
           {a ? (
             <div className="space-y-1">
-              <img src={a} alt="Image A" className="h-32 w-full rounded-lg border border-slate-200 object-cover" />
+              <img src={a} alt="Image A" className="h-32 w-full rounded-lg border border-sand-200 object-cover" />
               <p className="text-xs text-slate-500">{sizes.a}</p>
             </div>
           ) : (
@@ -406,7 +406,7 @@ export function ImageCompareTool() {
           <p className="mb-1.5 text-sm font-medium text-slate-700">Image B</p>
           {b ? (
             <div className="space-y-1">
-              <img src={b} alt="Image B" className="h-32 w-full rounded-lg border border-slate-200 object-cover" />
+              <img src={b} alt="Image B" className="h-32 w-full rounded-lg border border-sand-200 object-cover" />
               <p className="text-xs text-slate-500">{sizes.b}</p>
             </div>
           ) : (
@@ -417,7 +417,7 @@ export function ImageCompareTool() {
 
       {a && b && (
         <>
-          <div className="relative select-none overflow-hidden rounded-xl border border-slate-200">
+          <div className="relative select-none overflow-hidden rounded-xl border border-sand-200">
             <img src={a} alt="Image A" className="block max-h-[460px] w-full object-contain" />
             <div className="absolute inset-0 overflow-hidden" style={{ width: `${pos}%` }}>
               <img src={b} alt="Image B" className="block h-full w-full object-contain" style={{ objectPosition: 'left' }} />
@@ -425,7 +425,7 @@ export function ImageCompareTool() {
             <div className="pointer-events-none absolute inset-y-0 w-0.5 bg-white shadow-[0_0_0_1px_rgba(15,23,42,0.4)]" style={{ left: `${pos}%` }} />
           </div>
           <Field label={`Split — ${pos}%`} htmlFor="cmp-pos">
-            <input id="cmp-pos" type="range" min={0} max={100} value={pos} onChange={(e) => setPos(Number(e.target.value))} className="w-full accent-blue-600" />
+            <input id="cmp-pos" type="range" min={0} max={100} value={pos} onChange={(e) => setPos(Number(e.target.value))} className="w-full accent-[var(--color-gold-600)]" />
           </Field>
           <p className="text-xs text-slate-500">Both images are drawn at the same width; differences in aspect ratio are visible immediately.</p>
         </>

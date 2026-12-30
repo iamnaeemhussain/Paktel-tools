@@ -63,10 +63,10 @@ export function RotatePdfTool() {
         <FileDropzone accept=".pdf,application/pdf" onFiles={onFiles} title="Select a PDF to rotate" hint="One document at a time." />
       ) : (
         <>
-          <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+          <div className="flex items-center gap-3 rounded-xl border border-sand-200 bg-sand-50 p-3">
             <span className="grid h-10 w-10 place-items-center rounded-lg bg-rose-50 text-xs font-bold text-rose-700">PDF</span>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-semibold text-slate-900">{source.file.name}</p>
+              <p className="truncate text-sm font-semibold text-ink-900">{source.file.name}</p>
               <p className="text-xs text-slate-500">{source.pages} page{source.pages === 1 ? '' : 's'} · {formatBytes(source.file.size)}</p>
             </div>
             <Button variant="ghost" size="sm" onClick={() => { setSource(null); setOutput(null) }}>Change file</Button>

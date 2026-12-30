@@ -19,7 +19,7 @@ export function PercentageCalculatorTool() {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-2xl border border-slate-200 bg-white p-4">
+      <section className="rounded-2xl border border-sand-200 bg-white p-4">
         <h2 className="text-sm font-bold uppercase tracking-wide text-slate-500">1. What is X% of Y?</h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
           <Field label="Percentage (X)" htmlFor="pct-x">
@@ -28,9 +28,9 @@ export function PercentageCalculatorTool() {
           <Field label="Of value (Y)" htmlFor="pct-y">
             <input id="pct-y" type="number" value={ofValue} onChange={(e) => setOfValue(e.target.value)} className={inputClass} inputMode="decimal" />
           </Field>
-          <div className="rounded-xl bg-blue-50 px-4 py-2.5 text-center sm:min-w-32">
-            <div className="text-xs font-medium uppercase tracking-wide text-blue-700">Result</div>
-            <div className="text-xl font-bold tabular-nums text-blue-900">{fmt(p1)}</div>
+          <div className="rounded-xl bg-gold-50 px-4 py-2.5 text-center sm:min-w-32">
+            <div className="text-xs font-medium uppercase tracking-wide text-ink-800">Result</div>
+            <div className="text-xl font-bold tabular-nums text-ink-900">{fmt(p1)}</div>
           </div>
         </div>
         <p className="mt-2 text-xs text-slate-500">
@@ -38,7 +38,7 @@ export function PercentageCalculatorTool() {
         </p>
       </section>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-4">
+      <section className="rounded-2xl border border-sand-200 bg-white p-4">
         <h2 className="text-sm font-bold uppercase tracking-wide text-slate-500">2. X is what percent of Y?</h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
           <Field label="Part (X)" htmlFor="pct-part">
@@ -47,9 +47,9 @@ export function PercentageCalculatorTool() {
           <Field label="Whole (Y)" htmlFor="pct-whole">
             <input id="pct-whole" type="number" value={whole} onChange={(e) => setWhole(e.target.value)} className={inputClass} inputMode="decimal" />
           </Field>
-          <div className="rounded-xl bg-blue-50 px-4 py-2.5 text-center sm:min-w-32">
-            <div className="text-xs font-medium uppercase tracking-wide text-blue-700">Result</div>
-            <div className="text-xl font-bold tabular-nums text-blue-900">{fmt(p2)}%</div>
+          <div className="rounded-xl bg-gold-50 px-4 py-2.5 text-center sm:min-w-32">
+            <div className="text-xs font-medium uppercase tracking-wide text-ink-800">Result</div>
+            <div className="text-xl font-bold tabular-nums text-ink-900">{fmt(p2)}%</div>
           </div>
         </div>
         <p className="mt-2 text-xs text-slate-500">
@@ -57,7 +57,7 @@ export function PercentageCalculatorTool() {
         </p>
       </section>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-4">
+      <section className="rounded-2xl border border-sand-200 bg-white p-4">
         <h2 className="text-sm font-bold uppercase tracking-wide text-slate-500">3. Percentage increase or decrease</h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
           <Field label="From" htmlFor="pct-from">

@@ -2,6 +2,8 @@ import type { QA } from '../components/ui/FAQ'
 
 export type ToolContent = {
   steps: string[]
+  /** Shown under the steps — used for the one honest caveat about the tool. */
+  stepNote?: string
   intro: string[]
   sections: { h2: string; body?: string[]; list?: string[] }[]
   faqs: QA[]

@@ -69,11 +69,11 @@ export function AgeCalculatorTool() {
 
       {result && !result.error && (
         <div className="space-y-4">
-          <div className="rounded-2xl border border-blue-200 bg-gradient-to-br from-blue-50 to-white p-5">
-            <div className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-blue-700">
+          <div className="rounded-2xl border border-sand-300 bg-gradient-to-br from-gold-50 to-white p-5">
+            <div className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-ink-800">
               <Cake className="h-4 w-4" aria-hidden="true" /> Your age
             </div>
-            <p className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
+            <p className="mt-2 text-3xl font-bold tracking-tight text-ink-900">
               {result.ymd.years} years, {result.ymd.months} month{result.ymd.months === 1 ? '' : 's'}, {result.ymd.days} day
               {result.ymd.days === 1 ? '' : 's'}
             </p>

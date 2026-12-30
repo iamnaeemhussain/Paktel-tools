@@ -33,7 +33,7 @@ export function CharacterCounterTool() {
         onChange={(e) => setText(e.target.value)}
         rows={9}
         placeholder="Type or paste text to see character counts and platform limits."
-        className="w-full resize-y rounded-xl border border-slate-300 bg-white p-4 text-slate-900 shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none"
+        className="w-full resize-y rounded-xl border border-sand-300 bg-white p-4 text-ink-900 shadow-sm focus:border-gold-500 focus:ring-2 focus:ring-gold-100 focus:outline-none"
       />
 
       <div className="grid grid-cols-3 gap-3">
@@ -42,8 +42,8 @@ export function CharacterCounterTool() {
           { label: 'Without spaces', value: stats.noSpaces },
           { label: 'Words', value: stats.words },
         ].map((s) => (
-          <div key={s.label} className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 text-center">
-            <div className="text-2xl font-bold tabular-nums text-slate-900">{s.value.toLocaleString()}</div>
+          <div key={s.label} className="rounded-xl border border-sand-200 bg-sand-50 px-3 py-3 text-center">
+            <div className="text-2xl font-bold tabular-nums text-ink-900">{s.value.toLocaleString()}</div>
             <div className="mt-0.5 text-xs font-medium text-slate-500">{s.label}</div>
           </div>
         ))}
@@ -57,14 +57,14 @@ export function CharacterCounterTool() {
             const pct = Math.min(100, (stats.chars / l.limit) * 100)
             const over = remaining < 0
             return (
-              <li key={l.label} className="rounded-xl border border-slate-200 bg-white px-3 py-2.5">
+              <li key={l.label} className="rounded-xl border border-sand-200 bg-white px-3 py-2.5">
                 <div className="flex items-baseline justify-between gap-3 text-sm">
                   <span className="font-medium text-slate-700">{l.label}</span>
                   <span className={`shrink-0 tabular-nums ${over ? 'font-semibold text-rose-700' : 'text-slate-500'}`}>
                     {over ? `${Math.abs(remaining)} over` : `${remaining} left`} / {l.limit}
                   </span>
                 </div>
-                <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-slate-100">
+                <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-sand-100">
                   <div
                     className={`h-full rounded-full transition-all ${over ? 'bg-rose-500' : pct > 85 ? 'bg-amber-500' : 'bg-emerald-500'}`}
                     style={{ width: `${pct}%` }}

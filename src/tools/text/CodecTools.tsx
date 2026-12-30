@@ -34,7 +34,7 @@ function Output({ value, label, language = 'text' }: { value: string; label: str
           </Button>
         </div>
       </div>
-      <textarea id={`out-${language}`} readOnly value={value} rows={12} className="scroll-slim w-full rounded-xl border border-slate-300 bg-slate-50 p-3 font-mono text-xs" />
+      <textarea id={`out-${language}`} readOnly value={value} rows={12} className="scroll-slim w-full rounded-xl border border-sand-300 bg-sand-50 p-3 font-mono text-xs" />
     </div>
   )
 }
@@ -111,7 +111,7 @@ export function CodecTool({ mode }: { mode: CodecMode }) {
           onChange={(e) => setInput(e.target.value)}
           rows={9}
           placeholder={decodeMode ? 'Paste the encoded value here…' : 'Type or paste text to encode…'}
-          className="scroll-slim mt-1.5 w-full rounded-xl border border-slate-300 p-3 font-mono text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none"
+          className="scroll-slim mt-1.5 w-full rounded-xl border border-sand-300 p-3 font-mono text-sm focus:border-gold-500 focus:ring-2 focus:ring-gold-100 focus:outline-none"
         />
       </div>
       {error && <Alert tone="error">{error}</Alert>}
@@ -174,7 +174,7 @@ export function JsonCsvTool({ direction }: { direction: 'json-to-csv' | 'csv-to-
           onChange={(e) => setInput(e.target.value)}
           rows={10}
           placeholder={direction === 'json-to-csv' ? '[{"name":"Ayesha","city":"Lahore"}]' : 'name,city\nAyesha,Lahore'}
-          className="scroll-slim mt-1.5 w-full rounded-xl border border-slate-300 p-3 font-mono text-xs focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none"
+          className="scroll-slim mt-1.5 w-full rounded-xl border border-sand-300 p-3 font-mono text-xs focus:border-gold-500 focus:ring-2 focus:ring-gold-100 focus:outline-none"
         />
       </div>
       {error && <Alert tone="error">{error}</Alert>}
@@ -211,7 +211,7 @@ export function JsonYamlTool({ direction }: { direction: 'json-to-yaml' | 'yaml-
     <div className="space-y-4">
       <div>
         <label htmlFor="jy-in" className="text-sm font-medium text-slate-700">{direction === 'json-to-yaml' ? 'JSON' : 'YAML'}</label>
-        <textarea id="jy-in" value={input} onChange={(e) => setInput(e.target.value)} rows={10} className="scroll-slim mt-1.5 w-full rounded-xl border border-slate-300 p-3 font-mono text-xs focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none" placeholder={direction === 'json-to-yaml' ? '{"name":"Pak-Tel","tools":600}' : 'name: Pak-Tel\ntools: 600'} />
+        <textarea id="jy-in" value={input} onChange={(e) => setInput(e.target.value)} rows={10} className="scroll-slim mt-1.5 w-full rounded-xl border border-sand-300 p-3 font-mono text-xs focus:border-gold-500 focus:ring-2 focus:ring-gold-100 focus:outline-none" placeholder={direction === 'json-to-yaml' ? '{"name":"Pak-Tel","tools":600}' : 'name: Pak-Tel\ntools: 600'} />
       </div>
       {error && <Alert tone="error">{error}</Alert>}
       <Output value={output} label={direction === 'json-to-yaml' ? 'YAML output' : 'JSON output'} />
@@ -330,7 +330,7 @@ export function MarkdownPreviewTool() {
     <div className="space-y-4">
       <div>
         <label htmlFor="md-in" className="text-sm font-medium text-slate-700">Markdown</label>
-        <textarea id="md-in" value={input} onChange={(e) => setInput(e.target.value)} rows={11} className="scroll-slim mt-1.5 w-full rounded-xl border border-slate-300 p-3 font-mono text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none" />
+        <textarea id="md-in" value={input} onChange={(e) => setInput(e.target.value)} rows={11} className="scroll-slim mt-1.5 w-full rounded-xl border border-sand-300 p-3 font-mono text-sm focus:border-gold-500 focus:ring-2 focus:ring-gold-100 focus:outline-none" />
       </div>
       <div className="flex flex-wrap gap-2">
         <Button onClick={render}>Render preview</Button>
@@ -339,7 +339,7 @@ export function MarkdownPreviewTool() {
       {error && <Alert tone="error">{error}</Alert>}
       {html && (
         <>
-          <div className="prose-tool rounded-xl border border-slate-200 bg-white p-5" dangerouslySetInnerHTML={{ __html: html }} />
+          <div className="prose-tool rounded-xl border border-sand-200 bg-white p-5" dangerouslySetInnerHTML={{ __html: html }} />
           <Output value={html} label="Sanitised HTML output" />
         </>
       )}
@@ -368,7 +368,7 @@ export function HtmlToMarkdownTool() {
     <div className="space-y-4">
       <div>
         <label htmlFor="html-in" className="text-sm font-medium text-slate-700">HTML</label>
-        <textarea id="html-in" value={input} onChange={(e) => setInput(e.target.value)} rows={11} className="scroll-slim mt-1.5 w-full rounded-xl border border-slate-300 p-3 font-mono text-xs focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none" />
+        <textarea id="html-in" value={input} onChange={(e) => setInput(e.target.value)} rows={11} className="scroll-slim mt-1.5 w-full rounded-xl border border-sand-300 p-3 font-mono text-xs focus:border-gold-500 focus:ring-2 focus:ring-gold-100 focus:outline-none" />
       </div>
       <Button onClick={convert}>Convert to Markdown</Button>
       {error && <Alert tone="error">{error}</Alert>}
@@ -414,7 +414,7 @@ export function XmlFormatterTool() {
     <div className="space-y-4">
       <div>
         <label htmlFor="xml-in" className="text-sm font-medium text-slate-700">XML</label>
-        <textarea id="xml-in" value={input} onChange={(e) => setInput(e.target.value)} rows={11} className="scroll-slim mt-1.5 w-full rounded-xl border border-slate-300 p-3 font-mono text-xs focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none" />
+        <textarea id="xml-in" value={input} onChange={(e) => setInput(e.target.value)} rows={11} className="scroll-slim mt-1.5 w-full rounded-xl border border-sand-300 p-3 font-mono text-xs focus:border-gold-500 focus:ring-2 focus:ring-gold-100 focus:outline-none" />
       </div>
       <div className="flex flex-wrap gap-2">
         <Button onClick={() => format(false)}>Format XML</Button>

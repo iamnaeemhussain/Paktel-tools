@@ -76,10 +76,10 @@ export function PdfToJpgTool() {
         <FileDropzone accept=".pdf,application/pdf" onFiles={onFiles} title="Select a PDF" hint="All pages are converted at the same resolution." />
       ) : (
         <>
-          <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+          <div className="flex items-center gap-3 rounded-xl border border-sand-200 bg-sand-50 p-3">
             <span className="grid h-10 w-10 place-items-center rounded-lg bg-rose-50 text-xs font-bold text-rose-700">PDF</span>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-semibold text-slate-900">{source.file.name}</p>
+              <p className="truncate text-sm font-semibold text-ink-900">{source.file.name}</p>
               <p className="text-xs text-slate-500">{source.pages} page{source.pages === 1 ? '' : 's'} · {formatBytes(source.file.size)}</p>
             </div>
             <Button variant="ghost" size="sm" onClick={() => { setSource(null); setPages([]) }}>Change file</Button>
@@ -95,7 +95,7 @@ export function PdfToJpgTool() {
               </select>
             </Field>
             <Field label={`JPG quality — ${quality}%`} htmlFor="pdfjpg-quality">
-              <input id="pdfjpg-quality" type="range" min={50} max={100} value={quality} onChange={(e) => setQuality(Number(e.target.value))} className="w-full accent-blue-600" />
+              <input id="pdfjpg-quality" type="range" min={50} max={100} value={quality} onChange={(e) => setQuality(Number(e.target.value))} className="w-full accent-[var(--color-gold-600)]" />
             </Field>
           </div>
 
@@ -120,8 +120,8 @@ export function PdfToJpgTool() {
           {pages.length > 0 && (
             <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
               {pages.map((p) => (
-                <li key={p.index} className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-                  <img src={p.url} alt={`Page ${p.index} of the PDF converted to JPG`} className="aspect-[3/4] w-full bg-slate-100 object-contain" />
+                <li key={p.index} className="overflow-hidden rounded-xl border border-sand-200 bg-white">
+                  <img src={p.url} alt={`Page ${p.index} of the PDF converted to JPG`} className="aspect-[3/4] w-full bg-sand-100 object-contain" />
                   <div className="flex items-center justify-between gap-2 p-2">
                     <span className="text-xs text-slate-500">
                       p.{p.index} · {formatBytes(p.blob.size)}

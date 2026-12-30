@@ -5,15 +5,18 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && bash scripts/build.sh",
+    "build": "node scripts/preflight.mjs && tsc -b && bash scripts/build.sh",
     "build:only": "bash scripts/build.sh",
     "preview": "vite preview",
     "test": "node --experimental-strip-types scripts/test-logic.mjs",
     "lint": "oxlint src",
-    "audit:links": "node scripts/check-links.mjs"
+    "audit:links": "node scripts/check-links.mjs",
+    "preflight": "node scripts/preflight.mjs"
   },
   "dependencies": {
     "@breezystack/lamejs": "^1.2.7",
+    "@fontsource-variable/inter": "^6.0.2",
+    "@fontsource-variable/manrope": "^6.0.0",
     "@types/turndown": "^5.0.6",
     "dompurify": "^3.5.2",
     "heic2any": "^0.0.4",
@@ -42,5 +45,8 @@
     "typescript": "~7.1.2",
     "vite": "^8.4.5"
   },
-  "description": "Pak-Tel Digital Tools — free, privacy-first browser-based utilities."
+  "description": "Pak-Tel Digital Tools — free, privacy-first browser-based utilities.",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  }
 }

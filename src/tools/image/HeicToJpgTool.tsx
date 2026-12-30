@@ -117,7 +117,7 @@ export function HeicToJpgTool() {
             step={1}
             value={quality}
             onChange={(e) => setQuality(Number(e.target.value))}
-            className="w-full accent-blue-600"
+            className="w-full accent-[var(--color-gold-600)]"
           />
         </Field>
         <div className="flex flex-wrap gap-2">
@@ -134,12 +134,12 @@ export function HeicToJpgTool() {
 
       {items.length > 0 && (
         <>
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-sand-200 bg-sand-50 px-4 py-3 text-sm">
             <span className="text-slate-600">
-              <strong className="text-slate-900">{doneCount}</strong> converted
+              <strong className="text-ink-900">{doneCount}</strong> converted
               {errorCount > 0 && <span className="text-rose-700"> · {errorCount} failed</span>}
               {busy && (
-                <span className="ml-2 inline-flex items-center gap-1.5 text-blue-700">
+                <span className="ml-2 inline-flex items-center gap-1.5 text-ink-800">
                   <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> working…
                 </span>
               )}
@@ -150,10 +150,10 @@ export function HeicToJpgTool() {
             </Button>
           </div>
 
-          <ul className="divide-y divide-slate-100 overflow-hidden rounded-xl border border-slate-200 bg-white">
+          <ul className="divide-y divide-sand-200 overflow-hidden rounded-xl border border-sand-200 bg-white">
             {items.map((item) => (
               <li key={item.id} className="flex items-center gap-3 p-3">
-                <div className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-lg bg-slate-100">
+                <div className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-lg bg-sand-100">
                   {item.previewUrl ? (
                     <img src={item.previewUrl} alt={`Converted preview of ${item.file.name}`} className="h-full w-full object-cover" />
                   ) : item.status === 'working' ? (
@@ -163,7 +163,7 @@ export function HeicToJpgTool() {
                   )}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium text-slate-900">{item.file.name}</p>
+                  <p className="truncate text-sm font-medium text-ink-900">{item.file.name}</p>
                   <p className="mt-0.5 text-xs text-slate-500">
                     {formatBytes(item.file.size)}
                     {item.output && (

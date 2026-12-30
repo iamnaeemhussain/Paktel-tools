@@ -79,7 +79,7 @@ export function QrCodeGeneratorTool() {
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
       <div className="space-y-4">
-        <div role="tablist" aria-label="QR code type" className="flex flex-wrap gap-1 rounded-xl border border-slate-200 bg-slate-50 p-1">
+        <div role="tablist" aria-label="QR code type" className="flex flex-wrap gap-1 rounded-xl border border-sand-200 bg-sand-50 p-1">
           {(
             [
               { id: 'url', label: 'Website / URL' },
@@ -94,7 +94,7 @@ export function QrCodeGeneratorTool() {
               aria-selected={mode === tab.id}
               onClick={() => setMode(tab.id)}
               className={`flex-1 rounded-lg px-3 py-2 text-sm font-semibold transition ${
-                mode === tab.id ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+                mode === tab.id ? 'bg-white text-ink-900 shadow-sm' : 'text-slate-600 hover:text-ink-900'
               }`}
             >
               {tab.label}
@@ -128,7 +128,7 @@ export function QrCodeGeneratorTool() {
               </select>
             </Field>
             <label className="flex items-end gap-2 pb-3 text-sm text-slate-700">
-              <input type="checkbox" checked={wifi.hidden} onChange={(e) => setWifi({ ...wifi, hidden: e.target.checked })} className="h-4 w-4 rounded border-slate-300" />
+              <input type="checkbox" checked={wifi.hidden} onChange={(e) => setWifi({ ...wifi, hidden: e.target.checked })} className="h-4 w-4 rounded border-sand-300" />
               Hidden network
             </label>
           </div>
@@ -152,9 +152,9 @@ export function QrCodeGeneratorTool() {
         <div className="grid gap-3 sm:grid-cols-2">
           <Field label="Colours" htmlFor="qr-dark">
             <div className="flex items-center gap-2">
-              <input id="qr-dark" type="color" value={dark} onChange={(e) => setDark(e.target.value)} aria-label="QR module colour" className="h-10 w-12 cursor-pointer rounded-lg border border-slate-300" />
-              <input type="color" value={light} onChange={(e) => setLight(e.target.value)} aria-label="QR background colour" className="h-10 w-12 cursor-pointer rounded-lg border border-slate-300" />
-              <button onClick={() => { setDark('#0b1220'); setLight('#ffffff') }} className="text-xs font-medium text-blue-700 hover:underline">Reset</button>
+              <input id="qr-dark" type="color" value={dark} onChange={(e) => setDark(e.target.value)} aria-label="QR module colour" className="h-10 w-12 cursor-pointer rounded-lg border border-sand-300" />
+              <input type="color" value={light} onChange={(e) => setLight(e.target.value)} aria-label="QR background colour" className="h-10 w-12 cursor-pointer rounded-lg border border-sand-300" />
+              <button onClick={() => { setDark('#0b1220'); setLight('#ffffff') }} className="text-xs font-medium text-ink-800 hover:underline">Reset</button>
             </div>
           </Field>
           <Field label="Image size" htmlFor="qr-size">
@@ -175,8 +175,8 @@ export function QrCodeGeneratorTool() {
         </p>
       </div>
 
-      <div className="flex flex-col items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4">
-        <div className="grid w-full place-items-center rounded-xl bg-white p-3 ring-1 ring-slate-200">
+      <div className="flex flex-col items-center gap-3 rounded-2xl border border-sand-200 bg-sand-50 p-4">
+        <div className="grid w-full place-items-center rounded-xl bg-white p-3 ring-1 ring-sand-300">
           {busy ? (
             <Loader2 className="my-16 h-6 w-6 animate-spin text-slate-400" aria-hidden="true" />
           ) : dataUrl ? (

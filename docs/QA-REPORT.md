@@ -125,7 +125,8 @@ Run in Chrome and Safari, desktop and one phone:
 16. **ZIP round trip** — zip 5 files, open the result in the unzip tool, compare sizes and names.
 17. **Hash / JWT / regex** — compare a SHA-256 with `shasum -a 256`; decode a real JWT and confirm the expiry flag.
 18. **Privacy check** — see §3, repeated on one audio and one video tool.
-19. **Brand assets** — open the site in a fresh profile: the tab shows the Pak-Tel monogram at 16 and 32 px, the header and footer logos are sharp (not stretched), and no grey halo appears around either logo on the white header. Share a URL in WhatsApp or Slack to confirm the 1200 × 630 card renders. Install from Chrome’s menu on Android to confirm the 192/512 tile.
+19. **Redesign pass** — open the homepage, a category page and three tool pages (one media, one text, one calculator) at 360 px, 768 px and 1440 px: the header stays 68 px tall, the category filter sticks directly beneath it, cards never overflow, and the workbench bar wraps instead of clipping its badge on narrow screens. Check that Manrope headings and Inter body text load locally with no external font request.
+20. **Brand assets** — open the site in a fresh profile: the tab shows the Pak-Tel monogram at 16 and 32 px, the header and footer logos are sharp (not stretched), and no grey halo appears around either logo on the white header. Share a URL in WhatsApp or Slack to confirm the 1200 × 630 card renders. Install from Chrome’s menu on Android to confirm the 192/512 tile.
 
 ---
 
@@ -165,10 +166,10 @@ Run in Chrome and Safari, desktop and one phone:
 | Heading order | PASS — single H1 per page, sections H2, cards H3 |
 | Form labels | PASS — every input has a `<label>` or `aria-label` |
 | Error messages | PASS — `role="alert"` on error banners, destructive actions confirmed by context |
-| Colour contrast | PASS for body text (slate-600/700 on white ≈ 7:1); helper text upgraded from slate-400 to slate-500 (≈ 4.8:1) |
+| Colour contrast | PASS — measured on the redesign palette: body slate-600 on white 7.6:1, headings ink-900 on ivory 16:1, gold-700 on gold-50 badges 5.0:1, gold-300 on ink-950 13.5:1, white on ink-900 18:1. Gold-500 is used for hairlines and 3:1 icons only, never body text |
 | Progress indication | PASS — `role="progressbar"` with values on character-limit bars; spinners with text |
 | Touch targets | PASS — 40–44 px minimum for primary actions |
-| Reduced motion | No automatic animations beyond 200 ms transitions; no parallax or autoplay |
+| Reduced motion | `prefers-reduced-motion` disables the fade-up animation and card lift; no parallax or autoplay |
 | Screen reader context | Tool previews have descriptive `alt` text; decorative icons are `aria-hidden` |
 
 Known gaps: drag-and-drop is mouse-first (a click-to-browse path exists for every dropzone),

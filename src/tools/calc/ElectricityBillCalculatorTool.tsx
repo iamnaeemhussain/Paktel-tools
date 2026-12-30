@@ -99,46 +99,46 @@ export function ElectricityBillCalculatorTool() {
         </Alert>
       )}
 
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+      <div className="overflow-hidden rounded-2xl border border-sand-200 bg-white">
         <table className="w-full text-sm">
           <caption className="sr-only">Estimated bill breakdown</caption>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-sand-200">
             <tr>
               <th scope="row" className="px-4 py-2.5 text-left font-medium text-slate-700">Energy charge</th>
-              <td className="px-4 py-2.5 text-right tabular-nums text-slate-900">{pkr(energy)}</td>
+              <td className="px-4 py-2.5 text-right tabular-nums text-ink-900">{pkr(energy)}</td>
             </tr>
             <tr>
               <td colSpan={2} className="px-4 pb-2 text-xs text-slate-500">{slabDetail} · slab fixed charge Rs {bracket.fixed}/kW</td>
             </tr>
             <tr>
               <th scope="row" className="px-4 py-2.5 text-left font-medium text-slate-700">Fixed charge</th>
-              <td className="px-4 py-2.5 text-right tabular-nums text-slate-900">{pkr(fixedCharge)}</td>
+              <td className="px-4 py-2.5 text-right tabular-nums text-ink-900">{pkr(fixedCharge)}</td>
             </tr>
             {fcaRate > 0 && (
               <tr>
                 <th scope="row" className="px-4 py-2.5 text-left font-medium text-slate-700">Fuel charges adjustment ({fcaRate}/unit)</th>
-                <td className="px-4 py-2.5 text-right tabular-nums text-slate-900">{pkr(fuelAdj)}</td>
+                <td className="px-4 py-2.5 text-right tabular-nums text-ink-900">{pkr(fuelAdj)}</td>
               </tr>
             )}
             {qtaRate > 0 && (
               <tr>
                 <th scope="row" className="px-4 py-2.5 text-left font-medium text-slate-700">Quarterly adjustment ({qtaRate}/unit)</th>
-                <td className="px-4 py-2.5 text-right tabular-nums text-slate-900">{pkr(quarterlyAdj)}</td>
+                <td className="px-4 py-2.5 text-right tabular-nums text-ink-900">{pkr(quarterlyAdj)}</td>
               </tr>
             )}
             <tr>
               <th scope="row" className="px-4 py-2.5 text-left font-medium text-slate-700">GST at {gst}%</th>
-              <td className="px-4 py-2.5 text-right tabular-nums text-slate-900">{pkr(gstAmount)}</td>
+              <td className="px-4 py-2.5 text-right tabular-nums text-ink-900">{pkr(gstAmount)}</td>
             </tr>
-            <tr className="bg-slate-50">
-              <th scope="row" className="px-4 py-3 text-left font-bold text-slate-900">Estimated total bill</th>
-              <td className="px-4 py-3 text-right text-lg font-bold tabular-nums text-slate-900">{pkr(total)}</td>
+            <tr className="bg-sand-50">
+              <th scope="row" className="px-4 py-3 text-left font-bold text-ink-900">Estimated total bill</th>
+              <td className="px-4 py-3 text-right text-lg font-bold tabular-nums text-ink-900">{pkr(total)}</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs leading-relaxed text-slate-600">
+      <div className="rounded-xl border border-sand-200 bg-sand-50 p-4 text-xs leading-relaxed text-slate-600">
         <p className="font-semibold text-slate-800">Rates used (S.R.O. 279(I)/2026, effective 12 February 2026)</p>
         <ul className="mt-1.5 list-disc space-y-0.5 pl-4">
           <li>Protected: Rs 10.54 (1–100 units), Rs 13.01 (101–200), with one previous slab benefit.</li>

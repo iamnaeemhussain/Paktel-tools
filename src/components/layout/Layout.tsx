@@ -13,7 +13,7 @@ export function Layout() {
   }, [pathname])
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50">
+    <div className="flex min-h-screen flex-col">
       <Seo />
       <Header />
       <main id="main" className="flex-1">

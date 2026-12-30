@@ -84,16 +84,16 @@ export function FileDropzone({
           setDragging(false)
           if (!disabled) handle(e.dataTransfer.files)
         }}
-        className={`flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-10 text-center transition-colors ${
+        className={`flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed px-6 py-10 text-center transition-colors ${
           dragging
-            ? 'border-blue-500 bg-blue-50'
-            : 'border-slate-300 bg-slate-50/60 hover:border-blue-400 hover:bg-blue-50/40'
+            ? 'border-gold-500 bg-gold-50'
+            : 'border-sand-300 bg-sand-50 hover:border-gold-400 hover:bg-gold-50/60'
         } ${disabled ? 'cursor-not-allowed opacity-60' : ''}`}
       >
-        <span className="grid h-12 w-12 place-items-center rounded-full bg-white text-blue-600 shadow-sm ring-1 ring-slate-200">
+        <span className="tile-ink h-12 w-12 rounded-full">
           <Upload className="h-5 w-5" aria-hidden="true" />
         </span>
-        <span className="mt-3 font-semibold text-slate-900">{title}</span>
+        <span className="mt-3 font-semibold text-ink-900 [font-family:var(--font-display)]">{title}</span>
         <span className="mt-1 text-sm text-slate-500">
           Drag and drop {multiple ? 'files' : 'a file'} here, or click to browse
         </span>

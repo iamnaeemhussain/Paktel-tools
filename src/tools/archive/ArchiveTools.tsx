@@ -74,7 +74,7 @@ export function ZipCreatorTool() {
       </div>
 
       {files.length > 0 && (
-        <ul className="max-h-72 divide-y divide-slate-100 overflow-auto rounded-xl border border-slate-200 bg-white">
+        <ul className="max-h-72 divide-y divide-sand-200 overflow-auto rounded-xl border border-sand-200 bg-white">
           {files.map((file, i) => (
             <li key={`${file.name}-${i}`} className="flex items-center gap-3 p-2.5">
               <FileArchive className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
@@ -93,7 +93,7 @@ export function ZipCreatorTool() {
           <input id="zip-name" value={name} onChange={(e) => setName(e.target.value)} className={inputClass} />
         </Field>
         <Field label={`Compression level — ${level}`} htmlFor="zip-level" hint="Higher levels make smaller files but take longer. Media files are already compressed and will barely shrink.">
-          <input id="zip-level" type="range" min={1} max={9} value={level} onChange={(e) => setLevel(Number(e.target.value))} className="w-full accent-blue-600" />
+          <input id="zip-level" type="range" min={1} max={9} value={level} onChange={(e) => setLevel(Number(e.target.value))} className="w-full accent-[var(--color-gold-600)]" />
         </Field>
       </div>
 
@@ -177,10 +177,10 @@ export function UnzipTool() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-sand-200 bg-sand-50 p-3">
         <span className="grid h-10 w-10 place-items-center rounded-lg bg-amber-50 text-xs font-bold text-amber-700">ZIP</span>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold text-slate-900">{archiveName || 'Archive'}</p>
+          <p className="truncate text-sm font-semibold text-ink-900">{archiveName || 'Archive'}</p>
           <p className="text-xs text-slate-500">{entries.filter((e) => !e.dir).length} files · {formatBytes(totalSize)} uncompressed</p>
         </div>
         <Button variant="ghost" size="sm" onClick={() => { setEntries([]); setZip(null); setArchiveName(''); setError(null) }}>Open another</Button>
@@ -191,7 +191,7 @@ export function UnzipTool() {
 
       {entries.length > 0 && (
         <>
-          <ul className="max-h-80 divide-y divide-slate-100 overflow-auto rounded-xl border border-slate-200 bg-white">
+          <ul className="max-h-80 divide-y divide-sand-200 overflow-auto rounded-xl border border-sand-200 bg-white">
             {entries.map((entry) => (
               <li key={entry.name} className="flex items-center gap-3 p-2.5">
                 <FileArchive className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
@@ -200,7 +200,7 @@ export function UnzipTool() {
                 {!entry.dir && (
                   <button
                     onClick={async () => downloadBlob(await entry.blob(), entry.name.split('/').pop() ?? 'file')}
-                    className="rounded p-1 text-blue-700 hover:bg-blue-50"
+                    className="rounded p-1 text-ink-800 hover:bg-gold-50"
                     aria-label={`Download ${entry.name}`}
                   >
                     <Download className="h-4 w-4" aria-hidden="true" />

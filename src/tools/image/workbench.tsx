@@ -90,9 +90,9 @@ export function ResultGrid({ items, zipName }: { items: { blob: Blob; name: stri
     }
   }
   return (
-    <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4">
+    <div className="space-y-3 rounded-2xl border border-sand-200 bg-white p-4">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-sm font-semibold text-slate-900">{items.length} files ready</p>
+        <p className="text-sm font-semibold text-ink-900">{items.length} files ready</p>
         <Button size="sm" variant="secondary" onClick={zip} disabled={busy}>
           {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> : <FileArchive className="h-3.5 w-3.5" aria-hidden="true" />}
           Download ZIP
@@ -102,11 +102,11 @@ export function ResultGrid({ items, zipName }: { items: { blob: Blob; name: stri
         {items.map((item) => {
           const url = URL.createObjectURL(item.blob)
           return (
-            <figure key={item.name} className="overflow-hidden rounded-lg border border-slate-200">
+            <figure key={item.name} className="overflow-hidden rounded-lg border border-sand-200">
               <img src={url} alt={item.name} className="checker aspect-square w-full object-contain" />
               <figcaption className="flex items-center justify-between gap-1 px-2 py-1.5">
                 <span className="truncate text-[11px] text-slate-500">{item.name}</span>
-                <button onClick={() => downloadBlob(item.blob, item.name)} aria-label={`Download ${item.name}`} className="shrink-0 rounded p-1 text-slate-500 hover:bg-slate-100">
+                <button onClick={() => downloadBlob(item.blob, item.name)} aria-label={`Download ${item.name}`} className="shrink-0 rounded p-1 text-slate-500 hover:bg-sand-100">
                   <Download className="h-3 w-3" aria-hidden="true" />
                 </button>
               </figcaption>

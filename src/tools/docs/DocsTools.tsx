@@ -93,7 +93,7 @@ export function TextToPdfTool() {
     <div className="space-y-4">
       <div>
         <label htmlFor="ttp-text" className="text-sm font-medium text-slate-700">Document text</label>
-        <textarea id="ttp-text" value={text} onChange={(e) => setText(e.target.value)} rows={12} className="scroll-slim mt-1.5 w-full rounded-xl border border-slate-300 p-3 font-mono text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none" />
+        <textarea id="ttp-text" value={text} onChange={(e) => setText(e.target.value)} rows={12} className="scroll-slim mt-1.5 w-full rounded-xl border border-sand-300 p-3 font-mono text-sm focus:border-gold-500 focus:ring-2 focus:ring-gold-100 focus:outline-none" />
       </div>
       <div className="grid gap-4 sm:grid-cols-4">
         <Field label="Page size" htmlFor="ttp-size">
@@ -103,10 +103,10 @@ export function TextToPdfTool() {
           </select>
         </Field>
         <Field label={`Font size — ${fontSize} pt`} htmlFor="ttp-font">
-          <input id="ttp-font" type="range" min={8} max={20} value={fontSize} onChange={(e) => setFontSize(Number(e.target.value))} className="w-full accent-blue-600" />
+          <input id="ttp-font" type="range" min={8} max={20} value={fontSize} onChange={(e) => setFontSize(Number(e.target.value))} className="w-full accent-[var(--color-gold-600)]" />
         </Field>
         <Field label={`Margin — ${margin} pt`} htmlFor="ttp-margin">
-          <input id="ttp-margin" type="range" min={24} max={96} step={4} value={margin} onChange={(e) => setMargin(Number(e.target.value))} className="w-full accent-blue-600" />
+          <input id="ttp-margin" type="range" min={24} max={96} step={4} value={margin} onChange={(e) => setMargin(Number(e.target.value))} className="w-full accent-[var(--color-gold-600)]" />
         </Field>
         <label className="flex items-end gap-2 pb-2 text-sm text-slate-700">
           <input type="checkbox" checked={pageNumbers} onChange={(e) => setPageNumbers(e.target.checked)} className="h-4 w-4" /> Page numbers
@@ -176,7 +176,7 @@ export function CsvViewerTool() {
     <div className="space-y-4">
       <div>
         <label htmlFor="csvv-in" className="text-sm font-medium text-slate-700">CSV data</label>
-        <textarea id="csvv-in" value={input} onChange={(e) => setInput(e.target.value)} rows={8} className="scroll-slim mt-1.5 w-full rounded-xl border border-slate-300 p-3 font-mono text-xs focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none" />
+        <textarea id="csvv-in" value={input} onChange={(e) => setInput(e.target.value)} rows={8} className="scroll-slim mt-1.5 w-full rounded-xl border border-sand-300 p-3 font-mono text-xs focus:border-gold-500 focus:ring-2 focus:ring-gold-100 focus:outline-none" />
       </div>
       <div className="grid gap-4 sm:grid-cols-3">
         <Field label="Delimiter" htmlFor="csvv-delim">
@@ -191,17 +191,17 @@ export function CsvViewerTool() {
           <input id="csvv-query" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Filter any column…" className={inputClass} />
         </Field>
         <Field label="Rows" htmlFor="csvv-count">
-          <p id="csvv-count" className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700">
+          <p id="csvv-count" className="rounded-xl border border-sand-200 bg-sand-50 px-3 py-2 text-sm text-slate-700">
             {filtered.length} of {body.length} rows · {header?.length ?? 0} columns
           </p>
         </Field>
       </div>
 
       {header ? (
-        <div className="scroll-slim max-h-[520px] overflow-auto rounded-xl border border-slate-200">
+        <div className="scroll-slim max-h-[520px] overflow-auto rounded-xl border border-sand-200">
           <table className="w-full border-collapse text-sm">
             <caption className="sr-only">CSV data preview</caption>
-            <thead className="sticky top-0 bg-slate-100">
+            <thead className="sticky top-0 bg-sand-100">
               <tr>
                 <th scope="col" className="px-2 py-2 text-left text-xs text-slate-400">#</th>
                 {header.map((h, i) => (
@@ -211,7 +211,7 @@ export function CsvViewerTool() {
                         setSortCol(i)
                         setAsc(sortCol === i ? !asc : true)
                       }}
-                      className="inline-flex items-center gap-1 hover:text-blue-700"
+                      className="inline-flex items-center gap-1 hover:text-ink-800"
                     >
                       {h.trim() || `column ${i + 1}`}
                       {sortCol === i ? (asc ? '↑' : '↓') : <span className="text-slate-300">↕</span>}
@@ -220,9 +220,9 @@ export function CsvViewerTool() {
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 bg-white">
+            <tbody className="divide-y divide-sand-200 bg-white">
               {filtered.map((row, r) => (
-                <tr key={r} className="hover:bg-slate-50">
+                <tr key={r} className="hover:bg-sand-50">
                   <td className="px-2 py-1.5 text-xs text-slate-400">{r + 1}</td>
                   {header.map((_, c) => (
                     <td key={c} className="max-w-[320px] truncate px-3 py-1.5 text-slate-800" title={row[c] ?? ''}>{row[c] ?? ''}</td>

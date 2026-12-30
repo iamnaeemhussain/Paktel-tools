@@ -44,16 +44,16 @@ export function FormulaCalculator({ id }: { id: keyof typeof CALC_SPECS }) {
       </div>
 
       {result && (
-        <div className="overflow-hidden rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50 to-white">
-          <div className="border-b border-blue-100 p-5">
-            <p className="text-xs font-semibold tracking-wide text-blue-700 uppercase">{result.headline.label}</p>
-            <p className="text-3xl font-extrabold tracking-tight text-blue-950">{result.headline.value}</p>
+        <div className="overflow-hidden rounded-2xl border border-sand-200 bg-gradient-to-br from-gold-50 to-white">
+          <div className="border-b border-sand-200 p-5">
+            <p className="text-xs font-semibold tracking-wide text-ink-800 uppercase">{result.headline.label}</p>
+            <p className="text-3xl font-extrabold tracking-tight text-ink-950">{result.headline.value}</p>
           </div>
-          <dl className="divide-y divide-blue-100/70">
+          <dl className="divide-y divide-sand-200">
             {result.rows.map((row) => (
               <div key={row.label} className="flex items-baseline justify-between gap-4 px-5 py-2.5">
                 <dt className="text-sm text-slate-600">{row.label}</dt>
-                <dd className="text-sm font-semibold text-slate-900 tabular-nums">{row.value}</dd>
+                <dd className="text-sm font-semibold text-ink-900 tabular-nums">{row.value}</dd>
               </div>
             ))}
           </dl>
@@ -103,9 +103,9 @@ export function UnitConverterTool({ category }: { category: string }) {
           ⇄
         </Button>
         <div className="space-y-2">
-          <div className="rounded-xl border border-blue-100 bg-blue-50 p-3">
-            <p className="text-xs font-semibold tracking-wide text-blue-700 uppercase">Result</p>
-            <p className="text-xl font-bold break-words text-blue-950 tabular-nums">{fmt(converted, 6)}</p>
+          <div className="rounded-xl border border-sand-200 bg-gold-50 p-3">
+            <p className="text-xs font-semibold tracking-wide text-ink-800 uppercase">Result</p>
+            <p className="text-xl font-bold break-words text-ink-950 tabular-nums">{fmt(converted, 6)}</p>
           </div>
           <Field label="To" htmlFor="unit-to">
             <select id="unit-to" value={to} onChange={(e) => setTo(e.target.value)} className={inputClass}>
@@ -115,16 +115,16 @@ export function UnitConverterTool({ category }: { category: string }) {
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-slate-200">
+      <div className="overflow-hidden rounded-xl border border-sand-200">
         <table className="w-full text-sm">
-          <caption className="bg-slate-50 px-4 py-2 text-left text-xs font-semibold tracking-wide text-slate-500 uppercase">
+          <caption className="bg-sand-50 px-4 py-2 text-left text-xs font-semibold tracking-wide text-slate-500 uppercase">
             {amount || 1} {fromUnit.label} converted to every {cat.label.toLowerCase()} unit
           </caption>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-sand-200">
             {cat.units.map((u) => (
-              <tr key={u.id} className={u.id === to ? 'bg-blue-50/60' : undefined}>
+              <tr key={u.id} className={u.id === to ? 'bg-gold-50/60' : undefined}>
                 <th scope="row" className="px-4 py-2 text-left font-normal text-slate-600">{u.label}</th>
-                <td className="px-4 py-2 text-right font-medium text-slate-900 tabular-nums">{fmt((numeric * fromUnit.factor) / u.factor, 6)}</td>
+                <td className="px-4 py-2 text-right font-medium text-ink-900 tabular-nums">{fmt((numeric * fromUnit.factor) / u.factor, 6)}</td>
               </tr>
             ))}
           </tbody>
@@ -152,9 +152,9 @@ export function TemperatureTool() {
             { label: 'Kelvin', value: `${(celsius + 273.15).toFixed(2)} K` },
             { label: 'Rankine', value: `${((celsius + 273.15) * 1.8).toFixed(2)} °R` },
           ].map((row) => (
-            <div key={row.label} className="rounded-xl border border-slate-200 bg-white p-4">
+            <div key={row.label} className="rounded-xl border border-sand-200 bg-white p-4">
               <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase">{row.label}</p>
-              <p className="text-lg font-bold text-slate-900 tabular-nums">{row.value}</p>
+              <p className="text-lg font-bold text-ink-900 tabular-nums">{row.value}</p>
             </div>
           ))}
         </div>
@@ -177,17 +177,17 @@ export function NumberWordsTool() {
       </Field>
       {valid ? (
         <div className="space-y-3">
-          <div className="rounded-xl border border-slate-200 bg-white p-4">
+          <div className="rounded-xl border border-sand-200 bg-white p-4">
             <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase">International (short scale)</p>
-            <p className="text-lg font-semibold text-slate-900 capitalize">{toWords(n)}</p>
+            <p className="text-lg font-semibold text-ink-900 capitalize">{toWords(n)}</p>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-white p-4">
+          <div className="rounded-xl border border-sand-200 bg-white p-4">
             <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase">South Asian system (lakh / crore)</p>
-            <p className="text-lg font-semibold text-slate-900 capitalize">{southAsian(Math.abs(n))}{n < 0 ? ' (negative)' : ''}</p>
+            <p className="text-lg font-semibold text-ink-900 capitalize">{southAsian(Math.abs(n))}{n < 0 ? ' (negative)' : ''}</p>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-white p-4">
+          <div className="rounded-xl border border-sand-200 bg-white p-4">
             <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase">Currency reading</p>
-            <p className="text-lg font-semibold text-slate-900 capitalize">
+            <p className="text-lg font-semibold text-ink-900 capitalize">
               {southAsian(Math.abs(Math.trunc(n)))} rupees{n % 1 ? ' and paisa' : ''}
             </p>
             <p className="mt-1 text-xs text-slate-500">For cheques and invoices, write the amount in words exactly as your bank requires and confirm the format with them.</p>
@@ -241,9 +241,9 @@ export function RomanTool() {
       <Field label="Number or Roman numeral" htmlFor="roman-in" hint="Works in both directions: 2026 → MMXXVI, or MMXXVI → 2026.">
         <input id="roman-in" value={value} onChange={(e) => setValue(e.target.value)} className={inputClass} />
       </Field>
-      <div className="rounded-xl border border-blue-100 bg-blue-50 p-4">
-        <p className="text-xs font-semibold tracking-wide text-blue-700 uppercase">Result</p>
-        <p className="text-2xl font-bold break-words text-blue-950">{output}</p>
+      <div className="rounded-xl border border-sand-200 bg-gold-50 p-4">
+        <p className="text-xs font-semibold tracking-wide text-ink-800 uppercase">Result</p>
+        <p className="text-2xl font-bold break-words text-ink-950">{output}</p>
       </div>
       <p className="text-xs text-slate-500">Standard subtractive notation is used (IV, IX, XL, XC, CD, CM). Roman numerals have no zero and no negative values.</p>
     </div>
@@ -300,10 +300,10 @@ export function RandomTool() {
       <Button onClick={generate}>Generate random numbers</Button>
       {tooMany && <Alert tone="error">You cannot draw more unique whole numbers than the range contains.</Alert>}
       {results.length > 0 && (
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+        <div className="rounded-xl border border-sand-200 bg-sand-50 p-4">
           <div className="flex flex-wrap gap-2">
             {results.map((r, i) => (
-              <span key={i} className="rounded-lg bg-white px-3 py-1.5 font-mono text-sm font-semibold text-slate-900 shadow-sm">{r}</span>
+              <span key={i} className="rounded-lg bg-white px-3 py-1.5 font-mono text-sm font-semibold text-ink-900 shadow-sm">{r}</span>
             ))}
           </div>
         </div>
@@ -340,9 +340,9 @@ export function DateMathTool({ mode }: { mode: 'add' | 'subtract' }) {
         <Field label="Days" htmlFor="dm-days"><input id="dm-days" type="number" value={days} onChange={(e) => setDays(Number(e.target.value))} className={inputClass} /></Field>
       </div>
       {result ? (
-        <div className="rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50 to-white p-5">
-          <p className="text-xs font-semibold tracking-wide text-blue-700 uppercase">{mode === 'add' ? 'Date plus interval' : 'Date minus interval'}</p>
-          <p className="text-2xl font-extrabold text-blue-950">
+        <div className="rounded-2xl border border-sand-200 bg-gradient-to-br from-gold-50 to-white p-5">
+          <p className="text-xs font-semibold tracking-wide text-ink-800 uppercase">{mode === 'add' ? 'Date plus interval' : 'Date minus interval'}</p>
+          <p className="text-2xl font-extrabold text-ink-950">
             {result.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
           </p>
           <p className="text-sm text-slate-600">
@@ -403,7 +403,7 @@ export function WorkingDaysTool() {
         <Field label="To" htmlFor="wd-to"><input id="wd-to" type="date" value={to} onChange={(e) => setTo(e.target.value)} className={inputClass} /></Field>
       </div>
       <Field label="Public holidays to exclude" htmlFor="wd-hol" hint="One date per line in YYYY-MM-DD format, or comma separated. Optional.">
-        <textarea id="wd-hol" value={holidays} onChange={(e) => setHolidays(e.target.value)} rows={3} placeholder="2026-03-23" className="scroll-slim w-full rounded-xl border border-slate-300 p-3 font-mono text-xs" />
+        <textarea id="wd-hol" value={holidays} onChange={(e) => setHolidays(e.target.value)} rows={3} placeholder="2026-03-23" className="scroll-slim w-full rounded-xl border border-sand-300 p-3 font-mono text-xs" />
       </Field>
       <label className="flex items-center gap-2 text-sm text-slate-700">
         <input type="checkbox" checked={includeSaturday} onChange={(e) => setIncludeSaturday(e.target.checked)} className="h-4 w-4" /> Count Saturdays as working days
@@ -416,9 +416,9 @@ export function WorkingDaysTool() {
             { label: 'Weekend days', value: stats.weekend },
             { label: 'Holidays excluded', value: stats.holidayCount },
           ].map((row) => (
-            <div key={row.label} className="rounded-xl border border-slate-200 bg-white p-4">
+            <div key={row.label} className="rounded-xl border border-sand-200 bg-white p-4">
               <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase">{row.label}</p>
-              <p className="text-2xl font-bold text-slate-900 tabular-nums">{row.value}</p>
+              <p className="text-2xl font-bold text-ink-900 tabular-nums">{row.value}</p>
             </div>
           ))}
         </div>
@@ -460,14 +460,14 @@ export function TimeZoneTool() {
         </Field>
       </div>
       {instant ? (
-        <div className="overflow-hidden rounded-xl border border-slate-200">
+        <div className="overflow-hidden rounded-xl border border-sand-200">
           <table className="w-full text-sm">
-            <caption className="bg-slate-50 px-4 py-2 text-left text-xs font-semibold tracking-wide text-slate-500 uppercase">Same moment in other zones</caption>
-            <tbody className="divide-y divide-slate-100">
+            <caption className="bg-sand-50 px-4 py-2 text-left text-xs font-semibold tracking-wide text-slate-500 uppercase">Same moment in other zones</caption>
+            <tbody className="divide-y divide-sand-200">
               {ZONES.map((zone) => (
-                <tr key={zone} className={zone === from ? 'bg-blue-50/60' : undefined}>
+                <tr key={zone} className={zone === from ? 'bg-gold-50/60' : undefined}>
                   <th scope="row" className="px-4 py-2 text-left font-normal text-slate-600">{zone.replace('_', ' ')}</th>
-                  <td className="px-4 py-2 text-right font-medium text-slate-900">
+                  <td className="px-4 py-2 text-right font-medium text-ink-900">
                     {instant.toLocaleString('en-GB', { timeZone: zone, dateStyle: 'medium', timeStyle: 'short' })}
                   </td>
                 </tr>

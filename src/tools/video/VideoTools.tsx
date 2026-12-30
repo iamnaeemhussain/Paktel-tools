@@ -11,10 +11,10 @@ const VIDEO_ACCEPT = 'video/*,.mp4,.webm,.mov,.m4v,.mkv,.ogv'
 
 function VideoBar({ file, onReset, onProgress, progress }: { file: File; onReset: () => void; progress?: string; onProgress?: () => void }) {
   return (
-    <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
-      <span className="grid h-10 w-10 place-items-center rounded-lg bg-indigo-50 text-xs font-bold text-indigo-700">VID</span>
+    <div className="flex flex-wrap items-center gap-3 rounded-xl border border-sand-200 bg-sand-50 p-3">
+      <span className="grid h-10 w-10 place-items-center rounded-lg bg-ink-50 text-xs font-bold text-gold-700">VID</span>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-semibold text-slate-900">{file.name}</p>
+        <p className="truncate text-sm font-semibold text-ink-900">{file.name}</p>
         <p className="text-xs text-slate-500">{formatBytes(file.size)} · {progress ?? 'ready'}</p>
       </div>
       {onProgress ? <Button variant="ghost" size="sm" onClick={onProgress}>Cancel</Button> : <Button variant="ghost" size="sm" onClick={onReset}>Change file</Button>}
@@ -113,15 +113,15 @@ export function VideoTrimTool({ mute = false }: { mute?: boolean }) {
   return (
     <div className="space-y-4">
       <VideoBar file={file} onReset={reset} />
-      <div className="rounded-xl border border-slate-200 bg-black/90 p-2">
+      <div className="rounded-xl border border-sand-200 bg-black/90 p-2">
         <video src={URL.createObjectURL(file)} controls className="mx-auto max-h-[360px] w-full rounded-lg" />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label={`Start — ${formatDuration(start)}`} htmlFor="vt-start">
-          <input id="vt-start" type="range" min={0} max={duration} step={0.1} value={start} onChange={(e) => setStart(Number(e.target.value))} className="w-full accent-blue-600" />
+          <input id="vt-start" type="range" min={0} max={duration} step={0.1} value={start} onChange={(e) => setStart(Number(e.target.value))} className="w-full accent-[var(--color-gold-600)]" />
         </Field>
         <Field label={`End — ${formatDuration(effectiveEnd)}`} htmlFor="vt-end">
-          <input id="vt-end" type="range" min={0} max={duration} step={0.1} value={end || duration} onChange={(e) => setEnd(Number(e.target.value))} className="w-full accent-blue-600" />
+          <input id="vt-end" type="range" min={0} max={duration} step={0.1} value={end || duration} onChange={(e) => setEnd(Number(e.target.value))} className="w-full accent-[var(--color-gold-600)]" />
         </Field>
         <Field label="Video quality" htmlFor="vt-quality">
           <select id="vt-quality" value={quality} onChange={(e) => setQuality(Number(e.target.value))} className={inputClass}>
@@ -313,9 +313,9 @@ export function VideoInfoTool() {
                   { k: 'MIME type', v: info.type },
                   { k: 'Megapixels per frame', v: ((info.width * info.height) / 1_000_000).toFixed(2) },
                 ].map((row) => (
-                  <div key={row.k} className="rounded-xl border border-slate-200 bg-white p-3">
+                  <div key={row.k} className="rounded-xl border border-sand-200 bg-white p-3">
                     <dt className="text-xs font-medium tracking-wide text-slate-500 uppercase">{row.k}</dt>
-                    <dd className="text-sm font-semibold text-slate-900">{row.v}</dd>
+                    <dd className="text-sm font-semibold text-ink-900">{row.v}</dd>
                   </div>
                 ))}
               </dl>

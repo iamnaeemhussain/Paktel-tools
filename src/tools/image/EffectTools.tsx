@@ -9,10 +9,10 @@ import { ImageResult, PNG, renderCanvas, useWorkImage } from './workbench'
 
 function Bar({ name, size, url, reset }: { name: string; size: string; url: string; reset: () => void }) {
   return (
-    <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
-      <img src={url} alt="" className="h-11 w-11 rounded-lg object-cover ring-1 ring-slate-200" />
+    <div className="flex flex-wrap items-center gap-3 rounded-xl border border-sand-200 bg-sand-50 p-3">
+      <img src={url} alt="" className="h-11 w-11 rounded-lg object-cover ring-1 ring-sand-300" />
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-semibold text-slate-900">{name}</p>
+        <p className="truncate text-sm font-semibold text-ink-900">{name}</p>
         <p className="text-xs text-slate-500">{size}</p>
       </div>
       <Button variant="ghost" size="sm" onClick={reset}>Change image</Button>
@@ -99,7 +99,7 @@ export function ImageFilterTool({ mode }: { mode: 'blur' | 'pixelate' | 'graysca
   return (
     <div className="space-y-4">
       <Bar name={image.file.name} size={`${image.width} × ${image.height} px`} url={image.url} reset={reset} />
-      <div className="checker overflow-hidden rounded-xl border border-slate-200 p-2">
+      <div className="checker overflow-hidden rounded-xl border border-sand-200 p-2">
         <img
           src={image.url}
           alt="Effect preview"
@@ -114,7 +114,7 @@ export function ImageFilterTool({ mode }: { mode: 'blur' | 'pixelate' | 'graysca
               key={p.id}
               onClick={() => setPreset(p.id)}
               aria-pressed={preset === p.id}
-              className={`rounded-xl border p-2 text-left ${preset === p.id ? 'border-blue-600 bg-blue-50' : 'border-slate-200 bg-white hover:border-slate-300'}`}
+              className={`rounded-xl border p-2 text-left ${preset === p.id ? 'border-gold-600 bg-gold-50' : 'border-sand-200 bg-white hover:border-gold-400'}`}
             >
               <img src={image.url} alt="" className="h-20 w-full rounded-md object-cover" style={{ filter: p.filter }} />
               <span className="mt-1 block text-xs font-medium text-slate-700">{p.label}</span>
@@ -126,7 +126,7 @@ export function ImageFilterTool({ mode }: { mode: 'blur' | 'pixelate' | 'graysca
           label={`${mode === 'pixelate' ? 'Pixel size' : 'Strength'} — ${amount}${mode === 'blur' ? ' px' : ''}`}
           htmlFor="filter-amount"
         >
-          <input id="filter-amount" type="range" min={0} max={mode === 'pixelate' ? 60 : 100} value={amount} onChange={(e) => setAmount(Number(e.target.value))} className="w-full accent-blue-600" />
+          <input id="filter-amount" type="range" min={0} max={mode === 'pixelate' ? 60 : 100} value={amount} onChange={(e) => setAmount(Number(e.target.value))} className="w-full accent-[var(--color-gold-600)]" />
         </Field>
       )}
       <Button onClick={apply} disabled={busy}>
@@ -201,19 +201,19 @@ export function WatermarkTool() {
   return (
     <div className="space-y-4">
       <Bar name={image.file.name} size={`${image.width} × ${image.height} px`} url={image.url} reset={reset} />
-      <img src={image.url} alt="Watermark target" className="mx-auto max-h-[360px] w-auto max-w-full rounded-xl border border-slate-200" />
+      <img src={image.url} alt="Watermark target" className="mx-auto max-h-[360px] w-auto max-w-full rounded-xl border border-sand-200" />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <Field label="Watermark text" htmlFor="wm-text">
           <input id="wm-text" value={text} onChange={(e) => setText(e.target.value)} className={inputClass} />
         </Field>
         <Field label={`Size — ${size}% of width`} htmlFor="wm-size">
-          <input id="wm-size" type="range" min={2} max={20} value={size} onChange={(e) => setSize(Number(e.target.value))} className="w-full accent-blue-600" />
+          <input id="wm-size" type="range" min={2} max={20} value={size} onChange={(e) => setSize(Number(e.target.value))} className="w-full accent-[var(--color-gold-600)]" />
         </Field>
         <Field label={`Opacity — ${opacity}%`} htmlFor="wm-opacity">
-          <input id="wm-opacity" type="range" min={5} max={100} value={opacity} onChange={(e) => setOpacity(Number(e.target.value))} className="w-full accent-blue-600" />
+          <input id="wm-opacity" type="range" min={5} max={100} value={opacity} onChange={(e) => setOpacity(Number(e.target.value))} className="w-full accent-[var(--color-gold-600)]" />
         </Field>
         <Field label="Colour" htmlFor="wm-color">
-          <input id="wm-color" type="color" value={color} onChange={(e) => setColor(e.target.value)} className="h-10 w-16 cursor-pointer rounded-lg border border-slate-300" />
+          <input id="wm-color" type="color" value={color} onChange={(e) => setColor(e.target.value)} className="h-10 w-16 cursor-pointer rounded-lg border border-sand-300" />
         </Field>
         <Field label="Position" htmlFor="wm-pos">
           <select id="wm-pos" value={position} onChange={(e) => setPosition(e.target.value)} className={inputClass} disabled={tile}>
@@ -227,7 +227,7 @@ export function WatermarkTool() {
             <label className="flex items-center gap-2 text-sm text-slate-700">
               <input id="wm-tile" type="checkbox" checked={tile} onChange={(e) => setTile(e.target.checked)} className="h-4 w-4" /> Tile across image
             </label>
-            <button onClick={() => logoInput.current?.click()} className="text-left text-sm font-medium text-blue-700 hover:underline">
+            <button onClick={() => logoInput.current?.click()} className="text-left text-sm font-medium text-ink-800 hover:underline">
               {logo ? 'Replace logo image' : 'Use a logo image instead'}
             </button>
             <input
@@ -314,7 +314,7 @@ export function MemeTool() {
   return (
     <div className="space-y-4">
       <Bar name={image.file.name} size={`${image.width} × ${image.height} px`} url={image.url} reset={reset} />
-      <img src={image.url} alt="Meme preview" className="mx-auto max-h-[360px] w-auto max-w-full rounded-xl border border-slate-200" />
+      <img src={image.url} alt="Meme preview" className="mx-auto max-h-[360px] w-auto max-w-full rounded-xl border border-sand-200" />
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Top text" htmlFor="meme-top">
           <input id="meme-top" value={top} onChange={(e) => setTop(e.target.value)} className={inputClass} />
@@ -374,7 +374,7 @@ export function CircleProfileTool() {
         </div>
       </div>
       <Field label="Background colour (outside the circle)" htmlFor="circle-bg">
-        <input id="circle-bg" type="color" value={background} onChange={(e) => setBackground(e.target.value)} className="h-10 w-16 cursor-pointer rounded-lg border border-slate-300" />
+        <input id="circle-bg" type="color" value={background} onChange={(e) => setBackground(e.target.value)} className="h-10 w-16 cursor-pointer rounded-lg border border-sand-300" />
       </Field>
       <Button onClick={apply} disabled={busy}>{busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : null} Create circle profile picture</Button>
       <ImageResult blob={result} filename="pak-tel-profile-circle.png" />
@@ -435,19 +435,19 @@ export function TransparentBgTool() {
     <div className="space-y-4">
       <Bar name={image.file.name} size={`${image.width} × ${image.height} px`} url={image.url} reset={reset} />
       <p className="text-sm text-slate-600">
-        <Droplets className="mr-1 inline h-4 w-4 text-blue-600" aria-hidden="true" />
+        <Droplets className="mr-1 inline h-4 w-4 text-ink-700" aria-hidden="true" />
         Click the background in the image to sample its colour.
       </p>
-      <img ref={imgRef} src={image.url} alt="Click the background to remove" onClick={pick} className="mx-auto max-h-[400px] w-auto max-w-full cursor-crosshair rounded-xl border border-slate-200" />
+      <img ref={imgRef} src={image.url} alt="Click the background to remove" onClick={pick} className="mx-auto max-h-[400px] w-auto max-w-full cursor-crosshair rounded-xl border border-sand-200" />
       {picked && (
-        <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm">
-          <span className="inline-block h-6 w-6 rounded border border-slate-300" style={{ background: `rgb(${picked.r},${picked.g},${picked.b})` }} />
+        <div className="flex flex-wrap items-center gap-3 rounded-xl border border-sand-200 bg-sand-50 p-3 text-sm">
+          <span className="inline-block h-6 w-6 rounded border border-sand-300" style={{ background: `rgb(${picked.r},${picked.g},${picked.b})` }} />
           <span className="font-mono text-xs text-slate-600">
             rgb({picked.r}, {picked.g}, {picked.b})
           </span>
           <label className="ml-auto flex items-center gap-2 text-slate-600">
             Tolerance
-            <input type="range" min={0} max={120} value={tolerance} onChange={(e) => setTolerance(Number(e.target.value))} className="w-32 accent-blue-600" />
+            <input type="range" min={0} max={120} value={tolerance} onChange={(e) => setTolerance(Number(e.target.value))} className="w-32 accent-[var(--color-gold-600)]" />
             <span className="w-8 tabular-nums">{tolerance}</span>
           </label>
         </div>

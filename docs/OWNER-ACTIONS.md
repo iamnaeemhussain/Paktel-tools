@@ -18,6 +18,15 @@ Things only the account/domain owner can do. Everything else in the project is c
 4. **Decide about `www`.** Canonical URLs use the apex (`https://pak-tel.com`). Redirect the
    other hostname to it so there is exactly one indexable host.
 
+## Build environment (do this once)
+
+* Set **Node 22** for the Pages project (`NODE_VERSION=22`; `.nvmrc` carries the same value).
+* Do **not** set `NODE_ENV=production` as a build variable. It makes npm skip `devDependencies`,
+  which removes `tsc` and `vite` and fails the build. The repository's `.npmrc` (`include=dev`)
+  defends against this, but leaving the variable unset is cleaner.
+* If a build fails, read the first error, not the wrangler summary at the end — `docs/DEPLOYMENT.md`
+  § 5 lists the two failures seen in practice (`tsc: not found`, Node too old).
+
 ## Optional, after launch
 
 * **Browser share data.** Add real traffic data before deciding which of the 211 tools deserve

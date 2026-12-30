@@ -37,32 +37,32 @@ export function WordCounterTool() {
         onChange={(e) => setText(e.target.value)}
         rows={12}
         placeholder="Paste or type your text here. Counts update as you type."
-        className="w-full resize-y rounded-xl border border-slate-300 bg-white p-4 text-slate-900 shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none"
+        className="w-full resize-y rounded-xl border border-sand-300 bg-white p-4 text-ink-900 shadow-sm focus:border-gold-500 focus:ring-2 focus:ring-gold-100 focus:outline-none"
       />
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {primary.map((s) => (
-          <div key={s.label} className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 text-center">
-            <div className="text-2xl font-bold tabular-nums text-slate-900">{s.value.toLocaleString()}</div>
+          <div key={s.label} className="rounded-xl border border-sand-200 bg-sand-50 px-3 py-3 text-center">
+            <div className="text-2xl font-bold tabular-nums text-ink-900">{s.value.toLocaleString()}</div>
             <div className="mt-0.5 text-xs font-medium text-slate-500">{s.label}</div>
           </div>
         ))}
       </div>
 
       <div className="grid gap-3 sm:grid-cols-3">
-        <div className="rounded-xl border border-slate-200 bg-white px-3 py-3">
+        <div className="rounded-xl border border-sand-200 bg-white px-3 py-3">
           <div className="text-xs font-medium uppercase tracking-wide text-slate-500">Reading time</div>
-          <div className="text-lg font-bold text-slate-900">{stats.readingTime}</div>
+          <div className="text-lg font-bold text-ink-900">{stats.readingTime}</div>
           <div className="text-xs text-slate-500">at 220 words / minute</div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white px-3 py-3">
+        <div className="rounded-xl border border-sand-200 bg-white px-3 py-3">
           <div className="text-xs font-medium uppercase tracking-wide text-slate-500">Speaking time</div>
-          <div className="text-lg font-bold text-slate-900">{stats.speakingTime}</div>
+          <div className="text-lg font-bold text-ink-900">{stats.speakingTime}</div>
           <div className="text-xs text-slate-500">at 130 words / minute</div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white px-3 py-3">
+        <div className="rounded-xl border border-sand-200 bg-white px-3 py-3">
           <div className="text-xs font-medium uppercase tracking-wide text-slate-500">Lines</div>
-          <div className="text-lg font-bold text-slate-900">{stats.lines}</div>
+          <div className="text-lg font-bold text-ink-900">{stats.lines}</div>
           <div className="text-xs text-slate-500">including blank lines</div>
         </div>
       </div>

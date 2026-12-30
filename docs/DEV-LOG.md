@@ -188,3 +188,55 @@ a duplicate of another and none is thin. Hand-written pages keep their bespoke c
 * The homepage head gained build-time `Organization` JSON-LD with `logo` and `email` —
   added in `scripts/prerender.mjs`, not only in the client `useEffect`, so crawlers and
   social scrapers that do not run JavaScript still see it.
+
+## Phase 11 — Premium redesign and a build that survives Cloudflare
+
+### The deploy failure
+
+The first Cloudflare build failed with only the wrapper line “Running custom build `npm run build`
+failed”. Reproducing it locally showed the cause: with `NODE_ENV=production` npm installs 70
+packages instead of 114 and skips `devDependencies`, so the build died at `sh: 1: tsc: not found`
+(and would have died at `vite` immediately after). Fixes:
+
+* `.npmrc` with `include=dev` — forces devDependencies during install even when the host sets
+  `NODE_ENV=production`. Verified by installing and building a clean copy with that variable set.
+* `.nvmrc` (`22`) plus `engines: ^20.19 || >=22.12` in `package.json`, because Vite 8 refuses older
+  Node versions.
+* `scripts/preflight.mjs` runs before the typecheck and prints the diagnosis (Node version, missing
+  `tsc`/`vite`) instead of a bare shell error. It is referenced by the `preflight` script and the
+  build chain.
+* `docs/DEPLOYMENT.md` gained a troubleshooting section; `docs/OWNER-ACTIONS.md` now warns against
+  `NODE_ENV=production` and pins Node 22.
+
+### The redesign
+
+The site had drifted: a blue/slate palette that did not match the navy-and-gold logo, a home page
+that was a wall of 66 tool cards, and tool pages whose chrome changed shape between categories.
+
+* **Tokens first.** `src/index.css` now defines the brand palette (`ink`, `gold`, `sand`), two
+  self-hosted variable fonts (Manrope for display, Inter for UI), shadows and one set of primitives:
+  `.shell`, `.surface`, `.workbench`, `.btn-*`, `.field`, `.label`, `.chip-*`, `.eyebrow`,
+  `.h-display`, `.section-title`, `.panel-title`, `.prose-tool`, `.tile-ink`, `.hero`.
+* **One shell for 211 tools.** Breadcrumb → category/privacy chips → display H1 → lede → workbench
+  card (bar with icon and “runs on this device”) → step list → long-form copy → FAQs → sticky
+  sidebar (related tools, guides, privacy card). Every tool page is structurally identical.
+* **Home page rebuilt** around the brand: hero with gold gradient headline, search, popular chips
+  and a four-figure stat row; a category browser; popular tools; a “why” grid; a navy privacy panel;
+  then per-category previews separated by hairlines; guides; FAQs; a closing call to action.
+* **Header and footer.** The mega menu is a three-column card with navy icon tiles and gold counts;
+  the footer is a navy panel with the logo lockup, a two-column category index and a gold hairline.
+* **Global colour remap.** Every `blue-*`/`indigo-*`/`sky-*` utility across the tool components was
+  mapped onto the brand tokens (buttons → navy, accents → gold, borders → sand), so 51 components
+  that were never touched by hand now match. Neutral greys were warmed from `slate` to `sand` for
+  surfaces and borders while text keeps slate greys for legibility.
+* **Content fixes found during the redesign.** Auto-generated step lists were media-specific even on
+  calculators (“check the preview … download”), so the generator now has a per-category step flow
+  and a separate `stepNote` for the single honest caveat. Free-use copy is category-aware too.
+* Accessibility: custom CSS moved into `@layer components` so utilities (spacing, sizing) still win;
+  focus rings are gold, range inputs use the gold accent, contrast was measured rather than assumed.
+
+### Verification
+
+`tsc -b` 0 errors · `oxlint` 0 warnings/errors · 17/17 logic tests · 237 routes prerendered ·
+`audit:links` 238 pages / 241 targets clean · clean-room build with `NODE_ENV=production` passes ·
+contrast ratios recorded in `docs/QA-REPORT.md` § 4.
