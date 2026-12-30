@@ -301,3 +301,42 @@ Deliberate limits, stated on `/app/` rather than glossed over:
 `/offline/` noindex confirmed in the built HTML · `/manifest.webmanifest` served as
 `application/manifest+json` with `Cache-Control: no-cache` · `sw.js` served from root scope
 with `Service-Worker-Allowed: /`.
+
+## Phase 13 — The Cloudflare deploy that rebuilt itself
+
+### What the log showed
+
+The deploy ran fine until the deploy command:
+
+1. `npm run build` succeeded (prerender: 237 routes on `main` at the time).
+2. `npx wrangler deploy` found **no Wrangler config**, decided the project was a Vite app,
+   installed `@cloudflare/vite-plugin`, wrote a `wrangler.jsonc`, added Wrangler entries to
+   `.gitignore` and **re-ran `npm run build`** inside its own build environment.
+3. That second build routed the SSR bundle through the Vite plugin, which writes
+   `dist-ssr/assets/entry-server-<hash>.js` instead of `dist-ssr/entry-server.js`.
+4. `scripts/prerender.mjs` imported the hard-coded path and died with
+   `ERR_MODULE_NOT_FOUND: .../dist-ssr/entry-server.js`, failing the deploy.
+
+### The fix
+
+* **`wrangler.jsonc` committed at the repository root.** It declares an assets-only Worker
+  (`assets.directory: ./dist`), `not_found_handling: "404-page"` — so unknown URLs return the
+  prerendered 404 page with a real 404 status rather than a 200 SPA fallback that Google
+  reads as a soft 404 — and `html_handling: "auto-trailing-slash"` to match the trailing-slash
+  canonicals. With a config present, wrangler no longer auto-configures anything.
+* **`scripts/prerender.mjs` no longer assumes a filename.** It searches for the SSR bundle
+  (`dist-ssr/entry-server.js`, then `entry-server*.js`, then `assets/entry-server*.js`),
+  logs which one it used, and throws a readable error if none exists. Verified by moving the
+  bundle to `dist-ssr/assets/entry-server-CXXf1U4s.js` and re-running the prerender: 245
+  routes prerendered from the alternative location.
+* **`scripts/build.sh` verifies its own output** before finishing: `index.html`, `404.html`,
+  `sitemap.xml`, `robots.txt`, `manifest.webmanifest`, `sw.js`, `_headers`, `_redirects` and
+  two spot-checked pages must exist and be non-empty, otherwise the build exits 1. A
+  half-written `dist` can no longer be uploaded as a "successful" deploy.
+* `npm run deploy` added as the documented deploy command; `.wrangler` state is gitignored.
+
+### Verification
+
+`npx wrangler deploy --dry-run` reads 606 files from `dist/`, uploads a 0.3 KiB worker stub,
+and exits without prompting for settings — i.e. no auto-config, no rebuild. Full local build
+remains green: 245 routes + 404, sitemap 244 URLs, service worker 74 precached URLs.

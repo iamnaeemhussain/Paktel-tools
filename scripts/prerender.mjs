@@ -9,15 +9,53 @@
  *    (crawlers and slow connections get the full page without JavaScript).
  * 5. Generates dist/sitemap.xml and dist/404.html.
  */
-import { readFile, writeFile, mkdir, rm } from 'node:fs/promises'
+import { readFile, writeFile, mkdir, rm, readdir, stat } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
 const dist = join(root, 'dist')
 const SITE_URL = 'https://pak-tel.com'
 
-const { render, ROUTE_META, ALL_PATHS, SITEMAP_PATHS, SITE, GUIDES, CATEGORIES, TOOLS } = await import(join(root, 'dist-ssr/entry-server.js'))
+/**
+ * Locate the SSR bundle without assuming a filename.
+ *
+ * `vite build --ssr` writes dist-ssr/entry-server.js, but a Cloudflare Vite-plugin
+ * build emits dist-ssr/assets/entry-server-<hash>.js instead. Looking for the file
+ * keeps this step working under either build, and fails with a readable message
+ * rather than an ERR_MODULE_NOT_FOUND stack trace if the bundle really is absent.
+ */
+async function resolveSsrEntry() {
+  const candidates = [join(root, 'dist-ssr', 'entry-server.js')]
+  for (const dir of [join(root, 'dist-ssr'), join(root, 'dist-ssr', 'assets')]) {
+    let entries = []
+    try {
+      entries = await readdir(dir)
+    } catch {
+      continue
+    }
+    for (const name of entries) {
+      if (/^entry-server[.-].*\.js$/.test(name) || name === 'entry-server.js') candidates.push(join(dir, name))
+    }
+  }
+  for (const candidate of candidates) {
+    try {
+      await stat(candidate)
+      return candidate
+    } catch {
+      /* try the next candidate */
+    }
+  }
+  throw new Error(
+    'SSR bundle not found. scripts/build.sh should run `vite build --ssr src/entry-server.tsx --outDir dist-ssr` first.',
+  )
+}
+
+const ssrEntry = await resolveSsrEntry()
+console.log(`→ Using SSR bundle ${ssrEntry.slice(root.length + 1)}`)
+const { render, ROUTE_META, ALL_PATHS, SITEMAP_PATHS, SITE, GUIDES, CATEGORIES, TOOLS } = await import(
+  pathToFileURL(ssrEntry).href
+)
 
 const template = await readFile(join(dist, 'index.html'), 'utf8')
 
