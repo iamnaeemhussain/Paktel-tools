@@ -39,9 +39,17 @@ export function Header() {
       <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/85 backdrop-blur-lg">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-6">
           <Link to="/" className="flex items-center gap-2.5" aria-label="Pak-Tel Digital Tools home">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-slate-900 text-sm font-black tracking-tight text-white">
-              PT
-            </span>
+            <picture>
+              <source srcSet="/logo-mark.webp" type="image/webp" />
+              <img
+                src="/logo-mark.png"
+                alt=""
+                width={36}
+                height={36}
+                className="h-9 w-9 shrink-0 object-contain"
+                aria-hidden="true"
+              />
+            </picture>
             <span className="hidden leading-tight sm:block">
               <span className="block text-[15px] font-bold tracking-tight text-slate-900">Pak-Tel</span>
               <span className="block text-[11px] font-medium uppercase tracking-wider text-slate-500">

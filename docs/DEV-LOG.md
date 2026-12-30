@@ -164,3 +164,27 @@ a duplicate of another and none is thin. Hand-written pages keep their bespoke c
   blocked the voice recorder outright. Camera, geolocation, payment and USB stay disabled.
 * CSP gained `media-src 'self' blob: data:` so `<audio>`/`<video>` blob previews play in
   production; `worker-src 'self' blob:` already covered the PDF.js worker.
+
+## Phase 10 — Brand identity
+
+* The owner supplied a finished logo lockup (monogram “P” with crossed wrenches and a
+  PAK-TEL / TOOLS wordmark) as a 1024 px RGBA PNG. The transparent background was kept; the
+  faint dust particles outside the artwork were removed with an alpha threshold plus a
+  connected-component filter, so nothing grey appears on light backgrounds.
+* Derived assets, all committed under `public/`:
+  * `logo.png` — full lockup, transparent, used in the footer and as the schema.org logo.
+  * `logo-mark.png` — monogram only, transparent, used beside the wordmark in the header.
+  * `favicon-16.png`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`
+    — the monogram inset in a navy rounded tile with a hairline gold edge. The tile exists
+    because the navy monogram alone disappears against dark browser chrome; a light tile was
+    rejected as off-brand.
+  * `site.webmanifest` — name, theme colour and 192/512 icons for Android install prompts.
+  * `og-image.png` — regenerated 1200 × 630 social card in the brand navy/gold palette
+    (down from 1.6 MB to 130 kB).
+* `index.html` now declares PNG favicons, the Apple touch icon and the manifest. The old
+  placeholder `favicon.svg` was deleted so browsers cannot prefer it.
+* Header and footer now render the real mark instead of a “PT” text square. Images carry
+  explicit `width`/`height` (no layout shift) and the footer lockup is lazy-loaded.
+* The homepage head gained build-time `Organization` JSON-LD with `logo` and `email` —
+  added in `scripts/prerender.mjs`, not only in the client `useEffect`, so crawlers and
+  social scrapers that do not run JavaScript still see it.

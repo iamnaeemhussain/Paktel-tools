@@ -64,7 +64,15 @@ public/
   ads.txt             # commented template — no invented publisher ID
   _headers            # Cloudflare Pages security + cache headers (CSP, HSTS…)
   _redirects          # legacy telecom URLs → homepage; slash normalisation
-  favicon.svg
+  logo.png            # full brand lockup, transparent (footer, schema.org logo)
+  logo-mark.png       # monogram only, transparent (header brand)
+  favicon-16.png      # browser tab icons, transparent-safe navy tile
+  favicon-32.png
+  apple-touch-icon.png
+  icon-192.png        # web app manifest icons
+  icon-512.png
+  site.webmanifest    # install metadata: name, theme colour, icons
+  og-image.png        # 1200 × 630 social card
 
 scripts/
   build.sh            # client + SSR + prerender pipeline

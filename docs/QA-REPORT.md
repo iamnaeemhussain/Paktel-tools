@@ -125,6 +125,7 @@ Run in Chrome and Safari, desktop and one phone:
 16. **ZIP round trip** — zip 5 files, open the result in the unzip tool, compare sizes and names.
 17. **Hash / JWT / regex** — compare a SHA-256 with `shasum -a 256`; decode a real JWT and confirm the expiry flag.
 18. **Privacy check** — see §3, repeated on one audio and one video tool.
+19. **Brand assets** — open the site in a fresh profile: the tab shows the Pak-Tel monogram at 16 and 32 px, the header and footer logos are sharp (not stretched), and no grey halo appears around either logo on the white header. Share a URL in WhatsApp or Slack to confirm the 1200 × 630 card renders. Install from Chrome’s menu on Android to confirm the 192/512 tile.
 
 ---
 
