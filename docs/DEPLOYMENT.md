@@ -59,7 +59,28 @@ Two defences now exist, and both should stay:
 
 The build also refuses to finish if `index.html`, `404.html`, `sitemap.xml`, `robots.txt`,
 `manifest.webmanifest`, `sw.js`, `_headers`, `_redirects` or a spot-checked page is missing —
-a half-written `dist` must never reach the deploy step.
+a half-written `dist` must never reach the deploy step. `scripts/preflight.mjs` checks the
+Wrangler config before the build starts, and `scripts/build.sh` strips any
+`wrangler.json`/`.assetsignore` a Vite-plugin build left in `dist` and fails if one remains.
+
+### 1.2 “Retry deployment” rebuilds the commit that failed
+
+A retried deployment rebuilds **the commit it originally ran on**, not the current head of
+the branch. If a build failed on `d9ae990` and the fix landed later, retrying that deployment
+produces the identical failure — same asset hashes, same 237-route prerender, no
+`→ Verifying build output` line.
+
+How to tell which commit a build used:
+
+| Signal | Old build (pre-fix) | Current build |
+| --- | --- | --- |
+| Prerender line | `✓ Prerendered 237 routes + 404` | `✓ Prerendered 245 routes + 404` |
+| Build steps | ends at `✓ Build complete` | adds `→ Verifying build output … 245 HTML pages` |
+| Wrangler output | `Detected Project Settings` + `Proceed with setup?` | nothing — the committed config is used |
+
+To deploy the fix: push any commit to `main` (or use **Deployments → … → Retry** on the
+*newest* deployment, or **Create deployment** on `main`). A retry of an older deployment
+never picks up later commits.
 
 > `npm run build` runs the typecheck, both Vite builds, the prerender step, the sitemap
 > generator — and **fails** on a type error. A red build should block a release.
@@ -216,6 +237,9 @@ split output afterwards.
 ## 5. Troubleshooting the build
 
 ### `ERR_MODULE_NOT_FOUND` for `dist-ssr/entry-server.js`
+
+First check the two tables in §1.2 — if the log says 237 routes it is an old commit and no
+code change will help; redeploy the current `main`.
 
 Wrangler auto-configured the project because it found no Wrangler config, then rebuilt with
 `@cloudflare/vite-plugin`, which changes the SSR output filename. Commit `wrangler.jsonc`
