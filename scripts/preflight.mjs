@@ -7,7 +7,7 @@
  * "sh: 1: tsc: not found". This script turns that into an actionable message
  * instead of a mystery build failure.
  */
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -30,6 +30,32 @@ for (const bin of ['tsc', 'vite']) {
       `node_modules/.bin/${bin} is missing — dependencies were installed without devDependencies. ` +
         'The repository ships .npmrc with include=dev, so re-run `npm ci` (do not set NODE_ENV=production ' +
         'for the install step).',
+    )
+  }
+}
+
+// The Wrangler config is what stops `wrangler deploy` from auto-configuring the
+// project for Vite (install @cloudflare/vite-plugin, rewrite vite.config.ts, rebuild
+// the SSR bundle under a different filename). Losing it breaks the deploy, not the
+// build, so it is checked here where the message is still readable.
+const wranglerConfig = ['wrangler.jsonc', 'wrangler.json', 'wrangler.toml']
+  .map((name) => join(root, name))
+  .find((path) => existsSync(path))
+if (!wranglerConfig) {
+  problems.push(
+    'wrangler.jsonc is missing. Without it `wrangler deploy` auto-configures the project ' +
+      'and rebuilds the SSR bundle where scripts/prerender.mjs cannot find it. ' +
+      'Restore the committed file (see docs/DEPLOYMENT.md § 1.1).',
+  )
+} else if (wranglerConfig.endsWith('.jsonc')) {
+  const text = readFileSync(wranglerConfig, 'utf8')
+  if (!/"assets"/.test(text) || !/"directory"/.test(text)) {
+    problems.push('wrangler.jsonc must declare assets.directory (./dist) so the prerendered site is uploaded.')
+  }
+  if (/"not_found_handling"\s*:\s*"single-page-application"/.test(text)) {
+    problems.push(
+      'wrangler.jsonc uses single-page-application fallback. Every page is prerendered, so this would ' +
+        'answer unknown URLs with 200 + the homepage (a soft 404). Use "404-page".',
     )
   }
 }

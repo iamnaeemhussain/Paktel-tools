@@ -12,7 +12,7 @@
     "lint": "oxlint src",
     "audit:links": "node scripts/check-links.mjs",
     "seo:keywords": "node scripts/keyword-map.mjs",
-    "deploy": "npx wrangler deploy",
+    "deploy": "npx --yes wrangler@4 deploy",
     "preflight": "node scripts/preflight.mjs"
   },
   "dependencies": {

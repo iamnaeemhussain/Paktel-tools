@@ -340,3 +340,20 @@ The deploy ran fine until the deploy command:
 `npx wrangler deploy --dry-run` reads 606 files from `dist/`, uploads a 0.3 KiB worker stub,
 and exits without prompting for settings — i.e. no auto-config, no rebuild. Full local build
 remains green: 245 routes + 404, sitemap 244 URLs, service worker 74 precached URLs.
+
+### Phase 13 follow-up — hardening after a retried build
+
+A retried deployment rebuilt the pre-fix commit and reproduced the same error, so the
+deploy path was hardened further:
+
+* `scripts/preflight.mjs` now fails with an actionable message if `wrangler.jsonc` is
+  missing, if it has no `assets.directory`, or if it would serve `single-page-application`
+  fallback (soft 404s) — the three ways this deploy can silently go wrong.
+* `scripts/build.sh` deletes `wrangler.json` / `.assetsignore` if a Vite-plugin build leaves
+  them in `dist`, and fails if any remain — build machinery must never be uploaded as a site
+  file. It also spot-checks `/app/` and `/offline/` now that they exist.
+* `npm run deploy` pins the major version (`npx --yes wrangler@4 deploy`) instead of
+  resolving whatever `wrangler` is latest; wrangler is deliberately **not** a dependency,
+  because it drags a 153 MB `workerd` binary into every CI install.
+* `docs/DEPLOYMENT.md` §1.2 explains that a retried deployment rebuilds its original commit,
+  and gives the three log signals that identify an old build.
