@@ -240,3 +240,64 @@ that was a wall of 66 tool cards, and tool pages whose chrome changed shape betw
 `tsc -b` 0 errors · `oxlint` 0 warnings/errors · 17/17 logic tests · 237 routes prerendered ·
 `audit:links` 238 pages / 241 targets clean · clean-room build with `NODE_ENV=production` passes ·
 contrast ratios recorded in `docs/QA-REPORT.md` § 4.
+
+## Phase 12 — Installable PWA and deeper SEO content
+
+### Why this phase exists
+
+Two requirements from the brief were still open: the site could not be installed, and
+tool pages ended at “related tools” without answering the formats/browser questions
+people actually type. Both are now addressed without touching how any tool works.
+
+### Installable app (§21 of the brief)
+
+| Requirement | Where it lives |
+| --- | --- |
+| `manifest.webmanifest` — name, short name, description, start URL, scope, display, theme/background, icons, maskable icons, orientation, categories, shortcuts | `public/manifest.webmanifest` |
+| Icon set 48/72/96/128/144/152/192/384/512 + maskable variants, derived from the official mark | `public/icons/`, generated from `/tmp/mark.png` at a 1024 px master |
+| Service worker: app shell, navigation, CSS/JS, fonts, icons, static content, offline fallback | `scripts/sw-template.js`, emitted by `scripts/build-sw.mjs` into `dist/sw.js` |
+| Versioned caches, old-cache cleanup, safe updates, navigation fallback, runtime expiration | cache names `pak-tel-<hash>` and `pak-tel-runtime-<hash>`; hash = SHA-256 of `index.html` + precache URL list |
+| Offline UX: connectivity detection, online/offline indicator, update notice, storage view, install button and instructions | `src/lib/pwa.tsx`, `src/components/pwa/PwaUI.tsx`, `/app/` page |
+| Never cache user files | the worker only ever handles same-origin GET requests for site assets; user files never go through `fetch` |
+
+Deliberate limits, stated on `/app/` rather than glossed over:
+
+* Tools whose libraries are large (`heic2any`, `pdf.js`, `pdf-lib`, `lamejs`) are **not**
+  precached — the cap is 160 KB per asset, and anything heavier is fetched on first use
+  and cached at runtime. Those tools therefore need one online use before they work
+  offline. The app page lists which is which.
+* Nothing is precached that a user did not ask for: no analytics, no third-party hosts.
+* The install prompt is offered once per session and only from the header, the footer, the
+  mobile menu and `/app/` — never as a modal over a tool.
+
+### Content depth
+
+* Every tool page now carries **Formats, sizes and browser support** and **Troubleshooting**
+  sections, written per category (eleven categories, each with its own formats, browser
+  requirements, practical size ceiling and failure modes). Hand-written pages get the same
+  two sections spliced in before their privacy section, so all 208 pages answer the same
+  baseline questions without duplicating each other’s prose.
+* Six new guides were added to the existing nine: JPG vs PNG vs WebP, compressing to a
+  target size, image dimensions for websites, formatting and validating JSON, Base64,
+  and percentages. Each links to the tool it supports and is linked back from the
+  category page and the tool page’s related-guides list.
+* `scripts/keyword-map.mjs` generates `docs/KEYWORD-MAP.md` from the built pages, so the
+  keyword inventory can never drift from what is published. No volume figure is invented;
+  those columns stay with the owner.
+
+### Indexing decisions
+
+* `/offline/` is `noindex, follow` — it is a fallback view, not a substitute for any real
+  page, and it must never be treated as the canonical version of a tool.
+* `/app/` documents installation and storage and is indexed on purpose: it is the page
+  people search for when the install prompt does not appear.
+* The manifest `start_url` is `/` and `scope` is `/`, so there is no second app URL to
+  compete with the site.
+
+### Verification
+
+245 routes prerendered (208 tool pages, 11 categories, 15 guides, 9 trust pages, home,
+404) · sitemap 244 URLs · service worker precaches 74 URLs, none above the 160 KB cap ·
+`/offline/` noindex confirmed in the built HTML · `/manifest.webmanifest` served as
+`application/manifest+json` with `Cache-Control: no-cache` · `sw.js` served from root scope
+with `Service-Worker-Allowed: /`.

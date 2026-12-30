@@ -17,7 +17,7 @@ const root = dirname(dirname(fileURLToPath(import.meta.url)))
 const dist = join(root, 'dist')
 const SITE_URL = 'https://pak-tel.com'
 
-const { render, ROUTE_META, ALL_PATHS, SITE } = await import(join(root, 'dist-ssr/entry-server.js'))
+const { render, ROUTE_META, ALL_PATHS, SITEMAP_PATHS, SITE, GUIDES, CATEGORIES, TOOLS } = await import(join(root, 'dist-ssr/entry-server.js'))
 
 const template = await readFile(join(dist, 'index.html'), 'utf8')
 
@@ -28,6 +28,69 @@ const escapeHtml = (s) =>
  * Site-wide entity, emitted into the static HTML so crawlers see the brand logo
  * without running JavaScript.
  */
+const websiteLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  alternateName: 'Pak-Tel Tools',
+  url: `${SITE.url}/`,
+  inLanguage: 'en',
+  description:
+    'Free browser-based tools for images, PDFs, audio, video, text, developers and everyday calculations.',
+})
+
+const guideLd = (path) => {
+  const guide = GUIDES.find((g) => `/guides/${g.slug}/` === path)
+  if (!guide) return null
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: guide.title,
+    description: guide.description,
+    url: `${SITE.url}${path}`,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE.url}${path}` },
+    datePublished: guide.updated,
+    dateModified: guide.updated,
+    inLanguage: 'en',
+    author: { '@type': 'Organization', name: SITE.name, url: `${SITE.url}/` },
+    publisher: {
+      '@type': 'Organization',
+      name: SITE.name,
+      logo: { '@type': 'ImageObject', url: `${SITE.url}/logo.png` },
+    },
+    image: `${SITE.url}/og-image.png`,
+  })
+}
+
+const titleise = (segment) =>
+  segment
+    .split('-')
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ')
+
+/**
+ * BreadcrumbList for every page below the homepage. Emitted into the static HTML
+ * so the markup is present without JavaScript, matching the visible breadcrumb
+ * exactly (same names, same order).
+ */
+const breadcrumbLd = (path) => {
+  const segments = path.split('/').filter(Boolean)
+  if (!segments.length) return null
+  const items = [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` }]
+  segments.forEach((segment, index) => {
+    const partial = `/${segments.slice(0, index + 1).join('/')}/`
+    const tool = TOOLS.find((t) => t.path === partial)
+    const category = CATEGORIES.find((c) => c.href === partial || c.slug === segment)
+    items.push({
+      '@type': 'ListItem',
+      position: index + 2,
+      name: tool ? tool.name : category ? category.name : titleise(segment),
+      item: `${SITE_URL}${partial}`,
+    })
+  })
+  return JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items })
+}
+
 const organisationLd = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -42,7 +105,7 @@ const organisationLd = JSON.stringify({
 
 function headFor(path, meta) {
   const url = `${SITE_URL}${path}`
-  const robots = path === '/404/' ? 'noindex, follow' : 'index, follow'
+  const robots = path === '/404/' || path === '/offline/' ? 'noindex, follow' : 'index, follow'
   return [
     `<title>${escapeHtml(meta.title)}</title>`,
     `<meta name="description" content="${escapeHtml(meta.description)}" />`,
@@ -61,7 +124,13 @@ function headFor(path, meta) {
     `<meta name="twitter:image" content="${SITE_URL}/og-image.png" />`,
     `<meta name="twitter:title" content="${escapeHtml(meta.title)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(meta.description)}" />`,
-    path === '/' ? `<script type="application/ld+json">${organisationLd}</script>` : '',
+    path === '/'
+      ? `<script type="application/ld+json">${organisationLd}</script>\n    <script type="application/ld+json">${websiteLd}</script>`
+      : '',
+    path.startsWith('/guides/') && guideLd(path)
+      ? `<script type="application/ld+json">${guideLd(path)}</script>`
+      : '',
+    breadcrumbLd(path) ? `<script type="application/ld+json" data-ld="breadcrumb">${breadcrumbLd(path)}</script>` : '',
   ]
     .filter(Boolean)
     .join('\n    ')
@@ -101,7 +170,7 @@ await writeFile(join(dist, '404.html'), notFound, 'utf8')
 // sitemap.xml
 const today = new Date().toISOString().slice(0, 10)
 const priority = (p) => (p === '/' ? '1.0' : p.split('/').filter(Boolean).length === 1 ? '0.8' : '0.7')
-const urls = ALL_PATHS.map(
+const urls = SITEMAP_PATHS.map(
   (p) => `  <url>\n    <loc>${SITE_URL}${p}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${priority(p)}</priority>\n  </url>`,
 ).join('\n')
 
@@ -111,4 +180,4 @@ await writeFile(join(dist, 'sitemap.xml'), sitemap, 'utf8')
 // Remove the SSR build artefacts from the deployable output
 await rm(join(root, 'dist-ssr'), { recursive: true, force: true })
 
-console.log(`✓ Prerendered ${count} routes + 404 page, sitemap with ${ALL_PATHS.length} URLs`)
+console.log(`✓ Prerendered ${count} routes + 404 page, sitemap with ${SITEMAP_PATHS.length} URLs`)

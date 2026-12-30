@@ -11,6 +11,7 @@
     "test": "node --experimental-strip-types scripts/test-logic.mjs",
     "lint": "oxlint src",
     "audit:links": "node scripts/check-links.mjs",
+    "seo:keywords": "node scripts/keyword-map.mjs",
     "preflight": "node scripts/preflight.mjs"
   },
   "dependencies": {

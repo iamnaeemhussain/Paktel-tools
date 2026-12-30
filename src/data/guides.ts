@@ -384,6 +384,303 @@ export const GUIDES: Guide[] = [
       },
     ],
   },
+  {
+    slug: 'jpg-png-webp-which-format',
+    title: 'JPG vs PNG vs WebP: Which Format Should You Use?',
+    description:
+      'A practical comparison of JPG, PNG and WebP for photos, screenshots, logos and web images — when each format wins, and when converting makes a file worse.',
+    excerpt: 'Three formats, three jobs. Here is how to choose without guessing.',
+    updated: '2026-12-28',
+    readMinutes: 7,
+    toolSlug: 'png-to-webp',
+    intro: [
+      'Almost every “my file is too big” or “my image looks blurry” problem comes down to one decision made years ago: which format the image was saved in. JPG, PNG and WebP each solve a different problem, and using the wrong one costs you either quality or file size.',
+      'This guide is about picking the right one, and about the cases where converting is a mistake.',
+    ],
+    sections: [
+      {
+        h2: 'JPG: the best default for photographs',
+        body: [
+          'JPG compresses by throwing away detail the eye is unlikely to notice, which is why a 12-megapixel photo can fit in under 2 MB. The trade-off is that the detail is genuinely gone — every save loses a little more. Editing and re-saving a JPG three or four times visibly softens it.',
+          'Use JPG for photos, camera output, and anything that will be viewed rather than edited. Do not use it for screenshots of text, logos, line art or images with transparency: sharp edges and flat colours are exactly what JPG handles worst.',
+        ],
+      },
+      {
+        h2: 'PNG: exact pixels, larger files',
+        body: [
+          'PNG is lossless. Every pixel is preserved, transparency is supported, and text stays sharp. That precision costs size: a PNG screenshot can easily be five to ten times larger than the same screenshot saved as JPG.',
+          'Use PNG for screenshots, interface mock-ups, logos, icons, images with transparent backgrounds and anything that will be edited again. A 4 MB PNG photo of a beach is usually the wrong tool for the job — that is a JPG that was saved badly somewhere upstream.',
+        ],
+      },
+      {
+        h2: 'WebP: smaller than both, with caveats',
+        body: [
+          'WebP supports lossy and lossless modes plus transparency, and typically produces files 25–35% smaller than an equivalent-quality JPG. Modern browsers all display it, which is why large sites have moved to it.',
+          'The caveat is compatibility outside the browser: some desktop publishing tools, older image editors and a few upload forms still reject .webp. If a file is going to a person rather than a website, JPG or PNG is often the safer hand-off.',
+        ],
+        list: [
+          'Photograph going on a website → WebP, with JPG as a fallback for anything old.',
+          'Screenshot of text → PNG (or WebP lossless), never JPG.',
+          'Logo with a transparent background → PNG or WebP, never JPG.',
+          'Photo being emailed or printed at a shop → JPG.',
+          'Image that will be edited repeatedly → PNG.',
+        ],
+      },
+      {
+        h2: 'When converting actually helps',
+        body: [
+          'Conversion is worth it when the target format matches the job: a photographic PNG becoming a JPG, or a web image becoming WebP. It is not worth it when you convert a JPG to PNG hoping to recover quality — the loss already happened, and the PNG will only be larger.',
+          'The same rule applies to transparency: converting a PNG with a transparent background to JPG silently replaces transparency with white. If you need to keep the cut-out, keep the PNG.',
+        ],
+        note: 'Compare the before and after size each time. If a conversion made the file bigger without a visual gain, you converted in the wrong direction.',
+      },
+      {
+        h2: 'A five-second decision rule',
+        body: [
+          'Does the image contain text, sharp edges or transparency? Choose PNG. Is it a photograph that will be edited again? Choose PNG, then export to JPG for sharing. Is it a photograph going on a web page? Choose WebP. Is it a photograph going to a person, a printer or an upload form that only accepts .jpg? Choose JPG at 80–90% quality.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'compress-image-to-100kb',
+    title: 'How to Compress an Image to 100 KB (or Any Target Size)',
+    description:
+      'Why upload forms ask for 100 KB, what actually controls file size, and the three-step method for hitting a target without destroying the photo.',
+    excerpt: 'Target-size limits are a percentage game. Here is how to hit them every time.',
+    updated: '2026-12-27',
+    readMinutes: 6,
+    toolSlug: 'resize-image-to-100kb',
+    intro: [
+      'Job portals, visa forms, exam registrations and university applications are fond of limits like “photograph must not exceed 100 KB”. The number is arbitrary but the deadline is not, and most people discover the limit after filling in the rest of the form.',
+      'File size is not a fixed property of a photo. It is the product of three things you can control: pixel dimensions, compression quality and format.',
+    ],
+    sections: [
+      {
+        h2: 'Dimensions matter more than anything else',
+        body: [
+          'A 4000-pixel-wide photo is storing about sixteen times as many pixels as a 1000-pixel-wide one. No amount of quality reduction will make the large one as small as the small one. If the form only displays your photo at 200 × 200, a 3000-pixel original is wasted data.',
+          'Start by deciding the real dimensions you need — an ID photo is usually 300–600 pixels wide; a passport scan at 300 DPI is about 1250 × 1750 — and resize before you compress.',
+        ],
+      },
+      {
+        h2: 'Quality is a dial, not a switch',
+        body: [
+          'JPG quality runs from 0 to 100. Between 95 and 85 you lose almost nothing visible and save a third of the size. Between 85 and 70 the file shrinks quickly, with fine texture and skin tones softening first. Below 60, blocking artefacts appear around edges and in gradients.',
+          'For a 100 KB target on a normal portrait, 80–85 quality after resizing is usually enough. If it is not, drop the dimensions rather than the quality — a sharp 600-pixel photo looks better than a mushy 1200-pixel one.',
+        ],
+      },
+      {
+        h2: 'The three-step method',
+        body: [
+          'Resize to the dimensions the form expects, export as JPG at 80–85% quality, then check the resulting size. If it is still over the limit, reduce each dimension by about 15% and export again. Two or three passes usually land within a few kilobytes of the target.',
+        ],
+        list: [
+          'Do not convert to PNG for a photograph — it will be several times larger.',
+          'Do not use a screenshot of a photo; you lose quality and gain size at the same time.',
+          'Do not re-save the same JPG repeatedly to “try again”; start from the original each time.',
+        ],
+        note: 'Our target-size tools do this loop automatically: you choose 100 KB and the tool searches quality and dimensions until it fits, then shows the achieved size.',
+      },
+      {
+        h2: 'When the target is genuinely impossible',
+        body: [
+          'Limits below about 15–20 KB cannot hold a recognisable photograph at a useful size. At that point the form is asking for a thumbnail, not a portrait. Compress to the smallest size that still looks acceptable and check whether the form accepts a different shape or crop.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'resize-images-for-websites',
+    title: 'How to Resize Images for a Website (Dimensions and File Size)',
+    description:
+      'The pixel widths that actually matter, why serving a 4000-pixel photo in a 600-pixel slot slows your site down, and how to get the numbers right without design software.',
+    excerpt: 'Correct dimensions are the cheapest performance win available.',
+    updated: '2026-12-26',
+    readMinutes: 6,
+    toolSlug: 'image-resizer',
+    intro: [
+      'The single most common performance mistake on small websites is serving camera-resolution images into small layout slots. A hero image displayed 1200 pixels wide does not need to be 4000 pixels wide, and the visitor on a phone pays for every extra pixel in download time and battery.',
+      'The fix is unglamorous: resize to the largest size the layout actually uses, then compress.',
+    ],
+    sections: [
+      {
+        h2: 'Work out the real display size',
+        body: [
+          'A full-width hero on a desktop layout is usually capped by the container: 1200–1440 pixels is typical. Multiply by two for high-density screens and you need 2400–2880 pixels for that hero, not 6000.',
+          'For cards and thumbnails the numbers are smaller than people expect. A three-column card grid inside a 1200-pixel container gives each card about 380 pixels, so a 760-pixel image is already retina-sharp.',
+        ],
+        list: [
+          'Full-width hero: 2000–2400 px wide.',
+          'Article illustration: 1200 px wide.',
+          'Card or thumbnail: 600–800 px wide.',
+          'Avatar or icon: 96–192 px square.',
+        ],
+      },
+      {
+        h2: 'Choose the format after the size',
+        body: [
+          'Once the dimensions are right, format decides the rest. Photographs should be WebP (or JPG at 80–85% as a fallback); screenshots and graphics with text should be PNG or WebP lossless. Converting a screenshot to JPG to save bytes usually makes the text look dirty.',
+        ],
+      },
+      {
+        h2: 'Never upscale',
+        body: [
+          'Resizing upward invents pixels. A 600-pixel photo enlarged to 1200 pixels looks soft and gains file size without gaining detail. If the only copy you have is too small for the slot, use a smaller slot or a different image — upscaling will not fix it.',
+        ],
+      },
+      {
+        h2: 'Check the result the way a visitor would',
+        body: [
+          'After exporting, open the page on a phone over mobile data, not on your desk machine. If images appear progressively or the layout jumps as they load, check that width and height attributes are set in the HTML — the browser can then reserve the space and the page stops shifting.',
+        ],
+        note: 'Every image tool on Pak-Tel shows the exact output dimensions and the resulting file size, so you can match them to the slot before uploading.',
+      },
+    ],
+  },
+  {
+    slug: 'format-and-validate-json',
+    title: 'How to Format and Validate JSON (Without Uploading It)',
+    description:
+      'Read a minified API response, find the exact syntax error in a broken JSON file, and avoid the traps that make valid JSON look invalid.',
+    excerpt: 'Most “invalid JSON” errors are one character. Here is how to find it fast.',
+    updated: '2026-12-28',
+    readMinutes: 6,
+    toolSlug: 'json-formatter',
+    intro: [
+      'JSON is unforgiving by design: there is no such thing as a comment, no trailing commas, no single quotes and no unquoted keys. A file that looks fine to a human can be one character away from valid, and the parser will tell you the line but rarely the reason.',
+      'Formatting and validating are two different jobs. Formatting makes structure visible; validation tells you whether a machine can read it at all.',
+    ],
+    sections: [
+      {
+        h2: 'The five mistakes that cause most errors',
+        body: [
+          'Almost every broken JSON file contains one of these: a trailing comma after the last item, a key without double quotes, a single-quoted string, an unescaped newline inside a string, or a value that is JavaScript rather than JSON — undefined, NaN, or a function.',
+        ],
+        list: [
+          'Trailing comma: {"a": 1,} — remove the comma.',
+          'Bare key: {a: 1} — quote it as {"a": 1}.',
+          "Single quotes: {'a': 1} — JSON only accepts double quotes.",
+          'Unescaped newline inside a string — use a literal backslash-n sequence instead.',
+          'undefined, NaN or Infinity — not JSON values; use null or a number.',
+        ],
+      },
+      {
+        h2: 'Validate before you format',
+        body: [
+          'If the parser fails, formatting cannot help — you will only get a prettier error. Validate first, read the reported line and column, and look one character before the reported position: parsers usually notice the problem just after it happens.',
+          'When the error message names a token, check the line above as well. A missing closing bracket at the end of a block is often reported at the start of the next one.',
+        ],
+      },
+      {
+        h2: 'Pretty-printing has a cost',
+        body: [
+          'Indentation is for humans. Every space you add increases the payload, and an API sending 50,000 records does not care that the file is readable. Minify for transport, pretty-print for debugging.',
+          'Sorting keys alphabetically is a different operation again, and it matters when you are diffing two versions of a config file: unsorted keys make a one-line change look like a rewrite.',
+        ],
+      },
+      {
+        h2: 'Keep sensitive payloads local',
+        body: [
+          'API responses routinely contain tokens, email addresses and internal identifiers. Pasting them into an online formatter sends them to somebody else’s server, where they may be logged. A browser-based formatter parses the text in the page itself — verify it in the Network tab if you want proof.',
+        ],
+        note: 'The formatter here validates with the browser’s own JSON parser, reports line and column, and never transmits what you paste.',
+      },
+    ],
+  },
+  {
+    slug: 'base64-explained',
+    title: 'Base64 Explained: What It Is, and How to Decode It Safely',
+    description:
+      'Why Base64 exists, why it makes files a third larger, how to tell encoded text from encrypted text, and how to decode a value without sending it to a stranger.',
+    excerpt: 'Base64 is encoding, not encryption. That distinction matters.',
+    updated: '2026-12-26',
+    readMinutes: 5,
+    toolSlug: 'base64-decoder',
+    intro: [
+      'Base64 turns arbitrary bytes into 64 printable characters so that binary data can travel through channels that only tolerate text: email bodies, JSON fields, XML, URL parameters and HTTP headers. It is a transport trick, not a security measure.',
+      'That is the single most important thing to understand about it. Base64 is reversible by anyone, with no key, in one step.',
+    ],
+    sections: [
+      {
+        h2: 'Why files get bigger',
+        body: [
+          'Each three bytes become four characters, which is where the familiar 33% overhead comes from. A 3 MB image becomes roughly 4 MB of text. Padding characters appear when the input length is not a multiple of three.',
+          'This is why embedding images directly in HTML or CSS as Base64 is usually a bad trade: you save one request and pay a third more bytes on every page load, and you lose browser caching of that image as a separate file.',
+        ],
+      },
+      {
+        h2: 'Encoding versus encryption',
+        body: [
+          'An encoded value can be decoded by anyone. An encrypted value cannot be read without the key. If a system stores passwords or card numbers in Base64 and calls it protection, it is not protecting anything.',
+          'A quick sanity check: Base64 output uses only A–Z, a–z, 0–9, plus, slash and trailing equals signs. If what you have contains arbitrary symbols and looks like noise, it may be encrypted or compressed — decoding it will produce unreadable bytes rather than text.',
+        ],
+      },
+      {
+        h2: 'URL-safe Base64',
+        body: [
+          'Standard Base64 uses plus and slash, which have meaning in URLs. The URL-safe variant replaces them with hyphen and underscore and usually drops padding. If a token decodes to nonsense, try the URL-safe alphabet before assuming the value is corrupt.',
+        ],
+      },
+      {
+        h2: 'Decode locally when it might be sensitive',
+        body: [
+          'Base64 strings in the wild are often session tokens, API keys or authorisation headers. Pasting one into a website hands a working credential to that website. Use a decoder that runs in the page, and revoke any token you have already pasted somewhere you do not control.',
+        ],
+        note: 'The decoder here handles standard and URL-safe alphabets, reports invalid characters instead of guessing, and never sends the text anywhere.',
+      },
+    ],
+  },
+  {
+    slug: 'calculate-percentages',
+    title: 'How to Calculate Percentages (The Three Questions That Cover Most Cases)',
+    description:
+      'Percentage of a number, percentage change, and percentage difference — with the formulas, worked examples and the mistake that makes answers look wrong.',
+    excerpt: 'Three questions, three formulas. Most percentage confusion is choosing the wrong one.',
+    updated: '2026-12-27',
+    readMinutes: 6,
+    toolSlug: 'percentage-calculator',
+    intro: [
+      'Nearly every percentage question is one of three: what is X% of Y, what percentage is X of Y, and by what percentage did a value change. Mixing them up produces answers that are internally consistent but answer a different question, which is why two people can both be right and still disagree.',
+    ],
+    sections: [
+      {
+        h2: 'Question 1: what is X% of Y?',
+        body: [
+          'Divide the percentage by 100 and multiply. 18% of 4,500 is 0.18 × 4,500 = 810. This is the one people mostly get right, and it covers discounts, sales tax, tips and commissions.',
+          'For a discount, the number you pay is Y minus that result — or directly Y × (1 − X/100). For a 20% discount on 2,400, you pay 2,400 × 0.8 = 1,920.',
+        ],
+      },
+      {
+        h2: 'Question 2: X is what percentage of Y?',
+        body: [
+          'Divide the part by the whole and multiply by 100. 45 of 180 is 45 ÷ 180 × 100 = 25%. The whole is whatever the part is being compared against: total marks, total budget, total population.',
+          'The classic error is dividing by the part instead of the whole. 45 of 180 is 25%, not 400%.',
+        ],
+      },
+      {
+        h2: 'Question 3: percentage change',
+        body: [
+          'Subtract the old value from the new one, divide by the old value, multiply by 100. A price going from 800 to 1,000 is (1,000 − 800) ÷ 800 × 100 = 25% increase. Going back from 1,000 to 800 is (800 − 1,000) ÷ 1,000 × 100 = −20%.',
+          'The asymmetry is not a trick: increases and decreases are measured against different starting points. This is why a 20% loss needs a 25% gain to recover.',
+        ],
+        list: [
+          'Increase: (new − old) ÷ old × 100.',
+          'Decrease: the same formula, with a negative result.',
+          'Percentage difference between two values: |a − b| ÷ ((a + b) ÷ 2) × 100.',
+          'Percentage points: the plain difference between two percentages, e.g. 5% to 7% is +2 points but +40%.',
+        ],
+      },
+      {
+        h2: 'Rounding that keeps you honest',
+        body: [
+          'Round only at the end. Rounding intermediate steps in a chain — salary to tax to surcharge — can shift the total by more than the rounding you saved. The calculators here keep full precision internally and round for display.',
+        ],
+        note: 'The percentage calculators show the formula alongside the answer, so you can check which of the three questions you actually asked.',
+      },
+    ],
+  },
+
 ]
 
 export const getGuide = (slug: string) => GUIDES.find((g) => g.slug === slug)

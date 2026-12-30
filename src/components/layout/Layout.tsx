@@ -4,6 +4,8 @@ import { Header } from './Header'
 import { Footer } from './Footer'
 import { Seo } from '../seo/Seo'
 import { ConsentBanner } from '../consent/ConsentBanner'
+import { PwaProvider } from '../../lib/pwa'
+import { OfflineBanner, UpdateToast } from '../pwa/PwaUI'
 
 export function Layout() {
   const { pathname } = useLocation()
@@ -13,14 +15,18 @@ export function Layout() {
   }, [pathname])
 
   return (
-    <div className="flex min-h-screen flex-col">
-      <Seo />
-      <Header />
-      <main id="main" className="flex-1">
-        <Outlet />
-      </main>
-      <Footer />
-      <ConsentBanner />
-    </div>
+    <PwaProvider>
+      <div className="flex min-h-screen flex-col">
+        <Seo />
+        <Header />
+        <main id="main" className="flex-1">
+          <Outlet />
+        </main>
+        <Footer />
+        <ConsentBanner />
+        <OfflineBanner />
+        <UpdateToast />
+      </div>
+    </PwaProvider>
   )
 }

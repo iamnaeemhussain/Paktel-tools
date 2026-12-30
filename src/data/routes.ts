@@ -54,6 +54,16 @@ const STATIC: Record<string, RouteMeta> = {
     description:
       'Create QR codes for Wi-Fi networks, contact cards, calls, SMS, WhatsApp, locations and events, plus EAN-13, UPC-A and CODE128 barcodes.',
   },
+  '/app/': {
+    title: 'Install the Pak-Tel Tools App — Works Offline | Pak-Tel',
+    description:
+      'Install Pak-Tel Tools as an app on Android, iPhone, Windows or macOS. Cached tools keep working offline, and files are still processed on your device.',
+  },
+  '/offline/': {
+    title: 'You Are Offline — Cached Tools Still Work | Pak-Tel',
+    description:
+      'This page appears when a page is not cached on your device. Tools you have already opened keep working without a connection.',
+  },
   '/archive-tools/': {
     title: 'Archive Tools — Create and Open ZIP Files | Pak-Tel',
     description:
@@ -239,3 +249,8 @@ export function getRouteMeta(pathname: string): RouteMeta {
 }
 
 export const ALL_PATHS = Object.keys(ROUTE_META).filter((p) => p !== '/404/')
+
+/** The offline fallback is prerendered so the service worker can cache it, but it must never
+ *  appear in the sitemap or be indexed as a substitute for a real page. */
+export const NOINDEX_PATHS = ['/404/', '/offline/']
+export const SITEMAP_PATHS = ALL_PATHS.filter((p) => !NOINDEX_PATHS.includes(p))

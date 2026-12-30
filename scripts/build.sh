@@ -12,4 +12,7 @@ npx vite build --ssr src/entry-server.tsx --outDir dist-ssr --emptyOutDir
 echo "→ Prerendering routes"
 node scripts/prerender.mjs
 
+echo "→ Generating service worker"
+node scripts/build-sw.mjs
+
 echo "✓ Build complete — output in dist/"

@@ -19,6 +19,10 @@
 /*.webp
   Cache-Control: public, max-age=604800
 
-/site.webmanifest
+/manifest.webmanifest
   Content-Type: application/manifest+json
   Cache-Control: public, max-age=604800
+
+/sw.js
+  Cache-Control: no-cache
+  Service-Worker-Allowed: /

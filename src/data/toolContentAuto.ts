@@ -151,11 +151,175 @@ const STEP_FLOW: Record<string, (detail: string) => string[]> = {
   ],
 }
 
+const FALLBACK_SUPPORT = {
+  formats: 'Input and output depend on the tool; the interface states the accepted formats next to the file picker.',
+  browser: 'Works in current Chrome, Edge, Firefox and Safari. Where a browser cannot do the work, the page says so instead of failing silently.',
+  sizes: 'Limited by your device’s memory rather than by an upload quota.',
+}
+
+const FALLBACK_TROUBLE = [
+  'If nothing happens, reload the page and try a smaller input to isolate the problem.',
+  'If the output looks wrong, compare it with the original before you delete anything.',
+  'If a browser feature is unavailable, try a current version of Chrome, Edge, Firefox or Safari.',
+]
+
+/** Formats, browser requirements and troubleshooting, per category. */
+const SUPPORT: Record<string, { formats: string; browser: string; sizes: string }> = {
+  'image-tools': {
+    formats:
+      'Input: JPG, PNG, WebP, AVIF, BMP, GIF, SVG and HEIC (decoded by the browser or a WebAssembly decoder). Output: JPG, PNG or WebP, whichever this tool produces — the format is shown next to the download button.',
+    browser:
+      'Works in Chrome, Edge, Firefox and Safari 16.4+. Encoding to WebP needs a browser that can encode it (all current Chrome, Edge and Safari builds); AVIF export is not offered because browser support is still uneven.',
+    sizes: 'Phones handle 20–40 photos per batch comfortably. Anything above roughly 40 megapixels hits the canvas limit of some mobile browsers and the tool says so.',
+  },
+  'pdf-tools': {
+    formats:
+      'Input: PDF 1.4 to 2.0, including scanned documents. Output: a standard PDF that opens in Adobe Reader, Preview, Chrome and mobile viewers. Images added to a PDF may be JPG, PNG or WebP.',
+    browser:
+      'Works in current Chrome, Edge, Firefox and Safari. Password-protected PDFs are refused with a message rather than failing silently, because decryption is not implemented.',
+    sizes: 'Documents of tens of megabytes are fine on a desktop. Very large scans on a phone can exhaust memory; the page reports an error instead of producing a half-written file.',
+  },
+  'text-tools': {
+    formats:
+      'Input: plain UTF-8 text, pasted or typed. Nothing binary is accepted. Output: text you copy, or a file where the tool offers a download.',
+    browser: 'Works everywhere, including older browsers — this is the lightest group of tools on the site.',
+    sizes: 'Text up to a few million characters is practical. The box shows the live count so you can see when you are approaching a heavy payload.',
+  },
+  'developer-tools': {
+    formats: 'Input: text — JSON, JWTs, hex, Base64, hashes, regular expressions, timestamps. Output: text, copyable in one click.',
+    browser:
+      'Works in current browsers. SHA and PBKDF2 hashing use the Web Crypto API, which requires a secure context (HTTPS or localhost).',
+    sizes: 'No practical limit for the strings these tools handle. Hashing runs on one thread, so a multi-megabyte paste will take a moment.',
+  },
+  calculators: {
+    formats: 'No files. These tools take numbers and dates and return figures with the formula or assumption shown beside them.',
+    browser: 'Works in every browser, including older phones, because there is no canvas or file API involved.',
+    sizes: 'Not applicable — input is a handful of numbers.',
+  },
+  pk: {
+    formats: 'No files. These tools take income, asset and bill figures and return a breakdown by slab or unit.',
+    browser: 'Works in every browser. Figures are embedded in the page, so no live data is fetched.',
+    sizes: 'Not applicable.',
+  },
+  'audio-tools': {
+    formats:
+      'Input: whatever the browser can decode — WAV, MP3, M4A/AAC, OGG, FLAC and the audio track of many video files. Output: MP3 (LAME encoder) or WAV (16-bit PCM).',
+    browser:
+      'Needs the Web Audio API, which every current browser has. Recording needs microphone permission and a secure context. Safari supports decoding and MP3 output.',
+    sizes: 'Encoding runs on one thread: a five-minute track takes a few seconds to convert, longer on a phone. Files over roughly 100 MB may hit memory limits.',
+  },
+  'video-tools': {
+    formats:
+      'Input: MP4 (H.264/AAC) and WebM, plus anything the browser can decode. Output: WebM (VP9/Opus) or MP4, whichever the browser’s MediaRecorder offers.',
+    browser:
+      'Needs MediaRecorder, available in current Chrome, Edge, Firefox and Safari. Some AVI and MKV files cannot be decoded by a browser and are refused with an explanation.',
+    sizes: 'Processing is real time — a two-minute clip takes about two minutes. Keep the tab in the foreground; mobile browsers pause background tabs.',
+  },
+  'document-tools': {
+    formats:
+      'Input: plain text, Markdown and CSV. Output: a PDF typeset with the built-in Latin fonts, or a table you can copy.',
+    browser:
+      'Works in current browsers. The PDF font limitation means Urdu, Arabic, Chinese and emoji are rejected rather than rendered as blanks.',
+    sizes: 'Documents of a few hundred pages are practical. CSV files of tens of thousands of rows render, but scrolling gets heavy above that.',
+  },
+  'qr-tools': {
+    formats: 'Input: text fields for the payload. Output: PNG for screens and messaging, or SVG for print, plus barcode formats EAN-13, UPC-A and CODE128.',
+    browser: 'Works in every current browser; no camera access is required because scanning happens on your phone, not here.',
+    sizes: 'Not applicable — output images are a few kilobytes.',
+  },
+  'archive-tools': {
+    formats: 'Input: any files or folders, including nested folders. Output: a standard ZIP archive readable by Windows Explorer, macOS Archive Utility and unzip on Linux.',
+    browser: 'Works in current browsers. Password-protected ZIPs cannot be opened — decryption is not implemented and the tool says so.',
+    sizes: 'A few hundred megabytes is the practical ceiling, limited by device memory rather than by any upload quota.',
+  },
+}
+
+const TROUBLE: Record<string, string[]> = {
+  'image-tools': [
+    'The preview is blank: the file may be a HEIC variant the decoder cannot read, or a CMYK JPG. Try another file, or convert it first.',
+    'The download is larger than the original: you converted towards a lossless format. Go back to JPG or WebP for photographs.',
+    'Colours look different after conversion: transparency may have been flattened, or a colour profile dropped. Keep PNG when alpha matters.',
+  ],
+  'pdf-tools': [
+    'The file will not open: it is probably password-protected or corrupted. The page reports this instead of producing a broken PDF.',
+    'Text is missing after compression: image mode rasterises pages, so the text becomes pixels. Use lossless mode if selectable text matters.',
+    'The output is larger than the input: the PDF was already optimised. Re-compressing cannot recover size that is not there.',
+    'Only some pages appear: check the page range syntax — 1-3,7 means pages one to three and page seven.',
+  ],
+  'text-tools': [
+    'Counts look wrong: emoji and some scripts count as two UTF-16 units. The tool states which counting method it uses.',
+    'Formatting is lost after pasting: rich text from Word or a browser is normalised to plain text on purpose.',
+    'Nothing happens on a very large paste: give the browser a moment, and clear the box before pasting again.',
+  ],
+  'developer-tools': [
+    'A hash looks different from another site’s: check the algorithm and whether the input included a trailing newline.',
+    'JWT decoding fails: the token may use an unusual encoding, or be truncated at the third segment.',
+    'Regex testing returns nothing: check flags, and whether your pattern assumes multiline input.',
+  ],
+  calculators: [
+    'The result differs from a bank or tax office: check the assumptions listed under the result — fees, rounding and rate year all change the answer.',
+    'A field accepts a number but not a comma: enter plain digits; thousands separators are stripped automatically.',
+    'Dates look off by a day: month lengths and time zones are handled explicitly; the note under the result states which convention was used.',
+  ],
+  pk: [
+    'The figure differs from your payslip: the slab year, surcharge threshold and any employer-specific deductions change the total.',
+    'The rate seems out of date: each calculator shows the source and the review date — confirm against the current Finance Act or tariff.',
+    'Zero is shown where you expected a value: check the unit-slab or nisab field; the note explains what the calculator needs.',
+  ],
+  'audio-tools': [
+    'Conversion fails: the browser could not decode the source file. Try WAV or MP3 as an input, or re-export from the original app.',
+    'The recording is silent: check that the right microphone is selected and permission was granted for this site.',
+    'The output sounds slow or fast: the sample rate could not be preserved for that file; convert from a WAV source instead.',
+  ],
+  'video-tools': [
+    'Nothing happens for a long time: encoding is real time. Watch the progress value rather than reloading.',
+    'The output has no audio: some browsers cannot capture audio from a video element; use “extract audio” instead of trimming.',
+    'The result will not play in another app: WebM is not supported everywhere. Re-encode to MP4 where the browser offers it.',
+  ],
+  'document-tools': [
+    'Non-Latin text is rejected: the built-in PDF fonts are Latin-only. Transcribe or use a word processor with embedded fonts.',
+    'The CSV table is misaligned: the file probably uses a delimiter other than a comma; pick the right one in the options.',
+    'Long lines overflow: wrap options are applied to text input only, not to CSV cells.',
+  ],
+  'qr-tools': [
+    'The code will not scan: increase the size, and keep the white margin (quiet zone) around it.',
+    'The Wi-Fi code fails: passwords containing spaces or symbols must be written exactly; hidden networks need the SSID typed manually.',
+    'Barcode rejected: EAN-13 and UPC-A require a valid check digit, which the tool validates before drawing.',
+  ],
+  'archive-tools': [
+    'The ZIP will not open elsewhere: the archive may exceed the 4 GB classic limit; split large folders into smaller archives.',
+    'Extraction stops: the archive is probably password-protected or uses a compression method other than DEFLATE.',
+    'File names look corrupted: the archive used a legacy encoding that is not UTF-8; rename after extracting.',
+  ],
+}
+
+/** Formats/browser/size guidance plus troubleshooting, shared with hand-written pages. */
+export function supportSections(tool: ToolMeta): { support: { formats: string; browser: string; sizes: string }; sections: ToolContent['sections'] } {
+  const support = SUPPORT[tool.category] ?? FALLBACK_SUPPORT
+  const trouble = TROUBLE[tool.category] ?? FALLBACK_TROUBLE
+  return {
+    support,
+    sections: [
+      {
+        h2: 'Formats, sizes and browser support',
+        body: [support.formats, support.browser, support.sizes],
+      },
+      {
+        h2: 'Troubleshooting',
+        body: [`If the ${tool.name} does not behave, these are the usual causes and fixes.`],
+        list: trouble,
+      },
+    ],
+  }
+}
+
 export function buildContent(tool: ToolMeta): ToolContent {
   const mechanic = MECHANIC[tool.category] ?? FALLBACK_MECHANIC
   const privacy = PRIVACY[tool.category] ?? FALLBACK_PRIVACY
   const uses = USES[tool.category] ?? FALLBACK_USES
   const detail = tool.detail ?? tool.description
+  const { support } = supportSections(tool)
+  const trouble = TROUBLE[tool.category] ?? FALLBACK_TROUBLE
   const limit = tool.limit ?? 'Results depend on the input, so check the output before you rely on it.'
 
   const steps = tool.steps ?? (STEP_FLOW[tool.category] ?? STEP_FLOW.default)(detail)
@@ -187,6 +351,15 @@ export function buildContent(tool: ToolMeta): ToolContent {
           'The tool does not store, log or analyse anything you paste or upload.',
           'If something looks wrong, reload the page and try a smaller input to isolate the problem.',
         ],
+      },
+      {
+        h2: 'Formats, sizes and browser support',
+        body: [support.formats, support.browser, support.sizes],
+      },
+      {
+        h2: 'Troubleshooting',
+        body: [`If the ${tool.name} does not behave, these are the usual causes and fixes.`],
+        list: trouble,
       },
       {
         h2: 'Privacy and data handling',
